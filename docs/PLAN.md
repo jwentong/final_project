@@ -6,12 +6,12 @@
 |---|---|---|---|---|
 |T0 环境与仓库：克隆课程仓库，建 `my-switch` 分支，跑通基准演示与初始测试|无|—|`python demo.py --baseline`、`python run_public_tests.py`（0/30）|已完成|
 |T1 编写系统规格 SPEC 与开发计划 PLAN|T0|`docs/SPEC.md`、`docs/PLAN.md`|人工评审 + 提交|已完成|
-|T2 交换机骨架：状态结构、事件分发、快照|T1|`student.py`|`python run_public_tests.py`|待办|
-|T3 注册/发现/转发/结果/快照（用例 1–14、29）|T2|`student.py`|公开用例 1–14、29 通过|待办|
-|T4 排队、容量、释放再调度（用例 18–21）|T3|`student.py`|公开用例 18–21 通过|待办|
-|T5 依赖、串行唤醒、并行汇合（用例 22–24）|T4|`student.py`|公开用例 22–24 通过|待办|
-|T6 超时、取消、故障改路、重复请求、过期回执（用例 25–28、30）|T5|`student.py`|公开用例 25–28、30 通过，总计 30/30|待办|
-|T7 四种对照策略与 custom 初始实现|T6|`student.py`|`python demo.py --group 1 --size 20 --seed 42 --trace`|待办|
+|T2 交换机骨架：状态结构、事件分发、快照|T1|`student.py`|`python run_public_tests.py`|已完成|
+|T3 注册/发现/转发/结果/快照（用例 1–14、29）|T2|`student.py`|公开用例 1–14、29 通过|已完成|
+|T4 排队、容量、释放再调度（用例 18–21）|T3|`student.py`|公开用例 18–21 通过|已完成|
+|T5 依赖、串行唤醒、并行汇合（用例 22–24）|T4|`student.py`|公开用例 22–24 通过|已完成|
+|T6 超时、取消、故障改路、重复请求、过期回执（用例 25–28、30）|T5|`student.py`|公开用例 25–28、30 通过，总计 30/30|已完成|
+|T7 四种对照策略与 custom 初始实现|T6|`student.py`|`python demo.py --group 1 --size 20 --seed 42 --trace`|已完成|
 |T8 自拟测试：至少 3 个，其中 2 个先失败后通过|T3 起可并行|`student_tests/`|`python -m unittest discover -s student_tests`|待办|
 |T9 custom 权重调优：8 类场景 × 多种子网格搜索|T7|`student.py`、`results/tune_custom.py`|`results/raw/tune_custom.json`，记录最优权重|待办|
 |T10 操作台：后端事件接口 + 前端拓扑/队列/日志/回放|T7|`frontend/`|`python frontend/server.py` 人工核验，按 `frontend/README.md` 操作|待办|

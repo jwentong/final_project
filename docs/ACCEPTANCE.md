@@ -9,7 +9,7 @@
 |自拟测试（v2 后通过）|全部通过|7/7 通过|`python student_tests/test_switch.py`；`student_tests/logs/pass_after_v2.txt`|6b9b9a1|
 |操作台启动|显示拓扑/队列/结果|`http://127.0.0.1:8000` 正常加载；T1 派 B，推进 5s 完成；A 下线后 T2 派 B（1/2）|`python frontend/server.py`；`frontend/README.md`|ef351e1|
 |对照实验四图|到达率-完成率、节点数-时延、故障比例-完成率、策略-成本|四图与 CSV 已生成；custom 成本 3.22 对基线 4.73–4.79|`python results/run_experiments.py`；`results/README.md`|ef351e1|
-|报告正文|使用学校模板，含四图与 AI 记录|REPORT.docx 正文另起一页，5 图 4 表|`python report/fill_report.py`；`report/REPORT.docx`|待填写报告提交编号|
+|报告正文|使用学校模板，含四图与 AI 记录|REPORT.docx 正文另起一页，5 图 4 表；封面已填学号/姓名/日期，正文已写受测版本 25.68/30 自测|`python report/fill_report.py`；`report/REPORT.docx`|6b9b9a1（student.py 受测版本）|
 
 ## 两次先失败后通过的真实过程
 

@@ -43,7 +43,7 @@
 - 等待队列先到先服务；前驱未全部成功的任务被跳过，不阻塞其后可执行任务。
 - 调度优先级：终态动作（`result/cancelled/expire`）先返回，随后按等待队列次序 `start` 已就绪任务。
 - 静态/基准策略：`static` 取可用节点中 ID 最小者；`least_load` 按 `busy/capacity` 最小再按 ID；`round_robin` 游标从 0 开始，每次成功派发后递增；`random` 使用 `random.Random(42)` 固定种子。
-- `custom` 策略：在可用节点中先保证满足 `now + delay < deadline`，再按单位并发成本 `cost/capacity`、当前负载比 `busy/capacity`、预计完成时刻 `now + delay`、节点 ID 依次升序选择。
+- `custom` 策略：在可用节点中先过滤 `now + delay >= deadline` 的节点（必不能按时完成）；对剩余节点按加权和 `(finish - submitted)/(deadline - submitted) + cost/4 + (busy + 1)/capacity` 升序，同分按节点 ID 升序选择（权重均匀，参考成本 4）。
 - 同一时刻事件顺序：`tick`（到期）优先于 `done`（完成）优先于其他输入。
 
 ## 5. 模块接口

@@ -10,3 +10,5 @@ class Switch:
     def snapshot(self):
         """返回当前交换机状态，供操作台观察。"""
         return None
+
+# Classroom workflow smoke test

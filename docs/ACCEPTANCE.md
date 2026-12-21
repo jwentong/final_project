@@ -15,6 +15,7 @@
 |custom 公平性修复（seed 42）|饥饿场景 B 参与分担，Jain 上升|group 1 J 0.542→0.748，group 7 0.512→0.775，group 8 0.559→0.785；group 2 成本 4.72→5.99、P 0.861→0.826（待 T9 多种子复验）|`python demo.py --group g --seed 42`（g=1..8）|20143a9|
 |T9 权重调优与留出验证|custom 在 8 类场景上 mean P 高于对照策略|调优种子 1–4：custom (1.0,0.1,0.5,1.5) mean P 0.7699 排名 1/36，round_robin 0.7265；留出种子 7/13/42：custom 0.7717，round_robin 0.7277、random 0.7248、least_load 0.7241、static 0.7008；权重保持不变|`python results/tune_custom.py`；`results/raw/tune_custom.json`、`results/README.md`|687fbd3|
 |T10 操作台|交互页可发起请求/取消/查询、节点上下线、推进时钟；拓扑显示动态路径与负载；回放可用|`python frontend/server.py` 启动后浏览器实测：4 个示例节点渲染；提交 math 请求 → `start T1 B`；+5s 后日志出现 `done T1@B → result T1`，统计费用 2、按时率 100%、平均交付 4.00s；下线 B 后节点卡片变离线；切到轨迹回放可逐事件/拖动/播放，group1 末尾显示 rate=1、latency=0.0926、cost=5.05、fairness=0.6723|`python frontend/server.py --port 8766`；API 用 curl 验证 `/api/state`、`/api/request`、`/api/advance`、`/api/node/offline`、`/api/traces`；说明见 `frontend/README.md`|d1f5657|
+|T11 四组对照实验|四张图 + 原始数据 + 可复现脚本，横纵轴/单位/图例齐全|图1：到达率 0.1–0.75 请求/秒均 100%，4.0 时 custom 90.7% vs static 88.3%；图2：custom 时延 24.07→3.37s（2→30 节点），8 节点起成功率 100%；图3：custom 完成率 96.1%→74.8%（0→50% 故障）；图4：custom 成本 5.54 vs round_robin 6.15、random 6.17、least_load 6.19、static 6.34；四组共 35s 跑完|`python results/run_experiments.py`、`python results/plot_experiments.py`；`results/raw/exp1_arrival_rate.json`、`exp2_nodes.json`、`exp3_failure_ratio.json`、`exp4_strategy_cost.json`、`results/figures/fig1–fig4.png`、`results/README.md`|69e74a8|
 
 ## 先失败后通过记录
 

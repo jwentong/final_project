@@ -14,7 +14,7 @@
 |T7 四种对照策略与 custom 初始实现|T6|`student.py`|`python demo.py --group 1 --size 20 --seed 42 --trace`|已完成|
 |T8 自拟测试：至少 3 个，其中 2 个先失败后通过|T3 起可并行|`student_tests/`|`python -m unittest discover -s student_tests`|已完成|
 |T9 custom 权重调优：8 类场景 × 多种子网格搜索|T7|`student.py`、`results/tune_custom.py`|`results/raw/tune_custom.json`，记录最优权重|已完成|
-|T10 操作台：后端事件接口 + 前端拓扑/队列/日志/回放|T7|`frontend/`|`python frontend/server.py` 人工核验，按 `frontend/README.md` 操作|待办|
+|T10 操作台：后端事件接口 + 前端拓扑/队列/日志/回放|T7|`frontend/`|`python frontend/server.py` 人工核验，按 `frontend/README.md` 操作|已完成|
 |T11 四组对照实验：到达率、节点数、故障比例、策略成本|T9|`results/`|`python results/run_experiments.py`，生成 `results/raw/*.json` 与 `results/figures/*.png`|待办|
 |T12 报告：按评分项撰写并写入 `report/REPORT.docx`|T11|`report/REPORT.docx`|对照评分细则自查|待办|
 |T13 验收与 AI 记录：补全 `docs/AI_LOG.md`、`docs/ACCEPTANCE.md`|T6–T12|`docs/`|逐项命令可复现，记录提交编号|待办|

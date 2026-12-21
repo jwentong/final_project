@@ -1,6 +1,6 @@
 # AgentSwitch 本地验收
 
-工作目录为含 student.py 的项目根目录，使用 Windows 上的 Python 3.12.16，未接入外部模型服务。上游 jwentong/final_project 基线为 7bb6e888d0072e0faebaa9e9fa257f0972ebf1b8。规格提交 326452f 在实现之前。受测代码版本为 422c7d5c7b8b52a38b1b333fc4a2929dc87c7de9，交换核心从 8e925ef 起未变。报告版本为 8e8fe48。以下 E 代表 student_tests/evidence/。
+工作目录为含 student.py 的项目根目录，使用 Windows 上的 Python 3.12.16，未接入外部模型服务。上游 jwentong/final_project 基线为 7bb6e888d0072e0faebaa9e9fa257f0972ebf1b8。规格提交 326452f 在实现之前。受测代码版本为 422c7d5c7b8b52a38b1b333fc4a2929dc87c7de9，交换核心从 8e925ef 起未变。报告以 PR #14 的 my-switch 分支当前文件为准。以下 E 代表 student_tests/evidence/。
 
 |场景|预期|实际|命令及证据路径|提交编号|
 |---|---|---|---|---|
@@ -28,4 +28,4 @@
 
 - 仿真由课程原版程序检查协议与计算指标。额外审计检查前驱、截止时间、结果唯一性、响应长度、闲置状态和派发费用。均为本机运行，未使用教师私有种子，未复现教师容器资源限额。
 - 同一节点重连后可能复用 ID。协议未携带派发轮次，因此完全同字段、同时刻的回执不能区分来源。实现检查预计完成时刻，操作台还按本地计时器编号识别同名旧事件。
-- 当前为本地审阅版。未公开推送、创建 PR 或代签。报告和日志均未写入虚构的 PR 地址。尚未进行页面渲染、实物打印或课堂展示。
+- 已推送至 qq4861261413-code/final_project 的 my-switch 分支，并向教师仓库提交开放的 PR #14（https://github.com/jwentong/final_project/pull/14）。公开报告签名栏留空。报告已补充真实 PR 链接，未进行页面渲染、实物打印或课堂展示。

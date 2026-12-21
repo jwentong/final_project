@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentSwitch 操作台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">AS</div>
+      <div>
+        <h1>AgentSwitch 操作台</h1>
+        <p>面向 AI Agents 的智能交换网络仿真</p>
+      </div>
+    </div>
+    <div class="clock-box">
+      <span class="clock-label">仿真时间</span>
+      <span id="clock" class="clock-value">0</span><span class="clock-unit">s</span>
+      <span id="pending-badge" class="pending-badge">0 个待处理事件</span>
+    </div>
+    <div class="controls">
+      <label class="select-label">策略
+        <select id="mode">
+          <option value="custom">custom（自定义）</option>
+          <option value="static">static</option>
+          <option value="random">random</option>
+          <option value="round_robin">round_robin</option>
+          <option value="least_load">least_load</option>
+        </select>
+      </label>
+      <button id="btn-advance" class="btn primary">下一事件</button>
+      <button id="btn-auto" class="btn">自动运行</button>
+      <button id="btn-demo" class="btn ghost">加载示例</button>
+      <button id="btn-reset" class="btn ghost">清空重置</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="metrics" id="metrics"></section>
+
+    <section class="workspace">
+      <div class="panel topology-panel">
+        <div class="panel-head">
+          <h2>网络拓扑与动态路径</h2>
+          <span class="hint">点击节点卡片切换上下线；连线表示 Switch 到节点的当前会话</span>
+        </div>
+        <div class="topology" id="topology">
+          <svg id="links" preserveAspectRatio="none"></svg>
+          <div class="hub" id="hub">
+            <div class="hub-ring"></div>
+            <div class="hub-core"><strong>AgentSwitch</strong><span>能力匹配 · 选路 · 排队 · 故障改路</span></div>
+          </div>
+          <div class="node-grid" id="node-grid"></div>
+        </div>
+        <div class="legend">
+          <span><i class="dot online"></i>在线空闲</span>
+          <span><i class="dot busy"></i>执行中</span>
+          <span><i class="dot offline"></i>离线</span>
+          <span><i class="dot queued"></i>等待队列</span>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="panel">
+          <div class="panel-head"><h2>发起任务请求</h2></div>
+          <form id="request-form" class="form-grid">
+            <label>任务 ID<input id="req-id" placeholder="自动生成" autocomplete="off"></label>
+            <label>能力 skill<input id="req-skill" list="skill-options" placeholder="math" required autocomplete="off"></label>
+            <label>允许时长（秒）<input id="req-allowed" type="number" min="1" value="20" required></label>
+            <label>指定节点 target<input id="req-target" list="node-options" placeholder="留空表示按能力选路" autocomplete="off"></label>
+            <label class="wide">前驱依赖 deps（逗号分隔）<input id="req-deps" placeholder="例如 T1,T2" autocomplete="off"></label>
+            <datalist id="skill-options"></datalist>
+            <datalist id="node-options"></datalist>
+            <button type="submit" class="btn primary wide">提交请求</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>注册 / 恢复节点</h2></div>
+          <form id="node-form" class="form-grid">
+            <label>节点 ID<input id="node-id" placeholder="F" required autocomplete="off"></label>
+            <label>能力（逗号分隔）<input id="node-skills" placeholder="math,log" required autocomplete="off"></label>
+            <label>并发容量<input id="node-cap" type="number" min="1" value="1" required></label>
+            <label>执行耗时（秒）<input id="node-delay" type="number" min="1" value="2" required></label>
+            <label>单次成本<input id="node-cost" type="number" min="0" step="0.5" value="2" required></label>
+            <button type="submit" class="btn accent">注册节点</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>能力查询 Discover</h2></div>
+          <form id="discover-form" class="form-inline">
+            <input id="disc-skill" placeholder="skill，如 math" required autocomplete="off">
+            <input id="disc-target" placeholder="target（可选）" autocomplete="off">
+            <button type="submit" class="btn">查询</button>
+          </form>
+          <div id="found-result" class="found-result">尚未查询</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-head"><h2>等待队列 <span id="waiting-count" class="badge">0</span></h2></div>
+        <div id="waiting-list" class="list-box"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>活动会话 <span id="active-count" class="badge">0</span></h2></div>
+        <div id="active-list" class="list-box"></div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-head"><h2>交付结果</h2></div>
+        <div id="results-list" class="scroll"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>真实事件日志</h2></div>
+        <div id="log-list" class="scroll"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

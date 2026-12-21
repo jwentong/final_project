@@ -115,7 +115,8 @@ class Switch:
         actions = []
         for table in (self.active, self.waiting):
             for key in [k for k, t in table.items() if t.deadline <= now]:
-                self._finish(key, "expire", actions)
+                if key in table:            # 可能刚随到期的前驱一起被拒绝
+                    self._finish(key, "expire", actions)
         return actions
 
     def _finish(self, key, name, actions):

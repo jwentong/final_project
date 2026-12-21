@@ -99,3 +99,12 @@ class Switching(unittest.TestCase):
         self.assertEqual(self.send("discover", 1, skill="math", target=None), [["found", []]])
         self.assertEqual(self.job("y", 1), [["reject", "y"]])
         self.assertEqual(self.send("done", 4, id="x", agent="N"), [["result", "x"]])
+
+    def test_fractional_deadline_rounding(self):
+        self.mode = "custom"
+        self.node("N", delay=3)
+        now = 31 + 1 / 6
+        deadline = now + 3
+        self.assertGreater(deadline - now, 3)
+        self.assertEqual(self.job("fraction", now, deadline), [])
+        self.assertEqual(self.send("tick", deadline), [["expire", "fraction"]])

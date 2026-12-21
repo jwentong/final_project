@@ -1,0 +1,3 @@
+# Preserve reproducible experimental CSV bytes on Windows checkouts.
+results/*.csv text eol=lf
+student_tests/evidence/sweep.csv text eol=lf

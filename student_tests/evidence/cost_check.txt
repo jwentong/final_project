@@ -1,0 +1,11 @@
+paths verified 74880
+runs.csv 192 rows verified
+arrival random success 950 expired 490 never_started 158 cost_success 5416 cost_expired 1444
+arrival round_robin success 932 expired 508 never_started 157 cost_success 5378 cost_expired 1488
+arrival least_load success 936 expired 504 never_started 151 cost_success 5384 cost_expired 1502
+arrival custom success 1126 expired 314 never_started 314 cost_success 6179 cost_expired 0
+cost random success 1131 expired 309 never_started 61 cost_success 6446 cost_expired 982
+cost round_robin success 1138 expired 302 never_started 62 cost_success 6492 cost_expired 913
+cost least_load success 1142 expired 298 never_started 65 cost_success 6489 cost_expired 902
+cost custom success 1271 expired 169 never_started 167 cost_success 6997 cost_expired 5
+summary.csv 64 rows verified

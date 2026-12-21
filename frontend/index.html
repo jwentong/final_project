@@ -38,11 +38,15 @@
     <section class="card">
       <h2>发起请求</h2>
       <form id="request-form" autocomplete="off">
-        <label>任务 ID<input id="req-id" placeholder="留空自动编号"></label>
-        <label>技能<input id="req-skill" list="skill-list" placeholder="math"></label>
-        <label>允许时长（秒）<input id="req-allowed" type="number" min="1" step="1" value="20"></label>
+        <div class="row2">
+          <label>任务 ID<input id="req-id" placeholder="留空自动编号"></label>
+          <label>技能<input id="req-skill" list="skill-list" placeholder="math"></label>
+        </div>
+        <div class="row3b">
+          <label>允许时长（秒）<input id="req-allowed" type="number" min="1" step="1" value="20"></label>
+          <label>指定节点<select id="req-target"><option value="">任意（按策略选路）</option></select></label>
+        </div>
         <label>前驱依赖<input id="req-deps" placeholder="可选，如 T1,T2"></label>
-        <label>指定节点<select id="req-target"><option value="">任意（按策略选路）</option></select></label>
         <button type="submit" class="primary">提交请求</button>
       </form>
       <datalist id="skill-list"></datalist>

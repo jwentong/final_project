@@ -196,27 +196,35 @@ function renderTopology(view) {
   const nodes = view.nodes || [];
   const snapshot = view.snapshot || { online: [], waiting: [], active: {} };
   const n = nodes.length;
-  const cols = n ? Math.min(5, Math.max(1, Math.ceil(Math.sqrt(n)))) : 1;
+  const dense = n > 20 ? "mini" : (n > 12 ? "compact" : "");
+  const cols = n <= 1 ? 1 : n <= 4 ? 2 : n <= 6 ? 3 : Math.min(6, Math.ceil(Math.sqrt(n)));
   const rows = Math.max(1, Math.ceil(n / cols));
-  const cardW = 100, cardH = 58, gapX = 12, gapY = 18;
-  const areaX = 560, areaY = 26;
-  const W = areaX + cols * (cardW + gapX) + 16;
-  const H = Math.max(420, areaY + rows * (cardH + gapY) + 34);
+  const cardW = dense === "mini" ? 92 : dense === "compact" ? 112 : 150;
+  const cardH = dense === "mini" ? 44 : dense === "compact" ? 52 : 62;
+  const gapX = dense === "mini" ? 10 : dense === "compact" ? 14 : 24;
+  const gapY = dense === "mini" ? 16 : dense === "compact" ? 20 : 30;
+  const areaX = dense ? 480 : 520;
+  const gridW = cols * cardW + (cols - 1) * gapX;
+  const gridH = rows * cardH + (rows - 1) * gapY;
+  const W = areaX + gridW + 24;
+  const H = Math.max(340, gridH + (dense === "mini" ? 48 : 92));
   const cy = H / 2;
-  const rq = { x: 16, y: cy - 34, w: 128, h: 68 };
-  const sw = { x: 286, y: cy - 44, w: 140, h: 88 };
+  const rq = { x: 18, y: cy - 32, w: 130, h: 64 };
+  const sw = { x: 230, y: cy - 42, w: 150, h: 84 };
+  const gridTop = Math.round((H - gridH) / 2 + 6);
   const parts = [];
+  const edges = [];
 
   parts.push(`<g class="box requester">
     <rect x="${rq.x}" y="${rq.y}" width="${rq.w}" height="${rq.h}" rx="10"/>
-    <text x="${rq.x + rq.w / 2}" y="${rq.y + 28}" class="boxtitle">请求方 / 操作台</text>
-    <text x="${rq.x + rq.w / 2}" y="${rq.y + 47}" class="boxsub">发起 · 取消 · 查询</text>
+    <text x="${rq.x + rq.w / 2}" y="${rq.y + 27}" class="boxtitle">请求方 / 操作台</text>
+    <text x="${rq.x + rq.w / 2}" y="${rq.y + 46}" class="boxsub">发起 · 取消 · 查询</text>
   </g>`);
   parts.push(`<g class="box switchbox">
     <rect x="${sw.x}" y="${sw.y}" width="${sw.w}" height="${sw.h}" rx="10"/>
-    <text x="${sw.x + sw.w / 2}" y="${sw.y + 30}" class="boxtitle">Switch</text>
-    <text x="${sw.x + sw.w / 2}" y="${sw.y + 50}" class="boxsub">模式 ${esc(view.mode)}</text>
-    <text x="${sw.x + sw.w / 2}" y="${sw.y + 68}" class="boxsub">在线 ${snapshot.online.length} · 等待 ${snapshot.waiting.length} · 活动 ${Object.keys(snapshot.active).length}</text>
+    <text x="${sw.x + sw.w / 2}" y="${sw.y + 28}" class="boxtitle">Switch</text>
+    <text x="${sw.x + sw.w / 2}" y="${sw.y + 47}" class="boxsub">模式 ${esc(view.mode)}</text>
+    <text x="${sw.x + sw.w / 2}" y="${sw.y + 65}" class="boxsub">在线 ${snapshot.online.length} · 等待 ${snapshot.waiting.length} · 活动 ${Object.keys(snapshot.active).length}</text>
   </g>`);
   parts.push(`<line x1="${rq.x + rq.w}" y1="${cy}" x2="${sw.x}" y2="${cy}" class="link"/>`);
 
@@ -225,35 +233,47 @@ function renderTopology(view) {
     (activeByNode[nid] = activeByNode[nid] || []).push(tid);
   }
 
+  const sx = sw.x + sw.w;
   nodes.forEach((node, i) => {
     const col = i % cols;
     const row = Math.floor(i / cols);
     const x = areaX + col * (cardW + gapX);
-    const y = areaY + row * (cardH + gapY);
+    const y = gridTop + row * (cardH + gapY);
     const tasks = activeByNode[node.id] || [];
     const busy = tasks.length > 0;
-    const cls = ["nodecard", node.online ? "online" : "offline", busy ? "busy" : ""].join(" ");
-    const linkCls = ["link", "node-link", busy ? "active" : "", node.online ? "" : "off"].join(" ");
-    parts.push(`<line x1="${sw.x + sw.w}" y1="${cy}" x2="${x}" y2="${y + cardH / 2}" class="${linkCls}"/>`);
+    const cls = ["nodecard", dense, node.online ? "online" : "offline", busy ? "busy" : ""].filter(Boolean).join(" ");
+    const linkCls = ["link", "node-link", busy ? "active" : "", node.online ? "" : "off"].filter(Boolean).join(" ");
+    const ny = y + cardH / 2;
+    edges.push(`<path d="M ${sx} ${cy} C ${sx + 64} ${cy}, ${x - 64} ${ny}, ${x} ${ny}" class="${linkCls}"/>`);
+
+    const pad = dense ? 8 : 11;
+    const l1 = y + cardH * 0.33;
+    const l2 = y + cardH * 0.62;
+    const barH = dense === "mini" ? 5 : 7;
+    const barY = y + cardH - barH - (dense ? 7 : 9);
     const ratio = node.capacity ? Math.min(1, node.busy / node.capacity) : 0;
-    const barW = Math.max(0, (cardW - 20) * ratio);
+    const barW = Math.max(0, (cardW - 2 * pad) * ratio);
+    const loadText = node.online ? `${node.busy}/${node.capacity}` : "离线";
+    const showTasksInCard = dense === "mini" && busy;
+    const rightText = showTasksInCard ? tasks.join(",") : loadText;
     parts.push(`<g class="${cls}">
       <rect x="${x}" y="${y}" width="${cardW}" height="${cardH}" rx="8"/>
-      <text x="${x + 10}" y="${y + 17}" class="nid">${esc(node.id)}</text>
-      <text x="${x + cardW - 8}" y="${y + 17}" class="nmeta" text-anchor="end">${esc((node.skills || []).join(","))}</text>
-      <text x="${x + 10}" y="${y + 33}" class="nmeta">d=${node.delay} c=${node.cost} · ${node.online ? `${node.busy}/${node.capacity}` : "离线"}</text>
-      <rect x="${x + 10}" y="${y + 42}" width="${cardW - 20}" height="6" rx="3" class="bar-bg"/>
-      <rect x="${x + 10}" y="${y + 42}" width="${barW}" height="6" rx="3" class="bar-fill"/>
+      <text x="${x + pad}" y="${l1}" class="nid">${esc(node.id)}</text>
+      <text x="${x + cardW - pad}" y="${l1}" class="nskill" text-anchor="end">${esc((node.skills || []).join(","))}</text>
+      <text x="${x + pad}" y="${l2}" class="nmeta">d=${node.delay} c=${node.cost}</text>
+      <text x="${x + cardW - pad}" y="${l2}" class="nload" text-anchor="end"${showTasksInCard ? ' fill="#d97706"' : ""}>${esc(rightText)}</text>
+      <rect x="${x + pad}" y="${barY}" width="${cardW - 2 * pad}" height="${barH}" rx="${barH / 2}" class="bar-bg"/>
+      <rect x="${x + pad}" y="${barY}" width="${barW}" height="${barH}" rx="${barH / 2}" class="bar-fill"/>
     </g>`);
-    if (busy) {
-      parts.push(`<text x="${x + cardW / 2}" y="${y + cardH + 12}" class="tasktag">${esc(tasks.join(","))}</text>`);
+    if (busy && dense !== "mini") {
+      parts.push(`<text x="${x + cardW / 2}" y="${y + cardH + 13}" class="tasktag">${esc(tasks.join(","))}</text>`);
     }
   });
   if (!n) {
-    parts.push(`<text x="${areaX}" y="${areaY + 40}" class="nmeta">暂无节点，请在左侧注册节点</text>`);
+    parts.push(`<text x="${areaX}" y="${gridTop + 40}" class="nmeta">暂无节点，请在左侧注册节点</text>`);
   }
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  svg.innerHTML = parts.join("");
+  svg.innerHTML = parts.slice(0, 3).join("") + edges.join("") + parts.slice(3).join("");
 }
 
 /* ---------------- 队列 / 统计 / 日志 ---------------- */
@@ -525,6 +545,7 @@ function setView(view) {
   app.view = view;
   $("#tab-live").classList.toggle("active", view === "live");
   $("#tab-replay").classList.toggle("active", view === "replay");
+  document.querySelector("main").classList.toggle("replay", view === "replay");
   $("#live-controls").classList.toggle("hidden", view !== "live");
   $("#replay-bar").classList.toggle("hidden", view !== "replay");
   $("#mode-select").disabled = view !== "live";

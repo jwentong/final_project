@@ -14,6 +14,11 @@ WARMUP = 10                 # 估算均价时，先按 10 次平均报价起步�
 SETTLE = 5.0                # 估算利用率时给在线时长垫 5 秒，避免刚上线时除以接近 0 的数
 
 
+def jain(total, square, size):
+    """Jain 公平指数。全组都还没有负载时按最不均衡的 1/size 计。"""
+    return total ** 2 / (size * square) if square > 1e-12 else 1 / size
+
+
 class Node:
     """注册表中的一个服务节点。下线后对象仍保留，恢复时接着累计利用率。"""
 
@@ -284,11 +289,11 @@ class Switch:
         size, count = len(pool), self.skill_starts.get(skill, 0) + 1
         load = {n.id: n.used / n.capacity_time(now) for n in pool}
         total, square = sum(load.values()), sum(x * x for x in load.values())
-        current = total ** 2 / (size * square) if square else 1 / size
+        current = jain(total, square, size)
         gain = {}
         for node in pool:
             old = load[node.id]
             new = old + node.delay / node.capacity_time(now)
-            after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            after = jain(total - old + new, square - old ** 2 + new ** 2, size)
             gain[node.id] = count * (after - current)
         return gain

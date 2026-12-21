@@ -40,3 +40,11 @@
 * 成功率、平均成功时延、单位成功成本均按合并后的分子与分母计算。normalized_latency、fairness、utilization 和 throughput 使用三个等规模运行的算术平均值。前两项由记录器复核归一化时延并从教师模拟器读取公平性，后两项直接取教师模拟器的容量利用率与每秒完成数。
 
 三个业务种子用于检查趋势。请求是按秒成批到达的独立任务，这组结果不用于推断一般网络流量、依赖任务或隐藏评测成绩。
+
+## 作图和核算
+
+在项目根目录执行 python student_tests/check_results.py 可绕开汇总函数，按派发路径和注册单价复算每项费用，重新核对 192 行分种子数据、64 行汇总中的成功、时延、重试和费用等字段。不要启用 -O 模式。
+
+在已安装 Pillow 的绘图环境下执行 python results/figures.py。图 1 从 student_tests/evidence/trace.json 校验时序，图 2 至图 5 读取 summary.csv，依次生成 timing.png、arrival.png、nodes.png、failure.png、cost.png。曲线下的同色同形标识对应各策略，表中数值沿用纵轴单位。成本图由柱下双语标签标明策略。图 2 至图 4 保留局部纵轴刻度以辨别差异，图 5 从零起算。原始 PNG 已随项目提供。
+
+制图环境为 Python 3.12.16、Pillow 13.0.0，默认使用 Windows 微软雅黑常规及粗体字库。其他平台可通过进程变量 CHART_FONT 和 CHART_BOLD 分别指向中文字体文件。核心、操作台、数据仿真与核算只用标准库和教师文件。

@@ -5,13 +5,13 @@
 |任务|前置条件|实现文件|验收命令|完成情况|
 |---|---|---|---|---|
 |1 规格与计划|读完任务书、协议、评分公式|`docs/SPEC.md`、`docs/PLAN.md`|人工核对|完成|
-|2 自拟测试|1|`student_tests/`|`python -m unittest discover -s student_tests -v`，实现前应失败|未开始|
-|3 注册、发现、转发、回执|2|`student.py`|`python run_public_tests.py`|未开始|
-|4 排队、依赖、取消、到期、改路|3|`student.py`|公开测试 30/30|未开始|
-|5 custom 策略|4|`student.py`|`python results/score_custom.py`|未开始|
-|6 操作台|4|`frontend/`|`python frontend/console.py`|未开始|
-|7 四组对照实验|5|`results/`|`python results/run_experiments.py`|未开始|
-|8 验收记录与报告|1–7|`docs/ACCEPTANCE.md`、`report/REPORT.docx`|对照 SPEC 第 7 节逐项检查|未开始|
+|2 自拟测试|1|`student_tests/`|`python -m unittest discover -s student_tests -t . -v`，实现前应失败|完成|
+|3 注册、发现、转发、回执|2|`student.py`|`python run_public_tests.py`|完成|
+|4 排队、依赖、取消、到期、改路|3|`student.py`|公开测试 30/30|完成|
+|5 custom 策略|4|`student.py`|`python results/score_custom.py`|完成|
+|6 操作台|4|`frontend/`|`python frontend/console.py`|完成|
+|7 四组对照实验|5|`results/`|`python results/run_experiments.py`|完成|
+|8 验收记录与报告|1–7|`docs/ACCEPTANCE.md`、`report/REPORT.docx`|对照 SPEC 第 7 节逐项检查|完成|
 
 ## 顺序上的考虑
 

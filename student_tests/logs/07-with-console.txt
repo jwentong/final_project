@@ -20,6 +20,6 @@ test_old_receipt_from_same_node_is_ignored (student_tests.test_stale_receipt.Sta
 test_receipt_at_deadline_is_not_delivered (student_tests.test_stale_receipt.StaleReceipt.test_receipt_at_deadline_is_not_delivered) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 4.885s
+Ran 15 tests in 3.942s
 
 OK

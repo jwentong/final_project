@@ -55,6 +55,17 @@ git commit -m "完成交换机、验证和性能分析"
 git push
 ~~~
 
+本地交付还包括自拟测试、交互操作台和四组可复现实验。生成 Word 报告前先生成实验数据：
+
+~~~bash
+python -m unittest discover -s student_tests -v
+python frontend/console.py --mode custom
+python results/run_experiments.py --seed 42
+python report/build_report.py
+~~~
+
+实验脚本在 results/generated 下生成配置、CSV 原始指标和四张 SVG 图。报告生成器保留课程模板的答题纸与签名页，将三张架构/时序图和四张实验图嵌入 Word 报告；提交前请本人填写封面个人信息并核验报告与课程要求。
+
 在 GitHub 选择 Compare & pull request，目标为 jwentong/final_project 的 main。PR 标题严格使用 **现代交换期末-本人姓名-完整学号**，例如 `现代交换期末-示例同学-0000000000`。公开 PR 的标题和内容对外可见。每人保留一个开放 PR，后续推送到同一分支，如有机器人评论，请核对提交编号。若未收到回评，请保留本地测试输出与提交编号。最终版本以教师截止时锁定的开放 PR 为准。具体截止时间及展示安排以课程通知为准。
 
 ## 常见问题

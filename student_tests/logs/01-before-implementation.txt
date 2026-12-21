@@ -1,0 +1,601 @@
+$ python -m unittest discover -s student_tests -t . -v
+test_cancelled_root_rejects_all_descendants (student_tests.test_dependency.Dependency.test_cancelled_root_rejects_all_descendants) ... FAIL
+test_request_after_failed_predecessor_is_rejected (student_tests.test_dependency.Dependency.test_request_after_failed_predecessor_is_rejected) ... FAIL
+test_terminal_actions_come_before_new_dispatch (student_tests.test_dependency.Dependency.test_terminal_actions_come_before_new_dispatch)
+取消占着唯一并发位的任务，释放后排队的任务马上派发。 ... FAIL
+test_failure_path (student_tests.test_failover.Failover.test_failure_path) ... FAIL
+test_normal_path (student_tests.test_failover.Failover.test_normal_path) ... FAIL
+test_t1_is_delivered_once_and_released (student_tests.test_first_exchange.FirstExchange.test_t1_is_delivered_once_and_released) ... FAIL
+test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) ... 
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='static', group=1) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='static', group=2) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='static', group=3) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='static', group=4) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='static', group=5) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='static', group=6) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='static', group=7) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='static', group=8) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='random', group=1) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='random', group=2) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='random', group=3) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='random', group=4) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='random', group=5) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='random', group=6) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='random', group=7) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='random', group=8) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='round_robin', group=1) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='round_robin', group=2) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='round_robin', group=3) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='round_robin', group=4) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='round_robin', group=5) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='round_robin', group=6) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='round_robin', group=7) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='round_robin', group=8) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='least_load', group=1) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='least_load', group=2) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='least_load', group=3) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='least_load', group=4) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='least_load', group=5) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='least_load', group=6) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='least_load', group=7) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='least_load', group=8) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='custom', group=1) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='custom', group=2) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='custom', group=3) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='custom', group=4) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='custom', group=5) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='custom', group=6) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='custom', group=7) ... ERROR
+  test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='custom', group=8) ... ERROR
+test_same_input_gives_same_output (student_tests.test_scenarios.Scenarios.test_same_input_gives_same_output) ... ERROR
+test_old_receipt_from_same_node_is_ignored (student_tests.test_stale_receipt.StaleReceipt.test_old_receipt_from_same_node_is_ignored) ... FAIL
+test_receipt_at_deadline_is_not_delivered (student_tests.test_stale_receipt.StaleReceipt.test_receipt_at_deadline_is_not_delivered) ... FAIL
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='static', group=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='static', group=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='static', group=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='static', group=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='static', group=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='static', group=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='static', group=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='static', group=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='random', group=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='random', group=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='random', group=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='random', group=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='random', group=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='random', group=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='random', group=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='random', group=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='round_robin', group=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='round_robin', group=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='round_robin', group=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='round_robin', group=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='round_robin', group=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='round_robin', group=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='round_robin', group=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='round_robin', group=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='least_load', group=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='least_load', group=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='least_load', group=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='least_load', group=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='least_load', group=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='least_load', group=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='least_load', group=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='least_load', group=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='custom', group=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='custom', group=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='custom', group=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='custom', group=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='custom', group=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='custom', group=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='custom', group=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) (mode='custom', group=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 27, in test_every_group_is_legal_for_every_mode
+    result = simulate(direct(), scenario(group, 7, size), mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+ERROR: test_same_input_gives_same_output (student_tests.test_scenarios.Scenarios.test_same_input_gives_same_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_scenarios.py", line 32, in test_same_input_gives_same_output
+    first = simulate(direct(), scenario(8, 11, 160), mode)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "simulator.py", line 80, in simulate
+    raise ValueError("动作必须是列表")
+ValueError: 动作必须是列表
+
+======================================================================
+FAIL: test_cancelled_root_rejects_all_descendants (student_tests.test_dependency.Dependency.test_cancelled_root_rejects_all_descendants)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_dependency.py", line 17, in test_cancelled_root_rejects_all_descendants
+    self.assertEqual(out[-1], [["cancelled", "root"], ["reject", "left"], ["reject", "join"]])
+AssertionError: None != [['cancelled', 'root'], ['reject', 'left'], ['reject', 'join']]
+
+======================================================================
+FAIL: test_request_after_failed_predecessor_is_rejected (student_tests.test_dependency.Dependency.test_request_after_failed_predecessor_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_dependency.py", line 25, in test_request_after_failed_predecessor_is_rejected
+    self.assertEqual(out[-1], [["reject", "late"]])
+AssertionError: None != [['reject', 'late']]
+
+======================================================================
+FAIL: test_terminal_actions_come_before_new_dispatch (student_tests.test_dependency.Dependency.test_terminal_actions_come_before_new_dispatch)
+取消占着唯一并发位的任务，释放后排队的任务马上派发。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_dependency.py", line 36, in test_terminal_actions_come_before_new_dispatch
+    self.assertEqual(out[-1], [["cancelled", "root"], ["reject", "child"], ["start", "other", "A"]])
+AssertionError: None != [['cancelled', 'root'], ['reject', 'child'], ['start', 'other', 'A']]
+
+======================================================================
+FAIL: test_failure_path (student_tests.test_failover.Failover.test_failure_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_failover.py", line 22, in test_failure_path
+    self.assertEqual(out[2:], [
+AssertionError: Lists differ: [None, None, None, None] != [[['start', 'T1', 'A']], [['start', 'T1', 'B']], [], [['result', 'T1']]]
+
+First differing element 0:
+None
+[['start', 'T1', 'A']]
+
+- [None, None, None, None]
++ [[['start', 'T1', 'A']], [['start', 'T1', 'B']], [], [['result', 'T1']]]
+
+======================================================================
+FAIL: test_normal_path (student_tests.test_failover.Failover.test_normal_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_failover.py", line 13, in test_normal_path
+    self.assertEqual(out[2:], [[["start", "T1", "A"]], [["result", "T1"]]])
+AssertionError: Lists differ: [None, None] != [[['start', 'T1', 'A']], [['result', 'T1']]]
+
+First differing element 0:
+None
+[['start', 'T1', 'A']]
+
+- [None, None]
++ [[['start', 'T1', 'A']], [['result', 'T1']]]
+
+======================================================================
+FAIL: test_t1_is_delivered_once_and_released (student_tests.test_first_exchange.FirstExchange.test_t1_is_delivered_once_and_released)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_first_exchange.py", line 15, in test_t1_is_delivered_once_and_released
+    self.assertEqual(out, [[], [], [["found", ["A", "B"]]], [["start", "T1", "B"]]])
+AssertionError: Lists differ: [None, None, None, None] != [[], [], [['found', ['A', 'B']]], [['start', 'T1', 'B']]]
+
+First differing element 0:
+None
+[]
+
+- [None, None, None, None]
++ [[], [], [['found', ['A', 'B']]], [['start', 'T1', 'B']]]
+
+======================================================================
+FAIL: test_old_receipt_from_same_node_is_ignored (student_tests.test_stale_receipt.StaleReceipt.test_old_receipt_from_same_node_is_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_stale_receipt.py", line 20, in test_old_receipt_from_same_node_is_ignored
+    self.assertEqual(out[1:4], [[["start", "T1", "A"]], [], [["start", "T1", "A"]]])
+AssertionError: Lists differ: [None, None, None] != [[['start', 'T1', 'A']], [], [['start', 'T1', 'A']]]
+
+First differing element 0:
+None
+[['start', 'T1', 'A']]
+
+- [None, None, None]
++ [[['start', 'T1', 'A']], [], [['start', 'T1', 'A']]]
+
+======================================================================
+FAIL: test_receipt_at_deadline_is_not_delivered (student_tests.test_stale_receipt.StaleReceipt.test_receipt_at_deadline_is_not_delivered)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_stale_receipt.py", line 32, in test_receipt_at_deadline_is_not_delivered
+    self.assertEqual(out[2], [["expire", "T1"]], "必须在截止时刻之前交付")
+AssertionError: None != [['expire', 'T1']] : 必须在截止时刻之前交付
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.050s
+
+FAILED (failures=8, errors=41)

@@ -1,0 +1,910 @@
+{
+  "arrival_rate": [
+    {
+      "scale": 0.5,
+      "arrival_rate": 0.1602,
+      "mode": "static",
+      "rate": 100.0,
+      "avg_service_delay": 4.4,
+      "cost": 4.87
+    },
+    {
+      "scale": 0.5,
+      "arrival_rate": 0.1602,
+      "mode": "random",
+      "rate": 100.0,
+      "avg_service_delay": 4.32,
+      "cost": 5.35
+    },
+    {
+      "scale": 0.5,
+      "arrival_rate": 0.1602,
+      "mode": "round_robin",
+      "rate": 100.0,
+      "avg_service_delay": 4.78,
+      "cost": 5.48
+    },
+    {
+      "scale": 0.5,
+      "arrival_rate": 0.1602,
+      "mode": "least_load",
+      "rate": 100.0,
+      "avg_service_delay": 4.45,
+      "cost": 4.88
+    },
+    {
+      "scale": 0.5,
+      "arrival_rate": 0.1602,
+      "mode": "custom",
+      "rate": 100.0,
+      "avg_service_delay": 2.39,
+      "cost": 4.26
+    },
+    {
+      "scale": 1.0,
+      "arrival_rate": 0.3204,
+      "mode": "static",
+      "rate": 100.0,
+      "avg_service_delay": 3.94,
+      "cost": 4.75
+    },
+    {
+      "scale": 1.0,
+      "arrival_rate": 0.3204,
+      "mode": "random",
+      "rate": 100.0,
+      "avg_service_delay": 4.18,
+      "cost": 5.33
+    },
+    {
+      "scale": 1.0,
+      "arrival_rate": 0.3204,
+      "mode": "round_robin",
+      "rate": 100.0,
+      "avg_service_delay": 4.55,
+      "cost": 5.42
+    },
+    {
+      "scale": 1.0,
+      "arrival_rate": 0.3204,
+      "mode": "least_load",
+      "rate": 100.0,
+      "avg_service_delay": 4.09,
+      "cost": 4.78
+    },
+    {
+      "scale": 1.0,
+      "arrival_rate": 0.3204,
+      "mode": "custom",
+      "rate": 100.0,
+      "avg_service_delay": 2.49,
+      "cost": 4.28
+    },
+    {
+      "scale": 2.0,
+      "arrival_rate": 0.6408,
+      "mode": "static",
+      "rate": 100.0,
+      "avg_service_delay": 3.71,
+      "cost": 4.74
+    },
+    {
+      "scale": 2.0,
+      "arrival_rate": 0.6408,
+      "mode": "random",
+      "rate": 100.0,
+      "avg_service_delay": 4.03,
+      "cost": 5.21
+    },
+    {
+      "scale": 2.0,
+      "arrival_rate": 0.6408,
+      "mode": "round_robin",
+      "rate": 100.0,
+      "avg_service_delay": 4.41,
+      "cost": 5.4
+    },
+    {
+      "scale": 2.0,
+      "arrival_rate": 0.6408,
+      "mode": "least_load",
+      "rate": 100.0,
+      "avg_service_delay": 3.86,
+      "cost": 4.77
+    },
+    {
+      "scale": 2.0,
+      "arrival_rate": 0.6408,
+      "mode": "custom",
+      "rate": 100.0,
+      "avg_service_delay": 2.81,
+      "cost": 4.43
+    },
+    {
+      "scale": 4.0,
+      "arrival_rate": 1.2816,
+      "mode": "static",
+      "rate": 100.0,
+      "avg_service_delay": 3.5,
+      "cost": 4.88
+    },
+    {
+      "scale": 4.0,
+      "arrival_rate": 1.2816,
+      "mode": "random",
+      "rate": 100.0,
+      "avg_service_delay": 3.7,
+      "cost": 5.12
+    },
+    {
+      "scale": 4.0,
+      "arrival_rate": 1.2816,
+      "mode": "round_robin",
+      "rate": 100.0,
+      "avg_service_delay": 4.12,
+      "cost": 5.31
+    },
+    {
+      "scale": 4.0,
+      "arrival_rate": 1.2816,
+      "mode": "least_load",
+      "rate": 100.0,
+      "avg_service_delay": 3.7,
+      "cost": 4.92
+    },
+    {
+      "scale": 4.0,
+      "arrival_rate": 1.2816,
+      "mode": "custom",
+      "rate": 100.0,
+      "avg_service_delay": 3.2,
+      "cost": 4.74
+    },
+    {
+      "scale": 8.0,
+      "arrival_rate": 2.5631,
+      "mode": "static",
+      "rate": 100.0,
+      "avg_service_delay": 3.5325,
+      "cost": 4.82
+    },
+    {
+      "scale": 8.0,
+      "arrival_rate": 2.5631,
+      "mode": "random",
+      "rate": 100.0,
+      "avg_service_delay": 3.80625,
+      "cost": 5.08
+    },
+    {
+      "scale": 8.0,
+      "arrival_rate": 2.5631,
+      "mode": "round_robin",
+      "rate": 100.0,
+      "avg_service_delay": 3.72,
+      "cost": 5.07
+    },
+    {
+      "scale": 8.0,
+      "arrival_rate": 2.5631,
+      "mode": "least_load",
+      "rate": 100.0,
+      "avg_service_delay": 3.48875,
+      "cost": 4.82
+    },
+    {
+      "scale": 8.0,
+      "arrival_rate": 2.5631,
+      "mode": "custom",
+      "rate": 100.0,
+      "avg_service_delay": 3.32875,
+      "cost": 4.77
+    },
+    {
+      "scale": 16.0,
+      "arrival_rate": 5.1262,
+      "mode": "static",
+      "rate": 100.0,
+      "avg_service_delay": 4.52875,
+      "cost": 4.96
+    },
+    {
+      "scale": 16.0,
+      "arrival_rate": 5.1262,
+      "mode": "random",
+      "rate": 100.0,
+      "avg_service_delay": 4.595625,
+      "cost": 4.99
+    },
+    {
+      "scale": 16.0,
+      "arrival_rate": 5.1262,
+      "mode": "round_robin",
+      "rate": 100.0,
+      "avg_service_delay": 4.6225,
+      "cost": 5.02
+    },
+    {
+      "scale": 16.0,
+      "arrival_rate": 5.1262,
+      "mode": "least_load",
+      "rate": 99.0,
+      "avg_service_delay": 4.497474747474747,
+      "cost": 5.02020202020202
+    },
+    {
+      "scale": 16.0,
+      "arrival_rate": 5.1262,
+      "mode": "custom",
+      "rate": 100.0,
+      "avg_service_delay": 4.551875,
+      "cost": 4.96
+    },
+    {
+      "scale": 32.0,
+      "arrival_rate": 10.2524,
+      "mode": "static",
+      "rate": 99.0,
+      "avg_service_delay": 6.0331439393939394,
+      "cost": 4.898989898989899
+    },
+    {
+      "scale": 32.0,
+      "arrival_rate": 10.2524,
+      "mode": "random",
+      "rate": 99.0,
+      "avg_service_delay": 6.111111111111111,
+      "cost": 4.898989898989899
+    },
+    {
+      "scale": 32.0,
+      "arrival_rate": 10.2524,
+      "mode": "round_robin",
+      "rate": 99.0,
+      "avg_service_delay": 6.267676767676767,
+      "cost": 4.96969696969697
+    },
+    {
+      "scale": 32.0,
+      "arrival_rate": 10.2524,
+      "mode": "least_load",
+      "rate": 99.0,
+      "avg_service_delay": 6.07260101010101,
+      "cost": 4.898989898989899
+    },
+    {
+      "scale": 32.0,
+      "arrival_rate": 10.2524,
+      "mode": "custom",
+      "rate": 99.0,
+      "avg_service_delay": 6.027462121212121,
+      "cost": 4.858585858585859
+    }
+  ],
+  "node_count": [
+    {
+      "node_count": 4,
+      "mode": "static",
+      "avg_service_delay": 7.173333333333333,
+      "rate": 75.0
+    },
+    {
+      "node_count": 4,
+      "mode": "random",
+      "avg_service_delay": 8.013333333333334,
+      "rate": 75.0
+    },
+    {
+      "node_count": 4,
+      "mode": "round_robin",
+      "avg_service_delay": 8.013333333333334,
+      "rate": 75.0
+    },
+    {
+      "node_count": 4,
+      "mode": "least_load",
+      "avg_service_delay": 7.173333333333333,
+      "rate": 75.0
+    },
+    {
+      "node_count": 4,
+      "mode": "custom",
+      "avg_service_delay": 8.064102564102564,
+      "rate": 78.0
+    },
+    {
+      "node_count": 8,
+      "mode": "static",
+      "avg_service_delay": 6.610526315789474,
+      "rate": 95.0
+    },
+    {
+      "node_count": 8,
+      "mode": "random",
+      "avg_service_delay": 6.5473684210526315,
+      "rate": 95.0
+    },
+    {
+      "node_count": 8,
+      "mode": "round_robin",
+      "avg_service_delay": 6.5473684210526315,
+      "rate": 95.0
+    },
+    {
+      "node_count": 8,
+      "mode": "least_load",
+      "avg_service_delay": 6.610526315789474,
+      "rate": 95.0
+    },
+    {
+      "node_count": 8,
+      "mode": "custom",
+      "avg_service_delay": 6.214285714285714,
+      "rate": 98.0
+    },
+    {
+      "node_count": 12,
+      "mode": "static",
+      "avg_service_delay": 3.23,
+      "rate": 100.0
+    },
+    {
+      "node_count": 12,
+      "mode": "random",
+      "avg_service_delay": 4.07,
+      "rate": 100.0
+    },
+    {
+      "node_count": 12,
+      "mode": "round_robin",
+      "avg_service_delay": 4.1,
+      "rate": 100.0
+    },
+    {
+      "node_count": 12,
+      "mode": "least_load",
+      "avg_service_delay": 3.15,
+      "rate": 100.0
+    },
+    {
+      "node_count": 12,
+      "mode": "custom",
+      "avg_service_delay": 2.07,
+      "rate": 100.0
+    },
+    {
+      "node_count": 16,
+      "mode": "static",
+      "avg_service_delay": 4.33,
+      "rate": 100.0
+    },
+    {
+      "node_count": 16,
+      "mode": "random",
+      "avg_service_delay": 4.36,
+      "rate": 100.0
+    },
+    {
+      "node_count": 16,
+      "mode": "round_robin",
+      "avg_service_delay": 4.1,
+      "rate": 100.0
+    },
+    {
+      "node_count": 16,
+      "mode": "least_load",
+      "avg_service_delay": 3.86,
+      "rate": 100.0
+    },
+    {
+      "node_count": 16,
+      "mode": "custom",
+      "avg_service_delay": 1.95,
+      "rate": 100.0
+    },
+    {
+      "node_count": 20,
+      "mode": "static",
+      "avg_service_delay": 3.41,
+      "rate": 100.0
+    },
+    {
+      "node_count": 20,
+      "mode": "random",
+      "avg_service_delay": 4.71,
+      "rate": 100.0
+    },
+    {
+      "node_count": 20,
+      "mode": "round_robin",
+      "avg_service_delay": 4.0,
+      "rate": 100.0
+    },
+    {
+      "node_count": 20,
+      "mode": "least_load",
+      "avg_service_delay": 3.44,
+      "rate": 100.0
+    },
+    {
+      "node_count": 20,
+      "mode": "custom",
+      "avg_service_delay": 1.97,
+      "rate": 100.0
+    },
+    {
+      "node_count": 30,
+      "mode": "static",
+      "avg_service_delay": 4.37,
+      "rate": 100.0
+    },
+    {
+      "node_count": 30,
+      "mode": "random",
+      "avg_service_delay": 5.04,
+      "rate": 100.0
+    },
+    {
+      "node_count": 30,
+      "mode": "round_robin",
+      "avg_service_delay": 5.84,
+      "rate": 100.0
+    },
+    {
+      "node_count": 30,
+      "mode": "least_load",
+      "avg_service_delay": 4.05,
+      "rate": 100.0
+    },
+    {
+      "node_count": 30,
+      "mode": "custom",
+      "avg_service_delay": 3.12,
+      "rate": 100.0
+    }
+  ],
+  "offline_ratio": [
+    {
+      "offline_ratio": 0,
+      "fault_time": 125,
+      "mode": "static",
+      "rate": 100.0,
+      "avg_service_delay": 3.895
+    },
+    {
+      "offline_ratio": 0,
+      "fault_time": 125,
+      "mode": "random",
+      "rate": 100.0,
+      "avg_service_delay": 4.88
+    },
+    {
+      "offline_ratio": 0,
+      "fault_time": 125,
+      "mode": "round_robin",
+      "rate": 100.0,
+      "avg_service_delay": 4.62
+    },
+    {
+      "offline_ratio": 0,
+      "fault_time": 125,
+      "mode": "least_load",
+      "rate": 100.0,
+      "avg_service_delay": 3.86
+    },
+    {
+      "offline_ratio": 0,
+      "fault_time": 125,
+      "mode": "custom",
+      "rate": 100.0,
+      "avg_service_delay": 2.475
+    },
+    {
+      "offline_ratio": 10,
+      "fault_time": 125,
+      "mode": "static",
+      "rate": 100.0,
+      "avg_service_delay": 3.895
+    },
+    {
+      "offline_ratio": 10,
+      "fault_time": 125,
+      "mode": "random",
+      "rate": 100.0,
+      "avg_service_delay": 4.945
+    },
+    {
+      "offline_ratio": 10,
+      "fault_time": 125,
+      "mode": "round_robin",
+      "rate": 100.0,
+      "avg_service_delay": 4.575
+    },
+    {
+      "offline_ratio": 10,
+      "fault_time": 125,
+      "mode": "least_load",
+      "rate": 100.0,
+      "avg_service_delay": 3.86
+    },
+    {
+      "offline_ratio": 10,
+      "fault_time": 125,
+      "mode": "custom",
+      "rate": 100.0,
+      "avg_service_delay": 2.535
+    },
+    {
+      "offline_ratio": 20,
+      "fault_time": 125,
+      "mode": "static",
+      "rate": 100.0,
+      "avg_service_delay": 4.28
+    },
+    {
+      "offline_ratio": 20,
+      "fault_time": 125,
+      "mode": "random",
+      "rate": 100.0,
+      "avg_service_delay": 4.9
+    },
+    {
+      "offline_ratio": 20,
+      "fault_time": 125,
+      "mode": "round_robin",
+      "rate": 100.0,
+      "avg_service_delay": 4.615
+    },
+    {
+      "offline_ratio": 20,
+      "fault_time": 125,
+      "mode": "least_load",
+      "rate": 100.0,
+      "avg_service_delay": 4.045
+    },
+    {
+      "offline_ratio": 20,
+      "fault_time": 125,
+      "mode": "custom",
+      "rate": 100.0,
+      "avg_service_delay": 2.535
+    },
+    {
+      "offline_ratio": 30,
+      "fault_time": 125,
+      "mode": "static",
+      "rate": 100.0,
+      "avg_service_delay": 4.1
+    },
+    {
+      "offline_ratio": 30,
+      "fault_time": 125,
+      "mode": "random",
+      "rate": 100.0,
+      "avg_service_delay": 4.735
+    },
+    {
+      "offline_ratio": 30,
+      "fault_time": 125,
+      "mode": "round_robin",
+      "rate": 100.0,
+      "avg_service_delay": 4.25
+    },
+    {
+      "offline_ratio": 30,
+      "fault_time": 125,
+      "mode": "least_load",
+      "rate": 100.0,
+      "avg_service_delay": 3.88
+    },
+    {
+      "offline_ratio": 30,
+      "fault_time": 125,
+      "mode": "custom",
+      "rate": 100.0,
+      "avg_service_delay": 2.535
+    },
+    {
+      "offline_ratio": 40,
+      "fault_time": 125,
+      "mode": "static",
+      "rate": 94.0,
+      "avg_service_delay": 4.154255319148936
+    },
+    {
+      "offline_ratio": 40,
+      "fault_time": 125,
+      "mode": "random",
+      "rate": 94.0,
+      "avg_service_delay": 4.776595744680851
+    },
+    {
+      "offline_ratio": 40,
+      "fault_time": 125,
+      "mode": "round_robin",
+      "rate": 94.0,
+      "avg_service_delay": 4.4361702127659575
+    },
+    {
+      "offline_ratio": 40,
+      "fault_time": 125,
+      "mode": "least_load",
+      "rate": 94.0,
+      "avg_service_delay": 3.9202127659574466
+    },
+    {
+      "offline_ratio": 40,
+      "fault_time": 125,
+      "mode": "custom",
+      "rate": 94.0,
+      "avg_service_delay": 2.5372340425531914
+    },
+    {
+      "offline_ratio": 50,
+      "fault_time": 125,
+      "mode": "static",
+      "rate": 84.0,
+      "avg_service_delay": 4.529761904761905
+    },
+    {
+      "offline_ratio": 50,
+      "fault_time": 125,
+      "mode": "random",
+      "rate": 84.0,
+      "avg_service_delay": 4.970238095238095
+    },
+    {
+      "offline_ratio": 50,
+      "fault_time": 125,
+      "mode": "round_robin",
+      "rate": 84.0,
+      "avg_service_delay": 4.488095238095238
+    },
+    {
+      "offline_ratio": 50,
+      "fault_time": 125,
+      "mode": "least_load",
+      "rate": 84.0,
+      "avg_service_delay": 4.267857142857143
+    },
+    {
+      "offline_ratio": 50,
+      "fault_time": 125,
+      "mode": "custom",
+      "rate": 84.0,
+      "avg_service_delay": 2.7202380952380953
+    }
+  ],
+  "strategy_cost": [
+    {
+      "mode": "static",
+      "weighted_cost": 5.897637795275591,
+      "group_costs": [
+        {
+          "group": 1,
+          "cost": 4.75,
+          "rate": 1.0
+        },
+        {
+          "group": 2,
+          "cost": 5.7685,
+          "rate": 1.0
+        },
+        {
+          "group": 3,
+          "cost": 5.955,
+          "rate": 1.0
+        },
+        {
+          "group": 4,
+          "cost": 6.703703703703703,
+          "rate": 0.4725
+        },
+        {
+          "group": 5,
+          "cost": 6.498721227621483,
+          "rate": 0.782
+        },
+        {
+          "group": 6,
+          "cost": 5.636666666666667,
+          "rate": 1.0
+        },
+        {
+          "group": 7,
+          "cost": 5.840314136125654,
+          "rate": 0.955
+        },
+        {
+          "group": 8,
+          "cost": 6.010791366906475,
+          "rate": 0.9266666666666666
+        }
+      ]
+    },
+    {
+      "mode": "random",
+      "weighted_cost": 5.994212962962963,
+      "group_costs": [
+        {
+          "group": 1,
+          "cost": 5.33,
+          "rate": 1.0
+        },
+        {
+          "group": 2,
+          "cost": 5.9654827413706855,
+          "rate": 0.9995
+        },
+        {
+          "group": 3,
+          "cost": 5.885,
+          "rate": 1.0
+        },
+        {
+          "group": 4,
+          "cost": 6.594736842105263,
+          "rate": 0.475
+        },
+        {
+          "group": 5,
+          "cost": 6.4961636828644505,
+          "rate": 0.782
+        },
+        {
+          "group": 6,
+          "cost": 5.623333333333333,
+          "rate": 1.0
+        },
+        {
+          "group": 7,
+          "cost": 6.002638522427441,
+          "rate": 0.9475
+        },
+        {
+          "group": 8,
+          "cost": 5.932263814616756,
+          "rate": 0.935
+        }
+      ]
+    },
+    {
+      "mode": "round_robin",
+      "weighted_cost": 5.966341689879294,
+      "group_costs": [
+        {
+          "group": 1,
+          "cost": 5.42,
+          "rate": 1.0
+        },
+        {
+          "group": 2,
+          "cost": 5.908454227113557,
+          "rate": 0.9995
+        },
+        {
+          "group": 3,
+          "cost": 5.875,
+          "rate": 1.0
+        },
+        {
+          "group": 4,
+          "cost": 6.610526315789474,
+          "rate": 0.475
+        },
+        {
+          "group": 5,
+          "cost": 6.491048593350383,
+          "rate": 0.782
+        },
+        {
+          "group": 6,
+          "cost": 5.59,
+          "rate": 1.0
+        },
+        {
+          "group": 7,
+          "cost": 5.9765625,
+          "rate": 0.96
+        },
+        {
+          "group": 8,
+          "cost": 5.944852941176471,
+          "rate": 0.9066666666666666
+        }
+      ]
+    },
+    {
+      "mode": "least_load",
+      "weighted_cost": 5.8197781885397415,
+      "group_costs": [
+        {
+          "group": 1,
+          "cost": 4.78,
+          "rate": 1.0
+        },
+        {
+          "group": 2,
+          "cost": 5.7235,
+          "rate": 1.0
+        },
+        {
+          "group": 3,
+          "cost": 5.885,
+          "rate": 1.0
+        },
+        {
+          "group": 4,
+          "cost": 6.645502645502646,
+          "rate": 0.4725
+        },
+        {
+          "group": 5,
+          "cost": 6.483375959079284,
+          "rate": 0.782
+        },
+        {
+          "group": 6,
+          "cost": 5.8133333333333335,
+          "rate": 1.0
+        },
+        {
+          "group": 7,
+          "cost": 5.9328165374677,
+          "rate": 0.9675
+        },
+        {
+          "group": 8,
+          "cost": 5.4866310160427805,
+          "rate": 0.935
+        }
+      ]
+    },
+    {
+      "mode": "custom",
+      "weighted_cost": 5.540528233151184,
+      "group_costs": [
+        {
+          "group": 1,
+          "cost": 4.28,
+          "rate": 1.0
+        },
+        {
+          "group": 2,
+          "cost": 5.6473236618309155,
+          "rate": 0.9995
+        },
+        {
+          "group": 3,
+          "cost": 5.87,
+          "rate": 1.0
+        },
+        {
+          "group": 4,
+          "cost": 6.045918367346939,
+          "rate": 0.49
+        },
+        {
+          "group": 5,
+          "cost": 6.019753086419753,
+          "rate": 0.81
+        },
+        {
+          "group": 6,
+          "cost": 5.183333333333334,
+          "rate": 1.0
+        },
+        {
+          "group": 7,
+          "cost": 5.659147869674185,
+          "rate": 0.9975
+        },
+        {
+          "group": 8,
+          "cost": 4.777403035413154,
+          "rate": 0.9883333333333333
+        }
+      ]
+    }
+  ]
+}

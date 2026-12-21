@@ -1,50 +1,48 @@
-# 四策略控制实验
+# 实验结果
 
-在项目根目录执行 `python results/experiment.py`。Python 3.12 标准库即可。运行前先在内存中核对教师模拟器的计费、时延和终态统计。脚本仅在本目录写入下表所列数据文件。固定种子后可以重新生成，保留原版证据，不随意清理。
+## 复现
+
+在项目根目录依次运行。除画图外只用标准库，画图需要 matplotlib。
+
+```bash
+python results/run_experiments.py                          # 生成 raw.csv、summary.csv
+python results/latency_check.py > results/latency_check.txt
+python results/counterexample.py > results/counterexample.txt
+python results/score_custom.py                             # 生成 score.json
+python results/ablation.py > results/ablation.txt
+python results/run_limits.py > results/limits.txt
+python results/plot_figures.py                             # 生成四张图
+```
 
 |文件|内容|
 |---|---|
-|experiment.py|定义节点、事件、实验点、独立记账和多种子聚合逻辑|
-|inputs.jsonl.gz|每行一个唯一工况的业务输入，含节点、请求、故障和时刻|
-|failures.csv|每个故障节点的 ID、能力、下线时刻及故障占比|
-|tasks.csv.gz|每个独立运行中每一项任务的到达、截止、终态、派发路径与费用|
-|runs.csv|各图对应的逐种子观测|
-|summary.csv|按实验点和策略汇总的绘图数据|
+|`raw.csv`|每次运行一行，共 2000 次，含种子和全部参数|
+|`summary.csv`|每个实验点 20 次运行的均值，`_ci95` 列为均值 95% 置信区间的半宽|
+|`fig1_arrival_rate.png`|到达率与按时完成率|
+|`fig2_node_count.png`|节点数与平均服务时延，下半幅为同一批运行的按时完成率|
+|`fig3_failure_ratio.png`|故障节点比例与完成率|
+|`fig4_unit_cost.png`|各策略单位成功任务成本|
+|`latency_check.txt`|拆分平均时延的来源、派发时就已来不及完成的次数，以及同种子逐对比较|
+|`counterexample.txt`|custom 不如 least_load 的反例|
+|`score.json`|8 类场景、五种策略、两组种子各 20 个的得分|
+|`ablation.txt`|分别去掉时延、费用、公平三项后的得分|
+|`limits.txt`|单次响应时间、响应大小、内存峰值|
 
-`python results/experiment.py --check` 重新生成并逐项对比已有数据，不写文件。压缩文件使用 gzip，可直接用 Python 的 gzip.open(path, "rt", encoding="utf-8") 解压读取。图表与数据分开生成。
+## 参数
 
-## 输入与对照
+|项目|取值|
+|---|---|
+|种子|42–61，每个实验点 20 次。同一种子下各策略收到完全相同的事件|
+|请求|400 个，4 种能力，允许时长 12–60 秒均匀取整数|
+|节点|默认 16 个，容量 1–4，耗时 1–12 秒，费用 1–10，与教师 `simulator.scenario` 的取值范围相同|
+|到达率|默认 4 请求/秒，到达间隔服从指数分布|
+|故障|默认 0 个。故障时刻在整段到达时间的 20%–60% 内随机，之后不恢复|
 
-每个种子（42、73、101）生成 480 项互相独立的请求，等概率选取 math、code、text 或 vision，允许时长从 12 到 36 秒的整数中均匀抽取。请求编号 i 从 0 起，按每秒 λ 项整批到达，到达时刻为 floor(i/λ)。deadline 等于本次到达时刻加原允许时长。四种策略在同一工况使用逐事件相同的输入。每次用新 Switch 通过教师的 simulator.simulate 接口执行，random 的选路种子固定为 42，业务种子单独控制到达任务和故障顺序。
+## 变量怎么控制
 
-每组 4 台单技能节点，按上述技能顺序各设 1 台，每台 2 个并发位。服务时延与费用的配对为（4 秒，8）、（6 秒，6）、（8 秒，4）、（10 秒，3）、（14 秒，2）。第 g 组第 j 台用第 (g+j) mod 5 档，编号均从 0 起。20 台的基准点覆盖每项技能的全部 5 档。扩容按原顺序追加节点，不重抽旧节点参数。容量增加时，新增节点的速度组成也会影响平均时延。
+- 到达率：到达时刻整体除以到达率，截止时刻跟着平移，每个任务的允许时长不变。
+- 节点数：先生成 32 个节点，再取前 n 个，所以增加节点时原来的节点不变。
+- 故障比例：先定好 16 个节点的故障顺序和各自的故障时刻，再取前 k 个，比例增大时只增不换。
+- 成本：总派发费用除以按时成功数，改派和超时的派发也计费。没有成功任务时留空。
 
-|experiment|x 的取值|其余条件|
-|---|---|---|
-|arrival|2、4、6、8、10 请求/秒|20 台，无离线|
-|nodes|12、16、20、24、28 台|6 请求/秒，无离线|
-|failure|0%、20%、40%、60%、80%|20 台，6 请求/秒|
-|cost|random、round_robin、least_load、custom|复用 20% 故障点，包含中断与重派费用|
-
-每个业务种子加 1000 后用于单独打乱 5 个节点组，按该顺序截取前 0 至 4 组。故障比例指相对初始节点数的下线比例。第 20 秒先处理到期与完成，再按组和组内编号依次下线，随后注入这一秒的新请求。离线后不恢复。使用相同时间戳的逐台事件，任务有可能改派到同一时刻即将下线的节点，每次改派均计费。记录的是整个运行期的完成率，含故障前的请求。
-
-## 从原始记录复核
-
-每种子共 13 个不同工况，三个实验共享一个常规点，成本图再用一个故障点。39 份输入 × 4 策略 = 156 次独立仿真，共 74,880 条任务记录。runs.csv 为使各图可独立取数而复用相同工况的数据，192 行不能当成 192 次独立仿真。summary.csv 的每行合并 3 个种子，分母共 1,440 项请求。
-
-按 `case_id` 连接输入与逐任务记录。例如 `s42_r6_n20_f20` 表示种子 42、每秒 6 项请求、20 台节点、20% 离线。path 中 `时间@节点` 由 `>` 分隔，空值表示从未派发。任务的 starts 为派发次数，cost 为每次派发当时节点费用之和。terminal 为 result、expire 或 reject，end 为终结时刻，delay 仅对成功任务填写。
-
-* rate_pct 为按时成功数除以请求总数后的百分比，blocked_pct 仅统计主动拒绝。expired 和 rejected 分别统计超时与拒绝数。
-* mean_delay 为所有成功任务的交付时刻减到达时刻之和 latency_sum 除以成功数，包含排队和改路。normalized_latency 按教师公式对所有任务计算，失败记 1。
-* cost_per_success 为 total_cost 除以成功数，重派数 retries 为各任务首次派发以外的派发次数之和。无成功任务时，时延均值与单位成功成本在 CSV 中留空。
-* 成功率、平均成功时延、单位成功成本均按合并后的分子与分母计算。normalized_latency、fairness、utilization 和 throughput 使用三个等规模运行的算术平均值。前两项由记录器复核归一化时延并从教师模拟器读取公平性，后两项直接取教师模拟器的容量利用率与每秒完成数。
-
-三个业务种子用于检查趋势。请求是按秒成批到达的独立任务，这组结果不用于推断一般网络流量、依赖任务或隐藏评测成绩。
-
-## 作图和核算
-
-在项目根目录执行 python student_tests/check_results.py 可绕开汇总函数，按派发路径和注册单价复算每项费用，重新核对 192 行分种子数据、64 行汇总中的成功、时延、重试和费用等字段。不要启用 -O 模式。
-
-在已安装 Pillow 的绘图环境下执行 python results/figures.py。图 1 从 student_tests/evidence/trace.json 校验时序，图 2 至图 5 读取 summary.csv，依次生成 timing.png、arrival.png、nodes.png、failure.png、cost.png。曲线下的同色同形标识对应各策略，表中数值沿用纵轴单位。成本图由柱下双语标签标明策略。图 2 至图 4 保留局部纵轴刻度以辨别差异，图 5 从零起算。原始 PNG 已随项目提供。
-
-制图环境为 Python 3.12.16、Pillow 13.0.0，默认使用 Windows 微软雅黑常规及粗体字库。其他平台可通过进程变量 CHART_FONT 和 CHART_BOLD 分别指向中文字体文件。核心、操作台、数据仿真与核算只用标准库和教师文件。
+`raw.csv` 中没有出现成功数为 0 的运行。

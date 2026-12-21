@@ -1,0 +1,596 @@
+$ python -m unittest discover -s student_tests -t . -v
+test_cancelled_root_rejects_all_descendants (student_tests.test_dependency.Dependency.test_cancelled_root_rejects_all_descendants) ... ok
+test_parent_and_child_expire_at_the_same_time (student_tests.test_dependency.Dependency.test_parent_and_child_expire_at_the_same_time)
+父子任务同一时刻到期，各自只产生一个终态动作。 ... ok
+test_request_after_failed_predecessor_is_rejected (student_tests.test_dependency.Dependency.test_request_after_failed_predecessor_is_rejected) ... ok
+test_terminal_actions_come_before_new_dispatch (student_tests.test_dependency.Dependency.test_terminal_actions_come_before_new_dispatch)
+取消占着唯一并发位的任务，释放后排队的任务马上派发。 ... ok
+test_failure_path (student_tests.test_failover.Failover.test_failure_path) ... ok
+test_normal_path (student_tests.test_failover.Failover.test_normal_path) ... ok
+test_t1_is_delivered_once_and_released (student_tests.test_first_exchange.FirstExchange.test_t1_is_delivered_once_and_released) ... ok
+test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) ... 
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=0) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=4) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=5) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=9) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=15) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=20) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=23) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=24) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=26) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=29) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=30) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=31) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=32) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=33) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=35) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=38) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=39) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=40) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=42) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=43) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=44) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=48) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=55) ... ERROR
+  test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=56) ... ERROR
+test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) ... ok
+test_same_input_gives_same_output (student_tests.test_scenarios.Scenarios.test_same_input_gives_same_output) ... ok
+test_old_receipt_from_same_node_is_ignored (student_tests.test_stale_receipt.StaleReceipt.test_old_receipt_from_same_node_is_ignored) ... ok
+test_receipt_at_deadline_is_not_delivered (student_tests.test_stale_receipt.StaleReceipt.test_receipt_at_deadline_is_not_delivered) ... ok
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=9)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=15)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=20)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=23)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=24)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=26)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=29)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=30)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=31)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=32)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=33)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=35)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=38)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=39)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=40)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=43)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=44)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=48)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=55)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+======================================================================
+ERROR: test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) (mode='custom', seed=56)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_random_events.py", line 96, in test_constraints_hold_at_every_step
+    self.play(seed, mode)
+  File "student_tests\test_random_events.py", line 47, in play
+    self.apply(switch, e, mode, nodes, tasks, running, state, receipts, False)
+  File "student_tests\test_random_events.py", line 60, in apply
+    for op, key, *rest in switch.step(dict(e, mode=mode)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 79, in step
+    self._dispatch(event.get("mode", "custom"), now, actions)
+  File "student.py", line 191, in _dispatch
+    self._dispatch_custom(skill, tasks, now, actions)
+  File "student.py", line 227, in _dispatch_custom
+    price, fair = self._price(), self._fair_gain(skill, pool, now)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 292, in _fair_gain
+    after = (total - old + new) ** 2 / (size * (square - old ** 2 + new ** 2))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+----------------------------------------------------------------------
+Ran 12 tests in 5.907s
+
+FAILED (errors=24)

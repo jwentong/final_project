@@ -1,0 +1,95 @@
+name: 期末项目成绩看板
+on:
+  workflow_call:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */3 * * *'
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+concurrency:
+  group: final-project-board
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'jwentong/final_project' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: 读取提交和公开评测结果，更新固定评论
+        uses: actions/github-script@v8
+        env:
+          BOARD: '5'
+        with:
+          retries: 2
+          script: |
+            const repo = context.repo
+            const issue_number = Number(process.env.BOARD)
+            const list = (api, args) => github.paginate(api, {...repo, per_page:100, ...args})
+            const {pulls, issues, repos} = github.rest
+            const bot = c => c.user?.login === 'github-actions[bot]' && c.user.type === 'Bot'
+            const stamp = s => new Date(s).toISOString().slice(0,19)
+            const local = s => stamp(Date.parse(s)+8*3600000).slice(0,16).replace('T',' ')
+            const all = await list(pulls.list, {state:'all', base:'main'})
+            const groups = new Map()
+            for (const p of all) {
+              if (p.user.type !== 'User' || p.user.login === repo.owner) continue
+              const login = p.user.login
+              if (!groups.has(login)) groups.set(login, [])
+              groups.get(login).push(p)
+            }
+            const entries = []
+            for (const [login, prs] of groups) {
+              const open = prs.filter(p=>p.state==='open')
+              const candidates = (open.length ? open : prs).sort((a,b)=>b.number-a.number)
+              let commits = 0
+              for (const p of prs) {
+                const {data} = await pulls.get({...repo,pull_number:p.number})
+                commits += data.commits
+                Object.assign(p,data)
+              }
+              const p = candidates[0]
+              const sha = p.head.sha
+              const comments = await list(issues.listComments, {issue_number:p.number})
+              const c = comments.filter(c=>bot(c) && c.body.startsWith('公开评测 '+sha.slice(0,8)+' · ')).pop()
+              const result = c?.body.match(/通过 (\d+)\/30，基础功能 (\d+\.\d{2})\/50\s*$/)
+              let time
+              try { time = (await repos.getCommit({...repo,ref:sha})).data.commit.committer.date }
+              catch (err) { if (![404,422].includes(err.status)) throw err }
+              let status = '待评测', score = '', pass = ''
+              if (!open.length) status = '已关闭'
+              else if (open.length>1) status = '多个开放 PR，待核对'
+              else if (c && !result) status = '评测中断'
+              else if (result) {
+                status = '已评分'
+                pass = result[1]+'/30'
+                score = result[2]
+              }
+              entries.push({login, prs:prs.length, commits, p, sha, time, status, score, pass, c})
+            }
+            entries.sort((a,b)=>a.login.localeCompare(b.login))
+            const active = entries.filter(e=>e.p.state==='open').length
+            const done = entries.filter(e=>e.score).length
+            const lines = [
+              '## AgentSwitch 期末项目 · 公开评测进度',
+              '',
+              '| 有开放 PR 的账号 | 已评分 | 待评测或核对 | 已关闭且未重交 |',
+              '|:---:|:---:|:---:|:---:|',
+              '| '+[active,done,active-done,entries.length-active].join(' | ')+' |',
+              '',
+              '按 GitHub 用户名排列。仅统计有提交记录的账号，未提交的同学不在表中。点击分数可查看本次评测明细。',
+              '',
+              '| 序号 | GitHub 用户名 | PR 数 | 提交次数 | 最新 PR | 版本 | 通过用例 | 公开分 / 50 | 评分状态 | 提交时间（北京时间） |',
+              '|---:|---|---:|---:|---|---|---:|---:|---|---|'
+            ]
+            for (const [i,e] of entries.entries()) {
+              const link = e.score ? '['+e.score+']('+e.c.html_url+')' : '—'
+              lines.push('| '+[i+1,e.login,e.prs,e.commits,'#'+e.p.number+' · '+e.p.state,'`'+e.sha.slice(0,8)+'`',e.pass||'—',link,e.status,e.time ? local(e.time) : '—'].join(' | ')+' |')
+            }
+            lines.push('', '最近刷新时间（北京时间） '+local(new Date().toISOString())+' · [刷新记录](https://github.com/jwentong/final_project/actions/workflows/board.yml)')
+            const marker = '<!-- agentswitch-public-board-v1 -->'
+            const old = (await list(issues.listComments,{issue_number})).find(c=>bot(c) && c.body.startsWith(marker))
+            const body = [marker,...lines].join('\n')
+            if (!old) await issues.createComment({...repo,issue_number,body})
+            else if (old.body !== body) await issues.updateComment({...repo,comment_id:old.id,body})

@@ -1,30 +1,54 @@
 name: 公开评测
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
   workflow_dispatch:
-permissions:
-  contents: read
-  pull-requests: write
+    inputs:
+      pr:
+        description: '待补评的 PR 编号（只填数字，留空自测 main）'
+        required: false
+        type: string
+permissions: {}
 jobs:
   grade:
-    if: github.repository == 'jwentong/final_project'
+    if: >-
+      github.repository == 'jwentong/final_project' &&
+      github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 6
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      pr: ${{ steps.select.outputs.pr }}
+      sha: ${{ steps.select.outputs.sha }}
+      report: ${{ steps.test.outputs.report }}
     steps:
+      - name: 核对提交来源和当前版本
+        id: select
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const repo = context.repo
+            const input = (context.payload.inputs?.pr || '').trim()
+            if (!input) return
+            if (!/^[1-9][0-9]*$/.test(input)) throw Error('请输入正整数 PR 编号')
+            const pr = (await github.rest.pulls.get({...repo, pull_number: Number(input)})).data
+            if (pr.state !== 'open' || pr.base.ref !== 'main') throw Error('仅评测目标为 main 的开放 PR')
+            core.setOutput('pr', String(pr.number))
+            core.setOutput('sha', pr.head.sha)
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
           persist-credentials: false
-      - name: 只提取指定版本的 student.py
+      - name: 仅提取 student.py
         env:
-          PR: ${{ github.event.pull_request.number }}
-          SHA: ${{ github.event.pull_request.head.sha }}
+          PR: ${{ steps.select.outputs.pr }}
+          SHA: ${{ steps.select.outputs.sha }}
         run: |
+          set -eu
           mkdir submission
           cp worker.py baselines.py submission/
           if [ -n "$PR" ]; then
-            git fetch --depth=1 origin "refs/pull/$PR/head"
+            git fetch --no-tags --depth=1 origin "refs/pull/$PR/head"
             test "$(git rev-parse FETCH_HEAD)" = "$SHA"
             git show "$SHA:student.py" > submission/student.py
           else
@@ -32,16 +56,47 @@ jobs:
           fi
           docker pull python:3.12-slim
       - name: 隔离评测
+        id: test
         run: |
-          set -o pipefail
-          python3 run_public_tests.py submission | tee score.txt
-          cat score.txt >> "$GITHUB_STEP_SUMMARY"
+          set -eu
+          python3 run_public_tests.py submission > score.txt
+          grep -q '基础功能' score.txt
+          echo "report=$(head -c 30000 score.txt | base64 -w0)" >> "$GITHUB_OUTPUT"
+          sed 's/^/    /' score.txt >> "$GITHUB_STEP_SUMMARY"
+  publish:
+    needs: grade
+    if: always() && !cancelled() && needs.grade.outputs.pr != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      pull-requests: write
+    steps:
       - uses: actions/github-script@v7
-        if: always() && github.event.pull_request.number
+        env:
+          PR: ${{ needs.grade.outputs.pr }}
+          SHA: ${{ needs.grade.outputs.sha }}
+          REPORT: ${{ needs.grade.outputs.report }}
+          STATUS: ${{ needs.grade.result }}
         with:
           script: |
-            const fs = require('fs')
-            const result = fs.existsSync('score.txt') ? fs.readFileSync('score.txt','utf8').trim() : ''
-            const body = result.includes('基础功能') ? result : '评测中断，请查看 Actions，检查 student.py 和本地运行结果。'
-            await github.rest.issues.createComment({...context.repo, issue_number:context.issue.number,
-              body:'公开评测 '+context.payload.pull_request.head.sha.slice(0,8)+'\n\n    '+body.replaceAll('\n','\n    ')})
+            const {PR, SHA, REPORT, STATUS} = process.env
+            const number = Number(PR)
+            const {data: pr} = await github.rest.pulls.get({...context.repo, pull_number: number})
+            if (pr.state !== 'open' || pr.base.ref !== 'main' || pr.head.sha !== SHA) return
+            const result = STATUS === 'success' && REPORT
+              ? Buffer.from(REPORT, 'base64').toString('utf8').trim()
+              : '评测中断，请教师检查 Actions 并补评。本次不记零分。'
+            const safe = result.replace(/\r/g, '').replace(/^/gm, '    ')
+            const url = process.env.GITHUB_SERVER_URL + '/' + process.env.GITHUB_REPOSITORY + '/actions/runs/' + context.runId
+            await github.rest.issues.createComment({...context.repo, issue_number: number,
+              body: '公开评测 ' + SHA.slice(0,8) + ' · [运行记录](' + url + ')\n\n' + safe})
+
+  # 回评写入后再读取评论，避免提交通知结束时提前刷新成绩表。
+  refresh:
+    needs: publish
+    if: always() && !cancelled() && needs.publish.result == 'success'
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+    uses: ./.github/workflows/board.yml

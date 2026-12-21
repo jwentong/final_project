@@ -1,0 +1,41 @@
+name: AgentSwitch submission
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: 补发评测的开放 PR 编号
+        type: string
+        required: true
+permissions: {}
+jobs:
+  notify:
+    if: github.repository == 'jwentong/final_project' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+      pull-requests: read
+    steps:
+      - name: 核对 PR 编号与版本
+        id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number || inputs.pr }}
+          EXPECTED: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          [[ "$PR" =~ ^[1-9][0-9]*$ ]]
+          sha=$(gh api "repos/jwentong/final_project/pulls/$PR" --jq 'select(.state=="open" and .base.ref=="main") | .head.sha')
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          if [[ -n "$EXPECTED" && "$EXPECTED" != "$sha" ]]; then exit 0; fi
+          echo "pr=$PR" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - name: 发起公开反馈
+        if: steps.current.outputs.sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.current.outputs.pr }}
+        run: gh api --silent -X POST repos/jwentong/final_project/actions/workflows/public.yml/dispatches -f ref=main -f "inputs[pr]=$PR"

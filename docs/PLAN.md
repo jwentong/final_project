@@ -1,12 +1,20 @@
-# 本地开发计划
+# 开发计划
 
-|顺序|前提|改动范围|可复查的完成条件|
-|---|---|---|---|
-|1 规格|教师协议与任务书|docs/SPEC.md、本计划|先做本地设计提交，保留上游基线|
-|2 建立对照|未实现的 student.py|student_tests/|运行 python demo.py --baseline --trace、python run_public_tests.py 和自拟测试，保存失败输出|
-|3 核心接续|先有测试|student.py|python run_public_tests.py 及 python -m unittest discover -s student_tests -v，核对每个状态转换|
-|4 操作台|固定事件与快照接口|frontend/|用静态路径和断线回放核对结果、费用和最终快照|
-|5 实验|完成交换机|results/|固定输入后逐策略运行，按时延、成本等重新汇总，并用八类场景检查合法性|
-|6 交付|数据与代码版本冻结|report/REPORT.docx、docs/|复核图表、引用、协作记录、测试版本与压缩包，保留本地，不发 PR|
+按依赖先后排列。每项先写验收命令，再写实现。
 
-实际进度、偏差、命令、版本与证据路径见 ACCEPTANCE.md。
+|任务|前置条件|实现文件|验收命令|完成情况|
+|---|---|---|---|---|
+|1 规格与计划|读完任务书、协议、评分公式|`docs/SPEC.md`、`docs/PLAN.md`|人工核对|完成|
+|2 自拟测试|1|`student_tests/`|`python -m unittest discover -s student_tests -t . -v`，实现前应失败|完成|
+|3 注册、发现、转发、回执|2|`student.py`|`python run_public_tests.py`|完成|
+|4 排队、依赖、取消、到期、改路|3|`student.py`|公开测试 30/30|完成|
+|5 custom 策略|4|`student.py`|`python results/score_custom.py`|完成|
+|6 操作台|4|`frontend/`|`python frontend/console.py`|完成|
+|7 四组对照实验|5|`results/`|`python results/run_experiments.py`|完成|
+|8 验收记录与报告|1–7|`docs/ACCEPTANCE.md`、`report/REPORT.docx`|对照 SPEC 第 7 节逐项检查|完成|
+
+## 顺序上的考虑
+
+- 先把协议做对再调策略。协议错误会让整组得 0，策略只影响性能分。
+- custom 的参数在一组种子上确定，用另一组没参与调参的种子检查，避免只对见过的数据有效。
+- 实验脚本固定种子和输入，图和报告里的数字都从 `results/` 的原始数据生成。

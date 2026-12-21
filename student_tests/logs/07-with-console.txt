@@ -1,0 +1,25 @@
+$ python -m unittest discover -s student_tests -t . -v
+test_failover_preset_follows_the_brief (student_tests.test_console.ConsoleTest.test_failover_preset_follows_the_brief)
+任务书图 2 的故障路径：第 5 秒旧回执无动作，第 7 秒由 B 交付。 ... ok
+test_http_round_trip (student_tests.test_console.ConsoleTest.test_http_round_trip) ... ok
+test_log_can_be_replayed_on_a_fresh_switch (student_tests.test_console.ConsoleTest.test_log_can_be_replayed_on_a_fresh_switch)
+把日志里的事件重放给新的 Switch，动作和快照应逐条相同。 ... ok
+test_cancelled_root_rejects_all_descendants (student_tests.test_dependency.Dependency.test_cancelled_root_rejects_all_descendants) ... ok
+test_parent_and_child_expire_at_the_same_time (student_tests.test_dependency.Dependency.test_parent_and_child_expire_at_the_same_time)
+父子任务同一时刻到期，各自只产生一个终态动作。 ... ok
+test_request_after_failed_predecessor_is_rejected (student_tests.test_dependency.Dependency.test_request_after_failed_predecessor_is_rejected) ... ok
+test_terminal_actions_come_before_new_dispatch (student_tests.test_dependency.Dependency.test_terminal_actions_come_before_new_dispatch)
+取消占着唯一并发位的任务，释放后排队的任务马上派发。 ... ok
+test_failure_path (student_tests.test_failover.Failover.test_failure_path) ... ok
+test_normal_path (student_tests.test_failover.Failover.test_normal_path) ... ok
+test_t1_is_delivered_once_and_released (student_tests.test_first_exchange.FirstExchange.test_t1_is_delivered_once_and_released) ... ok
+test_constraints_hold_at_every_step (student_tests.test_random_events.RandomEvents.test_constraints_hold_at_every_step) ... ok
+test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) ... ok
+test_same_input_gives_same_output (student_tests.test_scenarios.Scenarios.test_same_input_gives_same_output) ... ok
+test_old_receipt_from_same_node_is_ignored (student_tests.test_stale_receipt.StaleReceipt.test_old_receipt_from_same_node_is_ignored) ... ok
+test_receipt_at_deadline_is_not_delivered (student_tests.test_stale_receipt.StaleReceipt.test_receipt_at_deadline_is_not_delivered) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 3.942s
+
+OK

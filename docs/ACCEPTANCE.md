@@ -13,6 +13,7 @@
 |自拟测试首次运行（修复前）|5 通过 2 失败，记录 custom 公平性缺陷|5 通过 2 失败：group 1/2/7（seed 1）custom 平均 J=0.6892，低于 random 0.8671；异构场景 5 个任务全部派给 A，B 饿死|`python -m unittest discover -s student_tests -v`；`student_tests/evidence/2026-12-21_fail_before_fix.txt`|0c8c159|
 |自拟测试修复后|7/7 通过|7/7 通过（0.86s），公开用例仍 30/30，group 1–8 四策略无协议错误|`python -m unittest discover -s student_tests -v`；`student_tests/evidence/2026-12-21_pass_after_fix.txt`|20143a9|
 |custom 公平性修复（seed 42）|饥饿场景 B 参与分担，Jain 上升|group 1 J 0.542→0.748，group 7 0.512→0.775，group 8 0.559→0.785；group 2 成本 4.72→5.99、P 0.861→0.826（待 T9 多种子复验）|`python demo.py --group g --seed 42`（g=1..8）|20143a9|
+|T9 权重调优与留出验证|custom 在 8 类场景上 mean P 高于对照策略|调优种子 1–4：custom (1.0,0.1,0.5,1.5) mean P 0.7699 排名 1/36，round_robin 0.7265；留出种子 7/13/42：custom 0.7717，round_robin 0.7277、random 0.7248、least_load 0.7241、static 0.7008；权重保持不变|`python results/tune_custom.py`；`results/raw/tune_custom.json`、`results/README.md`|687fbd3|
 
 ## 先失败后通过记录
 
@@ -23,6 +24,6 @@
 
 ## 剩余问题
 
-- custom 初版权重只在 seed 1、2 上标定；seed 42 的 group 2 出现成本上升、P 略降（0.861→0.826），待 T9 在更多种子上复验并固化 `results/tune_custom.py` 与 `results/raw/tune_custom.json`。
+- H4 热点与 H5 异构高负载场景本身过载（到达率超过服务能力），custom 与对照策略的 P 都明显偏低（约 0.34 / 0.65），custom 仅略优于对照；若需进一步提升可考虑在 custom 模式下按截止时间优先选择等待任务（需评估与“先到先服务”约定的兼容性）。
 - 尚未创建 PR：需在 GitHub 打开 `https://github.com/lio-Granna/final_project` 的 Compare & pull request，目标 `jwentong/final_project` 的 `main`，标题格式“现代交换期末-姓名-完整学号”（需填写本人姓名与学号）。
 - `my-switch` 已推送到 `origin`，后续修改继续推送到同一分支并保持 PR 开放。

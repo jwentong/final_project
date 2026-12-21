@@ -1,0 +1,10 @@
+test_deadline (__main__.self_test.<locals>.ConsoleTests.test_deadline) ... ok
+test_failover (__main__.self_test.<locals>.ConsoleTests.test_failover) ... ok
+test_fork_join (__main__.self_test.<locals>.ConsoleTests.test_fork_join) ... ok
+test_queue_and_cancel (__main__.self_test.<locals>.ConsoleTests.test_queue_and_cancel) ... ok
+test_restore_same_target (__main__.self_test.<locals>.ConsoleTests.test_restore_same_target) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK

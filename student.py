@@ -46,7 +46,30 @@ class Switch:
     def _deps_ready(self, task):
         return all(dep in self.completed for dep in task.get("deps", []))
 
-    def _choose(self, candidates, mode):
+    def _filter_for_custom(self, candidates, task, time):
+        deadline = task.get("deadline")
+        if deadline is None:
+            return candidates
+        return [
+            node for node in candidates
+            if time + node["delay"] < deadline
+        ]
+
+    def _choose(self, candidates, mode, task=None, time=None):
+        if mode == "custom":
+            if task is not None and time is not None:
+                candidates = self._filter_for_custom(candidates, task, time)
+            if not candidates:
+                return None
+            return min(
+                candidates,
+                key=lambda node: (
+                    node["busy"] / node["capacity"] if node["capacity"] else 0,
+                    node["delay"],
+                    node["cost"],
+                    node["id"],
+                ),
+            )
         return baselines.choose(candidates, mode, self.cursor, self.rng)
 
     def _start_task(self, task, node, time, actions, mode):
@@ -85,7 +108,10 @@ class Switch:
                 i += 1
                 continue
 
-            node = self._choose(candidates, mode)
+            node = self._choose(candidates, mode, task, time)
+            if node is None:
+                i += 1
+                continue
             self.waiting.pop(i)
             self._start_task(task, node, time, actions, mode)
 
@@ -162,7 +188,11 @@ class Switch:
             self.waiting.append(tid)
             return []
 
-        node = self._choose(candidates, mode)
+        node = self._choose(candidates, mode, task, time)
+        if node is None:
+            task["status"] = "waiting"
+            self.waiting.append(tid)
+            return []
         actions = []
         self._start_task(task, node, time, actions, mode)
         return actions

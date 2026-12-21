@@ -11,8 +11,8 @@ EXPIRED = "expired"
 REJECTED = "rejected"
 CANCELLED = "cancelled"
 
-# custom 策略评分权重 (W1 时延, W2 成本, W3 瞬时负载, W4 累计利用率)，由实验调优
-CUSTOM_WEIGHTS = (1.0, 0.25, 0.25, 0.25)
+# custom 策略评分权重 (W1 时延, W2 成本, W3 瞬时负载, W4 当前累计利用率)，由实验调优
+CUSTOM_WEIGHTS = (1.0, 0.1, 0.5, 1.5)
 
 
 class Switch:
@@ -261,8 +261,7 @@ class Switch:
         online_time = node["online_time"] + elapsed
         busy_time = node["busy_time"] + elapsed * node["busy"]
         load = (node["busy"] + 1) / max(1, node["capacity"])
-        span = online_time + d
-        util = (busy_time + d) / span if span > 0 else 0.0
+        util = busy_time / online_time if online_time > 0 else 0.0
         return (w1 * (d / slack if slack > 0 else 1.0)
                 + w2 * (node["cost"] / 4.0)
                 + w3 * load

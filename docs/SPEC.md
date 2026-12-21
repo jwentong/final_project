@@ -128,15 +128,15 @@ request ──► WAITING ──start──► ACTIVE ──有效 done──►
 ```
 slack = deadline - now
 load  = (busy + 1) / capacity
-util  = (busy_time + (now - last_t) * busy + delay) / max(ε, online_time + (now - last_t))
+util  = busy_time / online_time（online_time > 0，含 now - last_t 区间；否则记 0）
 
 score = W1 * (delay / slack)     # 归一化时延：越紧迫越偏向快节点
       + W2 * (cost / 4)          # 成本：4 为评分公式参考值
       + W3 * load                # 瞬时负载均衡
-      + W4 * util                # 累计利用率均衡（提升 Jain 公平指数）
+      + W4 * util                # 当前累计利用率：越低越优先，拉平同能力节点的利用率（提升 Jain 公平指数）
 ```
 
-- 初始权重 `W1=1.0, W2=0.25, W3=0.25, W4=0.25`，后续用 `simulator.simulate` 在 8 类场景、多个种子上网格搜索调整并记录到 `docs/AI_LOG.md` 与报告。
+- 权重经 8 类场景 × 2 个种子（seed 1、2）的粗粒度网格搜索标定为 `W1=1.0, W2=0.1, W3=0.5, W4=1.5`：均值 P 由 0.7371 提升到 0.7461，均值 Jain 由 0.7657 提升到 0.9159；完整调优脚本与数据见 T9 的 `results/`。初版公式的 util 曾把 `delay` 预估进分母与分子，导致慢节点即使空闲也被算成高利用率而被饿死（见 `student_tests/` 先失败后通过记录），现已改为当前累计比值。
 - 复杂度：每次派发扫描至多 `N` 个候选节点，O(N)；单场景最坏 O(事件数 × N)，`N ≤ 100`，满足单次响应 4 秒、64 KiB 限制。
 - 已知反例：综合分在"便宜但慢"与"较贵但快"节点间可能偏向前者；当后续有更紧迫任务到达时，占用慢节点并发位会放大排队，导致后续任务超时。报告给出具体数值反例。
 

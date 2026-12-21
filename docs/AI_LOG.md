@@ -17,7 +17,7 @@
 | 11 | 操作台如何保证展示的是真实状态而非伪造动画？ | 对比“纯前端 JS 模拟”与“Python 服务端持有真实 `Switch`”两方案，选择后者：`frontend/app.py` 直接 `import student.Switch`，每个 HTTP 操作调用 `step()` / `snapshot()`，前端只渲染返回动作与日志 | 采纳服务端方案：满足“用同一个 Switch 的快照和真实事件日志更新界面”，避免两套状态机不一致 | `work/test_frontend.py` 冒烟测试通过：初始 5 节点/4 任务、自动推进至全部完成、节点下线回队与恢复、discover、HTTP 静态资源与 API 全部正常；无头浏览器截图检查布局 | `c045f5f` |
 | 12 | 四组对照实验如何控制变量并保证可复现？ | 每组固定业务输入与 5 个种子，只改变目标变量；图 1 缩放到达时间并平移截止时间保持允许时长；图 2 用固定 32 节点池取前 K 个并额外统计成功任务实际服务时延；图 3 固定故障时刻并写入 CSV；图 4 同时给出 H8 seed=42 与八类场景平均 | 采纳：H8 seed=42 的 random / round_robin / least_load 单位成本复现为 5.932 / 5.945 / 5.487，与课件第 19 页的 5.93226 / 5.94485 / 5.48663 一致，证明实验口径与教师参考实现一致 | `python results/run_experiments.py` 生成 8 个 CSV、`parameters.json`、5 张 PNG；关键数字见 `results/README.md` | `1274f53` |
 | 13 | 隐藏评测模拟得分为何只有 26.35/30，还能否提高？ | 计算 H4/H5 的容量上界并与实测 R 对比：H4 实测 R≈0.484 已达到按截止期匹配槽位的上界附近；H5 实测 R≈0.918 接近上界；剩余损失主要来自 H4 的固有热点过载与 L 项，而非调度错误 | 采纳结论：停止过度拟合本地种子，保留简单、可解释、多种子稳定的参数 | 10 种子均值 P=0.7975，估算隐藏得分 26.35/30；`results/hidden_like_eval_10seeds.txt` | `3fe8168` |
-| 14 | 撰写 Word 报告并准备开放 PR | 使用学校模板 `report/REPORT.docx`，保留答题纸与诚信承诺书，从第二页起写正文；正文覆盖原理比较、架构与协议图、算法伪代码/复杂度/较差场景、四张图与原始数据、AI 协作记录 | 采纳：逐项对应报告 20 分评分表；姓名、学号与 PR 链接由本人确认后填写 | 见 `report/REPORT.docx` 与 `docs/ACCEPTANCE.md` | 待提交 |
+| 14 | 撰写 Word 报告并准备开放 PR | 使用学校模板 `report/REPORT.docx`，保留答题纸与诚信承诺书，从第二页起写正文；正文覆盖原理比较、架构与协议图、算法伪代码/复杂度/较差场景、四张图与原始数据、AI 协作记录 | 采纳：逐项对应报告 20 分评分表；姓名、学号与 PR 链接由本人确认后填写 | 见 `report/REPORT.docx` 与 `docs/ACCEPTANCE.md` | `711a1a0` |
 
 ## 可解释性自查
 
@@ -25,3 +25,4 @@
 - `custom` 的 4 个参数（`EPS_CAPACITY=0.1`、`WEIGHT_COST=0.05`、`WEIGHT_REMAIN=0.02`、`WEIGHT_ALLOWED=0.02`、`ARRIVAL_WEIGHT=3.0`）均有对照实验或扫描记录；
 - 所有图表可由 `results/run_experiments.py` 从固定种子重新生成；
 - 两次“先失败后通过”日志保留在 `student_tests/evidence/`。
+| 15 | 报告目录在 LibreOffice 与 Word 中分页相差 1 页（23 vs 22 页），静态目录页码可能错位 | 使用 Microsoft Word COM 打开最终 docx、更新域并导出 PDF，按 Word 实际分页重新校准 42 条目录页码，再在 Word 中复核 | 采纳：教师更可能用 Word 打开报告，目录应以 Word 分页为准 | Word 22 页，42 条目录页码与 Word PDF 实际标题页码 0 误差；页脚“第 X 页 共 22 页”正确 | `711a1a0` |

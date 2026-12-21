@@ -41,3 +41,25 @@
 cd C:\Users\53490\final_project
 python run_public_tests.py
 python -X utf8 student_tests\test_custom.py
+
+## 6. 对照实验与图表
+
+- 命令：
+  - `python -X utf8 results\run_experiments.py --groups 1 2 3 4 5 6 7 8 --seeds 42`
+  - `python -X utf8 results\run_param_experiments.py`
+- 数据文件：`results/raw_metrics.json`（40 条记录）、`results/param_results.json`
+- 图表文件：
+  - `results/fig1_arrival_rate.png` / `.svg`
+  - `results/fig2_node_latency.png` / `.svg`
+  - `results/fig3_offline_rate.png` / `.svg`
+  - `results/fig4_strategy_cost.png` / `.svg`
+  - `results/figures.html`
+- 受测代码版本：`ff067e0`、`45a22db`
+- 结论：8 类场景无协议错误；`custom` 在 7 类 P 值第一、G3 持平；加权单位成功成本 5.54 最低。
+
+## 7. 前端操作台
+
+- 启动命令：`python -X utf8 frontend\app.py`
+- 地址：`http://127.0.0.1:8000`
+- 验证：正常路径 t=1 `start A`，t=5 `result T1`；故障路径 t=3 改派 B，t=5 旧回执忽略，t=7 `result T1`，快照最终 `online=["B"]`、`active={}`、已交付 `["T1"]`。
+- 受测代码版本：`43782f6`

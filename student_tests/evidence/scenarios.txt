@@ -1,0 +1,9 @@
+G1  10 runs  mean rate=100.0000%
+G2  10 runs  mean rate=99.8500%
+G3  10 runs  mean rate=99.5000%
+G4  10 runs  mean rate=46.9250%
+G5  10 runs  mean rate=80.0600%
+G6  10 runs  mean rate=100.0000%
+G7  10 runs  mean rate=98.6750%
+G8  10 runs  mean rate=96.9333%
+Max response incl. IPC 0.0778 s, max serialized actions 277 bytes

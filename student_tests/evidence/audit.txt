@@ -1,0 +1,8 @@
+0% offline: starts=480, retries=0
+10% offline: starts=480, retries=2
+20% offline: starts=481, retries=3
+30% offline: starts=484, retries=6
+40% offline: starts=481, retries=9
+50% offline: starts=473, retries=10
+60% offline: starts=417, retries=13
+PASS: 23 identical-input comparisons / 92 traces / 44160 requests

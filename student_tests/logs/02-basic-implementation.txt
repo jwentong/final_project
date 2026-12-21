@@ -1,0 +1,84 @@
+$ python -m unittest discover -s student_tests -t . -v
+test_cancelled_root_rejects_all_descendants (student_tests.test_dependency.Dependency.test_cancelled_root_rejects_all_descendants) ... FAIL
+test_request_after_failed_predecessor_is_rejected (student_tests.test_dependency.Dependency.test_request_after_failed_predecessor_is_rejected) ... FAIL
+test_terminal_actions_come_before_new_dispatch (student_tests.test_dependency.Dependency.test_terminal_actions_come_before_new_dispatch)
+取消占着唯一并发位的任务，释放后排队的任务马上派发。 ... FAIL
+test_failure_path (student_tests.test_failover.Failover.test_failure_path) ... ok
+test_normal_path (student_tests.test_failover.Failover.test_normal_path) ... ok
+test_t1_is_delivered_once_and_released (student_tests.test_first_exchange.FirstExchange.test_t1_is_delivered_once_and_released) ... ok
+test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) ... ok
+test_same_input_gives_same_output (student_tests.test_scenarios.Scenarios.test_same_input_gives_same_output) ... ok
+test_old_receipt_from_same_node_is_ignored (student_tests.test_stale_receipt.StaleReceipt.test_old_receipt_from_same_node_is_ignored) ... FAIL
+test_receipt_at_deadline_is_not_delivered (student_tests.test_stale_receipt.StaleReceipt.test_receipt_at_deadline_is_not_delivered) ... ok
+
+======================================================================
+FAIL: test_cancelled_root_rejects_all_descendants (student_tests.test_dependency.Dependency.test_cancelled_root_rejects_all_descendants)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_dependency.py", line 17, in test_cancelled_root_rejects_all_descendants
+    self.assertEqual(out[-1], [["cancelled", "root"], ["reject", "left"], ["reject", "join"]])
+AssertionError: Lists differ: [['cancelled', 'root']] != [['cancelled', 'root'], ['reject', 'left'], ['reject', 'join']]
+
+Second list contains 2 additional elements.
+First extra element 1:
+['reject', 'left']
+
+- [['cancelled', 'root']]
++ [['cancelled', 'root'], ['reject', 'left'], ['reject', 'join']]
+
+======================================================================
+FAIL: test_request_after_failed_predecessor_is_rejected (student_tests.test_dependency.Dependency.test_request_after_failed_predecessor_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_dependency.py", line 25, in test_request_after_failed_predecessor_is_rejected
+    self.assertEqual(out[-1], [["reject", "late"]])
+AssertionError: Lists differ: [] != [['reject', 'late']]
+
+Second list contains 1 additional elements.
+First extra element 0:
+['reject', 'late']
+
+- []
++ [['reject', 'late']]
+
+======================================================================
+FAIL: test_terminal_actions_come_before_new_dispatch (student_tests.test_dependency.Dependency.test_terminal_actions_come_before_new_dispatch)
+取消占着唯一并发位的任务，释放后排队的任务马上派发。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_dependency.py", line 36, in test_terminal_actions_come_before_new_dispatch
+    self.assertEqual(out[-1], [["cancelled", "root"], ["reject", "child"], ["start", "other", "A"]])
+AssertionError: Lists differ: [['cancelled', 'root'], ['start', 'other', 'A']] != [['cancelled', 'root'], ['reject', 'child'], ['start', 'other', 'A']]
+
+First differing element 1:
+['start', 'other', 'A']
+['reject', 'child']
+
+Second list contains 1 additional elements.
+First extra element 2:
+['start', 'other', 'A']
+
+- [['cancelled', 'root'], ['start', 'other', 'A']]
++ [['cancelled', 'root'], ['reject', 'child'], ['start', 'other', 'A']]
+?                        +++++++++++++++++++++
+
+
+======================================================================
+FAIL: test_old_receipt_from_same_node_is_ignored (student_tests.test_stale_receipt.StaleReceipt.test_old_receipt_from_same_node_is_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_stale_receipt.py", line 21, in test_old_receipt_from_same_node_is_ignored
+    self.assertEqual(out[4], [], "旧回执不能当成第二次执行的结果")
+AssertionError: Lists differ: [['result', 'T1']] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+['result', 'T1']
+
+- [['result', 'T1']]
++ [] : 旧回执不能当成第二次执行的结果
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.876s
+
+FAILED (failures=4)

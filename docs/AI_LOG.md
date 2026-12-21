@@ -7,3 +7,5 @@
 |是否给 static/random/round_robin/least_load 也加"现在开始赶不上截止就不派发"的可行性过滤|不加，只在 custom 中过滤|拒绝。公开用例 25 要求 static 把 `deadline=1, delay=2` 的任务照样 start 到 A，再在 tick 过期；四种对照策略必须与 `baselines.choose` 行为一致|公开用例 25 PASS；custom 用例 17 PASS|1f61f86|
 |tick 事件到达时只过期该事件指定的任务，还是过期全部 `deadline <= now` 的任务|过期全部到期任务（按到达序号升序返回 `expire`）|采纳。仿真器只对 live 任务投递 tick，同刻到期任务各有 tick，提前在同一事件内统一过期不违反协议，且避免遗漏|公开用例 25 PASS；group 1–8 无协议错误|1f61f86|
 |节点下线后执行中任务回到等待队列的插入位置|按任务原到达序号插回，保持等待队列整体按到达序号升序|采纳。符合 SPEC 6.5 与先到先服务，公开用例 27、30 通过|公开用例 27、30 PASS|1f61f86|
+|T8 自拟测试：如何获得真实的先失败后通过记录|先写 5 个协议边界用例 + 2 个 custom 公平性性质用例，对当前 `student.py` 运行，保留失败输出后再修|采纳。5 个边界用例直接通过，2 个公平性用例真实失败（饥饿与 Jain 低于对照），不是人为构造的失败|`python -m unittest discover -s student_tests -v` 5 通过 2 失败，证据 `student_tests/evidence/2026-12-21_fail_before_fix.txt`|0c8c159|
+|custom 公平性失败：只调大 W4 能否修复慢节点饿死|不能，只调权重不够；需把 `_score` 的 util 从“预估完成后的利用率”改为“当前累计利用率”，再重标权重为 (1.0, 0.1, 0.5, 1.5)|拒绝仅调权重的方案。旧公式 `(busy_time + d)/(online_time + d)` 把 delay 计入分子分母，慢节点空闲时预估利用率反而更高（B 为 5/7 > A 为 2/3），即使 W4=2.5 仍选 A；改为 `busy_time/online_time` 后 B 被选中，Jain 0.5→0.988|自拟测试 7/7 通过；公开用例 30/30；group 1–8 无协议错误；均值 P 0.7371→0.7461，均值 J 0.7657→0.9159（seed 1、2）|20143a9|

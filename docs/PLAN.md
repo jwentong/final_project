@@ -12,8 +12,8 @@
 |T5 依赖、串行唤醒、并行汇合（用例 22–24）|T4|`student.py`|公开用例 22–24 通过|已完成|
 |T6 超时、取消、故障改路、重复请求、过期回执（用例 25–28、30）|T5|`student.py`|公开用例 25–28、30 通过，总计 30/30|已完成|
 |T7 四种对照策略与 custom 初始实现|T6|`student.py`|`python demo.py --group 1 --size 20 --seed 42 --trace`|已完成|
-|T8 自拟测试：至少 3 个，其中 2 个先失败后通过|T3 起可并行|`student_tests/`|`python -m unittest discover -s student_tests`|待办|
-|T9 custom 权重调优：8 类场景 × 多种子网格搜索|T7|`student.py`、`results/tune_custom.py`|`results/raw/tune_custom.json`，记录最优权重|待办|
+|T8 自拟测试：至少 3 个，其中 2 个先失败后通过|T3 起可并行|`student_tests/`|`python -m unittest discover -s student_tests`|已完成|
+|T9 custom 权重调优：8 类场景 × 多种子网格搜索|T7|`student.py`、`results/tune_custom.py`|`results/raw/tune_custom.json`，记录最优权重|进行中（初版标定已完成，待固化 results 脚本与多种子复验）|
 |T10 操作台：后端事件接口 + 前端拓扑/队列/日志/回放|T7|`frontend/`|`python frontend/server.py` 人工核验，按 `frontend/README.md` 操作|待办|
 |T11 四组对照实验：到达率、节点数、故障比例、策略成本|T9|`results/`|`python results/run_experiments.py`，生成 `results/raw/*.json` 与 `results/figures/*.png`|待办|
 |T12 报告：按评分项撰写并写入 `report/REPORT.docx`|T11|`report/REPORT.docx`|对照评分细则自查|待办|

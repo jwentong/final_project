@@ -25,4 +25,4 @@ python -m unittest discover -s student_tests -v
 `evidence/` 保存两次运行的真实终端输出：
 
 - `2026-12-21_fail_before_fix.txt`：首次提交测试（提交 `0c8c159`，当时 `student.py` 仍为 `7d8ce45` 版本）时，5 项通过、2 项 custom 公平性用例失败：饥饿场景只用了 A（J=0.5 未断言到），group 1/2/7 的 custom 平均 J=0.6892，低于 random 的 0.8671。
-- `2026-12-21_pass_after_fix.txt`：修改 custom 评分（累计利用率改为当前比值、重新标定权重）后 7 项全部通过，公开用例仍 30/30。
+- `2026-12-21_pass_after_fix.txt`：提交 `20143a9` 修改 custom 评分（累计利用率改为当前比值、重新标定权重）后 7 项全部通过，公开用例仍 30/30。

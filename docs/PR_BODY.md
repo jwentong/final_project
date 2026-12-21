@@ -2,6 +2,8 @@
 
 **PR 标题**：现代交换期末-张志伟-2024280016
 
+**PR 链接**：https://github.com/jwentong/final_project/pull/18
+
 **目标仓库与分支**：`jwentong/final_project` 的 `main`；来源分支：个人 Fork 的 `my-switch`
 
 **受测代码版本**：`student.py @ 3fe8168`
@@ -45,5 +47,5 @@
 - [x] `results/` 含脚本、参数、原始数据、≥4 张对照图
 - [x] `report/REPORT.docx` 使用学校模板，含原理比较、架构/时序图、算法伪代码/复杂度/较差场景、四图分析、AI 协作
 - [x] 封面已填写：张志伟 / 2024280016 / 24通信
-- [ ] 附录 B 的 PR 链接在 PR 创建后回填
-- [ ] 推送到个人 Fork 的 `my-switch` 分支，并向 `jwentong/final_project:main` 发起开放 PR
+- [x] 附录 B 的 PR 链接已回填（PR #18）
+- [x] 已推送到个人 Fork 的 `my-switch` 分支，并向 `jwentong/final_project:main` 发起开放 PR #18

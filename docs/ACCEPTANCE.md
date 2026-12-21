@@ -3,7 +3,7 @@
 ## 1. 验收环境与版本
 
 - 操作系统：Windows 11，Python 3.13.1（兼容 Python 3.12 语法，仅用标准库；实验绘图使用 matplotlib）
-- 代码版本：`3fe8168`（`student.py` 最终版）；前端 `c045f5f`；实验 `1274f53`；报告 `711a1a0`
+- 代码版本：`3fe8168`（`student.py` 最终版）；前端 `c045f5f`；实验 `1274f53`；报告与提交：`864dc9e` 及后续文档提交；PR [#18](https://github.com/jwentong/final_project/pull/18)
 - 运行约束自检：`student.py` 单文件约 12.9 KB，导入 `random` 与 `baselines.choose`；无任何 `print`；H2 2000 请求场景单事件响应时间远小于 4 秒、响应体远小于 64 KiB。
 
 ## 2. 验收结果总表
@@ -18,7 +18,8 @@
 | 四组对照实验 | 脚本可一键复现，生成原始 CSV、参数 JSON 与 ≥4 张图 | 生成 `results/data/*.csv` 8 个、`parameters.json`、`fig1`–`fig5` | `python results/run_experiments.py`；`results/README.md` | `1274f53` |
 | 八类场景 10 种子估计 | 全部合法完成，估算隐藏分尽量高 | 平均 P=0.7975，估算隐藏得分 26.35/30；H1–H8 无协议错误 | `python results/evaluate_hidden_like.py`；`results/hidden_like_eval_10seeds.txt` | `3fe8168` |
 | 报告图表一致性 | 报告数字与 CSV 一致 | 图 1–图 5 均由脚本生成，报告引用 `results/data/*_summary.csv` 数字 | `python results/run_experiments.py` 重跑后核对 | `1274f53` |
-| Word 报告 | 保留学校答题纸与诚信承诺书，正文 20 页，目录页码与 Word 实际分页一致 | Microsoft Word 统计 22 页；42 条目录条目与 Word 导出 PDF 实际页码 0 误差；页脚“第 X 页 共 22 页”正确 | `report/REPORT.docx`、`report/REPORT_preview.pdf`；Word COM 更新域并导出核对 | `711a1a0` |
+| Word 报告 | 保留学校答题纸与诚信承诺书，正文 20 页，目录页码与 Word 实际分页一致，封面填写真实信息，附录 B 含 PR 链接 | Microsoft Word 统计 22 页；42 条目录条目与 Word 导出 PDF 实际页码 0 误差；封面为“张志伟 / 2024280016 / 24通信”；附录 B 含 PR #18 链接 | `report/REPORT.docx`、`report/REPORT_preview.pdf`；Word COM 更新域并导出核对 | `711a1a0`、`864dc9e` |
+| GitHub 开放 PR | 推送到个人 Fork 的 `my-switch` 分支，向 `jwentong/final_project:main` 创建标题为“现代交换期末-张志伟-2024280016”的开放 PR，机器人公开评测 30/30 | PR [#18](https://github.com/jwentong/final_project/pull/18) 状态 open、mergeable=true；机器人评论“公开评测 864dc9e0 … 通过 30/30，基础功能 50.00/50” | `gh api repos/jwentong/final_project/pulls/18`；机器人评论链接见 PR | `864dc9e` |
 
 ## 3. 两次测试先失败后通过的过程
 
@@ -56,4 +57,4 @@
 
 1. **H4 热点场景得分天然偏低**：80% 请求集中到 1 类能力，该类节点总服务能力有限；按截止期匹配槽位的容量上界计算，实测按时完成率已接近上界，继续调参空间很小。
 2. **图 2 低节点数时 `custom` 成功任务平均耗时略高**：因为 `custom` 救回了更多原本会超时的任务（成功率 68.4% vs `least_load` 63.9%），成功集合不同；报告已明确区分“成功任务平均耗时”与评分公式的归一化时延。
-3. **个人身份信息与 GitHub 推送**：`report/REPORT.docx` 封面姓名、学号、专业年级目前为“待填写”，附录 B 的 PR 链接为“【推送后填写 PR 链接】”，需本人确认后替换并重新导出；本地分支 `my-switch` 已准备好，需在配置有效 GitHub 凭据后推送并创建目标为 `jwentong/final_project:main` 的开放 PR，标题格式 `现代交换期末-本人姓名-完整学号`。
+3. **个人身份信息与 GitHub 推送**：已完成。`report/REPORT.docx` 封面为张志伟 / 2024280016 / 24通信，附录 B 已写入 PR #18 链接；`my-switch` 已推送至 `z05217464-dotcom/final_project`，开放 PR #18 目标为 `jwentong/final_project:main`。

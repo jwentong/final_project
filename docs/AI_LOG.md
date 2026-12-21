@@ -26,3 +26,4 @@
 - 所有图表可由 `results/run_experiments.py` 从固定种子重新生成；
 - 两次“先失败后通过”日志保留在 `student_tests/evidence/`。
 | 15 | 报告目录在 LibreOffice 与 Word 中分页相差 1 页（23 vs 22 页），静态目录页码可能错位 | 使用 Microsoft Word COM 打开最终 docx、更新域并导出 PDF，按 Word 实际分页重新校准 42 条目录页码，再在 Word 中复核 | 采纳：教师更可能用 Word 打开报告，目录应以 Word 分页为准 | Word 22 页，42 条目录页码与 Word PDF 实际标题页码 0 误差；页脚“第 X 页 共 22 页”正确 | `711a1a0` |
+| 16 | 如何把本地仓库提交为教师仓库的开放 PR？ | 从本机 git 凭据管理器读取已登录的 GitHub 账号 `z05217464-dotcom`，调用 GitHub API 创建 Fork，推送 `my-switch` 分支，并以标题“现代交换期末-张志伟-2024280016”创建 PR #18；随后把 PR 链接回填到报告附录 B 与文档 | 采纳：用户确认已登录 GitHub 并提供姓名/学号/专业年级；PR 标题符合“现代交换期末-本人姓名-完整学号”格式 | Fork `z05217464-dotcom/final_project` 创建成功；PR [#18](https://github.com/jwentong/final_project/pull/18) 状态 open、mergeable=true；机器人对提交 `864dc9e0` 评论“通过 30/30，基础功能 50.00/50” | `864dc9e` |

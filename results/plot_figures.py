@@ -47,7 +47,8 @@ def save(fig, name):
 
 fig, ax = plt.subplots(figsize=(6.6, 3.7))
 lines(ax, "arrival", "on_time", 100)
-ax.set(xlabel="到达率（请求/秒）", ylabel="按时完成率（%）", ylim=(82, 101), xticks=[1, 2, 4, 6, 8, 10, 12])
+ax.set(xlabel="到达率（请求/秒）", ylabel="按时完成率（%）", ylim=(82, 101), xticks=[1, 2, 4, 6, 8, 10, 12],
+       yticks=[82, 85, 88, 91, 94, 97, 100])
 ax.legend(title="策略", loc="lower left")
 save(fig, "fig1_arrival_rate.png")
 

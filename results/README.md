@@ -22,7 +22,7 @@ python results/plot_figures.py                             # 生成四张图
 |`fig2_node_count.png`|节点数与平均服务时延，下半幅为同一批运行的按时完成率|
 |`fig3_failure_ratio.png`|故障节点比例与完成率|
 |`fig4_unit_cost.png`|各策略单位成功任务成本|
-|`latency_check.txt`|拆分平均时延的来源，以及同种子逐对比较|
+|`latency_check.txt`|拆分平均时延的来源、派发时就已来不及完成的次数，以及同种子逐对比较|
 |`counterexample.txt`|custom 不如 least_load 的反例|
 |`score.json`|8 类场景、五种策略、两组种子各 20 个的得分|
 |`ablation.txt`|分别去掉时延、费用、公平三项后的得分|

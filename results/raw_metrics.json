@@ -1,0 +1,602 @@
+[
+  {
+    "group": 1,
+    "seed": 42,
+    "mode": "static",
+    "metrics": {
+      "rate": 1.0,
+      "latency": 0.14671644077236565,
+      "cost": 4.75,
+      "fairness": 0.5545191979671908,
+      "blocked": 0.0,
+      "throughput": 0.3225806451612903,
+      "utilization": 0.0635483870967742
+    },
+    "P": 0.8649198221335661
+  },
+  {
+    "group": 1,
+    "seed": 42,
+    "mode": "random",
+    "metrics": {
+      "rate": 1.0,
+      "latency": 0.14451202024921614,
+      "cost": 5.33,
+      "fairness": 0.8060621129679779,
+      "blocked": 0.0,
+      "throughput": 0.31746031746031744,
+      "utilization": 0.06634920634920635
+    },
+    "P": 0.8848751205132867
+  },
+  {
+    "group": 1,
+    "seed": 42,
+    "mode": "round_robin",
+    "metrics": {
+      "rate": 1.0,
+      "latency": 0.1657482970244432,
+      "cost": 5.42,
+      "fairness": 0.7460916813098848,
+      "blocked": 0.0,
+      "throughput": 0.31746031746031744,
+      "utilization": 0.07222222222222222
+    },
+    "P": 0.8680781539551321
+  },
+  {
+    "group": 1,
+    "seed": 42,
+    "mode": "least_load",
+    "metrics": {
+      "rate": 1.0,
+      "latency": 0.15183748820319565,
+      "cost": 4.78,
+      "fairness": 0.6539667117793455,
+      "blocked": 0.0,
+      "throughput": 0.3225806451612903,
+      "utilization": 0.06596774193548387
+    },
+    "P": 0.8774996514525046
+  },
+  {
+    "group": 1,
+    "seed": 42,
+    "mode": "custom",
+    "metrics": {
+      "rate": 1.0,
+      "latency": 0.09170924076003033,
+      "cost": 4.28,
+      "fairness": 0.8116608316025788,
+      "blocked": 0.0,
+      "throughput": 0.3225806451612903,
+      "utilization": 0.040161290322580645
+    },
+    "P": 0.9357377024008465
+  },
+  {
+    "group": 2,
+    "seed": 42,
+    "mode": "static",
+    "metrics": {
+      "rate": 1.0,
+      "latency": 0.18768767134590417,
+      "cost": 5.7685,
+      "fairness": 0.5661140008859674,
+      "blocked": 0.0,
+      "throughput": 10.526315789473685,
+      "utilization": 0.25391863939324294
+    },
+    "P": 0.8266794156326417
+  },
+  {
+    "group": 2,
+    "seed": 42,
+    "mode": "random",
+    "metrics": {
+      "rate": 0.9995,
+      "latency": 0.1947662824091856,
+      "cost": 5.9654827413706855,
+      "fairness": 0.802399923125727,
+      "blocked": 0.0,
+      "throughput": 10.465968586387435,
+      "utilization": 0.26287752349162075
+    },
+    "P": 0.8554460072643617
+  },
+  {
+    "group": 2,
+    "seed": 42,
+    "mode": "round_robin",
+    "metrics": {
+      "rate": 0.9995,
+      "latency": 0.19458055578738548,
+      "cost": 5.908454227113557,
+      "fairness": 0.8027547239443228,
+      "blocked": 0.0,
+      "throughput": 10.576719576719576,
+      "utilization": 0.2636029666597352
+    },
+    "P": 0.856839367570182
+  },
+  {
+    "group": 2,
+    "seed": 42,
+    "mode": "least_load",
+    "metrics": {
+      "rate": 1.0,
+      "latency": 0.16763259789232188,
+      "cost": 5.7235,
+      "fairness": 0.7457157869335203,
+      "blocked": 0.0,
+      "throughput": 10.582010582010582,
+      "utilization": 0.22880709780273098
+    },
+    "P": 0.8597238320027822
+  },
+  {
+    "group": 2,
+    "seed": 42,
+    "mode": "custom",
+    "metrics": {
+      "rate": 0.9995,
+      "latency": 0.1242318931531538,
+      "cost": 5.6473236618309155,
+      "fairness": 0.7919856198034221,
+      "blocked": 0.0,
+      "throughput": 10.632978723404255,
+      "utilization": 0.17200130075257827
+    },
+    "P": 0.8790696637804934
+  },
+  {
+    "group": 3,
+    "seed": 42,
+    "mode": "static",
+    "metrics": {
+      "rate": 1.0,
+      "latency": 0.17574677885503434,
+      "cost": 5.955,
+      "fairness": 0.8054459213282882,
+      "blocked": 0.0,
+      "throughput": 2.73972602739726,
+      "utilization": 0.31875658587987354
+    },
+    "P": 0.8612210834938809
+  },
+  {
+    "group": 3,
+    "seed": 42,
+    "mode": "random",
+    "metrics": {
+      "rate": 1.0,
+      "latency": 0.16518058244334555,
+      "cost": 5.885,
+      "fairness": 0.8292171963641642,
+      "blocked": 0.0,
+      "throughput": 2.73972602739726,
+      "utilization": 0.3020723568668774
+    },
+    "P": 0.8690262613714008
+  },
+  {
+    "group": 3,
+    "seed": 42,
+    "mode": "round_robin",
+    "metrics": {
+      "rate": 1.0,
+      "latency": 0.17038125927042316,
+      "cost": 5.875,
+      "fairness": 0.8006637277089259,
+      "blocked": 0.0,
+      "throughput": 2.73972602739726,
+      "utilization": 0.31348788198103267
+    },
+    "P": 0.8636744571046906
+  },
+  {
+    "group": 3,
+    "seed": 42,
+    "mode": "least_load",
+    "metrics": {
+      "rate": 1.0,
+      "latency": 0.1662788676067254,
+      "cost": 5.885,
+      "fairness": 0.807959136210827,
+      "blocked": 0.0,
+      "throughput": 2.73972602739726,
+      "utilization": 0.3085704250087812
+    },
+    "P": 0.8655629810575554
+  },
+  {
+    "group": 3,
+    "seed": 42,
+    "mode": "custom",
+    "metrics": {
+      "rate": 1.0,
+      "latency": 0.16970604361485797,
+      "cost": 5.87,
+      "fairness": 0.8288650617963331,
+      "blocked": 0.0,
+      "throughput": 2.73972602739726,
+      "utilization": 0.3031260976466456
+    },
+    "P": 0.8681894493878819
+  },
+  {
+    "group": 4,
+    "seed": 42,
+    "mode": "static",
+    "metrics": {
+      "rate": 0.4725,
+      "latency": 0.7492911248838872,
+      "cost": 6.703703703703703,
+      "fairness": 0.8616742199088722,
+      "blocked": 0.0,
+      "throughput": 2.8636363636363638,
+      "utilization": 0.24592074592074592
+    },
+    "P": 0.36913511944656124
+  },
+  {
+    "group": 4,
+    "seed": 42,
+    "mode": "random",
+    "metrics": {
+      "rate": 0.475,
+      "latency": 0.7472883389874851,
+      "cost": 6.594736842105263,
+      "fairness": 0.8890464185741258,
+      "blocked": 0.0,
+      "throughput": 2.923076923076923,
+      "utilization": 0.24023668639053256
+    },
+    "P": 0.3741441804775727
+  },
+  {
+    "group": 4,
+    "seed": 42,
+    "mode": "round_robin",
+    "metrics": {
+      "rate": 0.475,
+      "latency": 0.7486021827414109,
+      "cost": 6.610526315789474,
+      "fairness": 0.8808876922105913,
+      "blocked": 0.0,
+      "throughput": 2.923076923076923,
+      "utilization": 0.2445759368836292
+    },
+    "P": 0.3730967788177729
+  },
+  {
+    "group": 4,
+    "seed": 42,
+    "mode": "least_load",
+    "metrics": {
+      "rate": 0.4725,
+      "latency": 0.7473132478066828,
+      "cost": 6.645502645502646,
+      "fairness": 0.8860047730688365,
+      "blocked": 0.0,
+      "throughput": 2.8636363636363638,
+      "utilization": 0.23931623931623933
+    },
+    "P": 0.3718478495879907
+  },
+  {
+    "group": 4,
+    "seed": 42,
+    "mode": "custom",
+    "metrics": {
+      "rate": 0.49,
+      "latency": 0.7454065110344849,
+      "cost": 6.045918367346939,
+      "fairness": 0.8673459591668191,
+      "blocked": 0.0,
+      "throughput": 3.0625,
+      "utilization": 0.2387820512820513
+    },
+    "P": 0.3882354310418278
+  },
+  {
+    "group": 5,
+    "seed": 42,
+    "mode": "static",
+    "metrics": {
+      "rate": 0.782,
+      "latency": 0.5417320922953002,
+      "cost": 6.498721227621483,
+      "fairness": 0.9846675499078772,
+      "blocked": 0.0,
+      "throughput": 7.2407407407407405,
+      "utilization": 0.5282331511839709
+    },
+    "P": 0.6391335730136433
+  },
+  {
+    "group": 5,
+    "seed": 42,
+    "mode": "random",
+    "metrics": {
+      "rate": 0.782,
+      "latency": 0.5426938860280802,
+      "cost": 6.4961636828644505,
+      "fairness": 0.984002564180115,
+      "blocked": 0.0,
+      "throughput": 7.2407407407407405,
+      "utilization": 0.5282331511839709
+    },
+    "P": 0.6388530213972917
+  },
+  {
+    "group": 5,
+    "seed": 42,
+    "mode": "round_robin",
+    "metrics": {
+      "rate": 0.782,
+      "latency": 0.5418927224673549,
+      "cost": 6.491048593350383,
+      "fairness": 0.9853321099648673,
+      "blocked": 0.0,
+      "throughput": 7.2407407407407405,
+      "utilization": 0.5282331511839709
+    },
+    "P": 0.6392851568907085
+  },
+  {
+    "group": 5,
+    "seed": 42,
+    "mode": "least_load",
+    "metrics": {
+      "rate": 0.782,
+      "latency": 0.542652743936693,
+      "cost": 6.483375959079284,
+      "fairness": 0.9854658457173276,
+      "blocked": 0.0,
+      "throughput": 7.2407407407407405,
+      "utilization": 0.5282331511839709
+    },
+    "P": 0.6392248965744851
+  },
+  {
+    "group": 5,
+    "seed": 42,
+    "mode": "custom",
+    "metrics": {
+      "rate": 0.81,
+      "latency": 0.5376665387388332,
+      "cost": 6.019753086419753,
+      "fairness": 0.9843794760847023,
+      "blocked": 0.0,
+      "throughput": 8.1,
+      "utilization": 0.5659016393442623
+    },
+    "P": 0.6668310828162689
+  },
+  {
+    "group": 6,
+    "seed": 42,
+    "mode": "static",
+    "metrics": {
+      "rate": 1.0,
+      "latency": 0.1304850020379369,
+      "cost": 5.636666666666667,
+      "fairness": 0.49343684453281716,
+      "blocked": 0.0,
+      "throughput": 0.6302521008403361,
+      "utilization": 0.06531188871984352
+    },
+    "P": 0.8333221295116566
+  },
+  {
+    "group": 6,
+    "seed": 42,
+    "mode": "random",
+    "metrics": {
+      "rate": 1.0,
+      "latency": 0.1433056258884511,
+      "cost": 5.623333333333333,
+      "fairness": 0.7186102948082124,
+      "blocked": 0.0,
+      "throughput": 0.6302521008403361,
+      "utilization": 0.074983699195827
+    },
+    "P": 0.864229512378639
+  },
+  {
+    "group": 6,
+    "seed": 42,
+    "mode": "round_robin",
+    "metrics": {
+      "rate": 1.0,
+      "latency": 0.1447832729680145,
+      "cost": 5.59,
+      "fairness": 0.6992945271281001,
+      "blocked": 0.0,
+      "throughput": 0.6302521008403361,
+      "utilization": 0.07449467507063681
+    },
+    "P": 0.8618110620794477
+  },
+  {
+    "group": 6,
+    "seed": 42,
+    "mode": "least_load",
+    "metrics": {
+      "rate": 1.0,
+      "latency": 0.12637178761372125,
+      "cost": 5.8133333333333335,
+      "fairness": 0.6533540632567508,
+      "blocked": 0.0,
+      "throughput": 0.6302521008403361,
+      "utilization": 0.06438817648337318
+    },
+    "P": 0.8540248414841649
+  },
+  {
+    "group": 6,
+    "seed": 42,
+    "mode": "custom",
+    "metrics": {
+      "rate": 1.0,
+      "latency": 0.08040216870436913,
+      "cost": 5.183333333333334,
+      "fairness": 0.6305845046528221,
+      "blocked": 0.0,
+      "throughput": 0.6302521008403361,
+      "utilization": 0.04096935448815475
+    },
+    "P": 0.8788279695346928
+  },
+  {
+    "group": 7,
+    "seed": 42,
+    "mode": "static",
+    "metrics": {
+      "rate": 0.955,
+      "latency": 0.32695363109085973,
+      "cost": 5.840314136125654,
+      "fairness": 0.4419522589372316,
+      "blocked": 0.0,
+      "throughput": 0.9294403892944039,
+      "utilization": 0.08244585377527822
+    },
+    "P": 0.7443861345392278
+  },
+  {
+    "group": 7,
+    "seed": 42,
+    "mode": "random",
+    "metrics": {
+      "rate": 0.9475,
+      "latency": 0.34732777909277246,
+      "cost": 6.002638522427441,
+      "fairness": 0.7264610804798518,
+      "blocked": 0.0,
+      "throughput": 0.9266503667481663,
+      "utilization": 0.08721792456611488
+    },
+    "P": 0.771694138487808
+  },
+  {
+    "group": 7,
+    "seed": 42,
+    "mode": "round_robin",
+    "metrics": {
+      "rate": 0.96,
+      "latency": 0.32115762977831736,
+      "cost": 5.9765625,
+      "fairness": 0.7490977658601901,
+      "blocked": 0.0,
+      "throughput": 0.9504950495049505,
+      "utilization": 0.08789157604285018
+    },
+    "P": 0.7900826316236017
+  },
+  {
+    "group": 7,
+    "seed": 42,
+    "mode": "least_load",
+    "metrics": {
+      "rate": 0.9675,
+      "latency": 0.28647148867376715,
+      "cost": 5.9328165374677,
+      "fairness": 0.5997555041053475,
+      "blocked": 0.0,
+      "throughput": 0.9347826086956522,
+      "utilization": 0.07258256117842718
+    },
+    "P": 0.7828824467585751
+  },
+  {
+    "group": 7,
+    "seed": 42,
+    "mode": "custom",
+    "metrics": {
+      "rate": 0.9975,
+      "latency": 0.20516656974371997,
+      "cost": 5.659147869674185,
+      "fairness": 0.5761802323534302,
+      "blocked": 0.0,
+      "throughput": 0.9950124688279302,
+      "utilization": 0.056252810596459674
+    },
+    "P": 0.8249299537050627
+  },
+  {
+    "group": 8,
+    "seed": 42,
+    "mode": "static",
+    "metrics": {
+      "rate": 0.9266666666666666,
+      "latency": 0.35647197749878823,
+      "cost": 6.010791366906475,
+      "fairness": 0.46623797298410674,
+      "blocked": 0.0,
+      "throughput": 2.09811320754717,
+      "utilization": 0.12656678624182316
+    },
+    "P": 0.7196894828327908
+  },
+  {
+    "group": 8,
+    "seed": 42,
+    "mode": "random",
+    "metrics": {
+      "rate": 0.935,
+      "latency": 0.3871185784006271,
+      "cost": 5.932263814616756,
+      "fairness": 0.7606163528366549,
+      "blocked": 0.0,
+      "throughput": 2.116981132075472,
+      "utilization": 0.1402827600759654
+    },
+    "P": 0.7599869431159534
+  },
+  {
+    "group": 8,
+    "seed": 42,
+    "mode": "round_robin",
+    "metrics": {
+      "rate": 0.9066666666666666,
+      "latency": 0.376907931147908,
+      "cost": 5.944852941176471,
+      "fairness": 0.7683342782305371,
+      "blocked": 0.0,
+      "throughput": 2.0528301886792453,
+      "utilization": 0.1378771892804389
+    },
+    "P": 0.744943452872207
+  },
+  {
+    "group": 8,
+    "seed": 42,
+    "mode": "least_load",
+    "metrics": {
+      "rate": 0.935,
+      "latency": 0.3316046953064377,
+      "cost": 5.4866310160427805,
+      "fairness": 0.6881143103497244,
+      "blocked": 0.0,
+      "throughput": 2.308641975308642,
+      "utilization": 0.12547826487807126
+    },
+    "P": 0.7739382422155341
+  },
+  {
+    "group": 8,
+    "seed": 42,
+    "mode": "custom",
+    "metrics": {
+      "rate": 0.9883333333333333,
+      "latency": 0.2461761304328714,
+      "cost": 4.777403035413154,
+      "fairness": 0.7745992022796077,
+      "blocked": 0.0,
+      "throughput": 2.6123348017621146,
+      "utilization": 0.10742699016652665
+    },
+    "P": 0.8641249855634321
+  }
+]

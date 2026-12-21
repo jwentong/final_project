@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT_PATH = ROOT / "report" / "REPORT.docx"
 RESULTS = ROOT / "results"
 
-PR_URL = "（待创建 PR 后更新：目标仓库 jwentong/final_project 的 main 分支）"
+PR_URL = "https://github.com/jwentong/final_project/pull/17"
 TESTED_COMMIT = "43782f6"
 
 

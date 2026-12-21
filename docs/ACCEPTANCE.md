@@ -42,6 +42,7 @@ cd C:\Users\53490\final_project
 python run_public_tests.py
 python -X utf8 student_tests\test_custom.py
 
+```
 ## 6. 对照实验与图表
 
 - 命令：
@@ -63,3 +64,12 @@ python -X utf8 student_tests\test_custom.py
 - 地址：`http://127.0.0.1:8000`
 - 验证：正常路径 t=1 `start A`，t=5 `result T1`；故障路径 t=3 改派 B，t=5 旧回执忽略，t=7 `result T1`，快照最终 `online=["B"]`、`active={}`、已交付 `["T1"]`。
 - 受测代码版本：`43782f6`
+
+## 8. PR 与最终交付
+
+- PR 链接：`https://github.com/jwentong/final_project/pull/17`
+- 目标分支：`jwentong/final_project:main`
+- 源分支：`cheese-odtcn/final_project:my-switch`
+- 标题：`现代交换期末-肖昶烨-2024280243`
+- 最终公开测试：`通过 30/30，基础功能 50.00/50`
+- 说明：公开 PR 不含手写签名或签名扫描件；签名页留存并按课程通知另行提交。

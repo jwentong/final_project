@@ -56,3 +56,13 @@
 - 采纳理由：不伪造数据、不复制调度逻辑；可在无第三方依赖下运行。
 - 验证结果：浏览器打开 `http://127.0.0.1:8000`，运行 PRD 正常路径与故障改路均与协议一致，故障改路时 A 红色离线、旧回执返回 `[]`、t=7 由 B 交付 `["result","T1"]`。
 - 提交：`43782f6` 实现本地网页操作台并接入真实Switch快照与事件日志。
+
+## 6. Word 报告与 PR 提交
+
+- 问题：需要保留学校答题纸与承诺书，从第二页起生成正文、插入四张对照图，并填写真实 PR 链接。
+- AI 建议：用 `python-docx` 在 `results/generate_report.py` 中恢复原模板后追加正文与图片；PR 创建后将真实链接回填并重新生成 `report/REPORT.docx`。
+- 采纳理由：保留第 1 页模板原样，正文与图表可重复生成，公开 PR 不包含手写签名。
+- 验证：
+  - `python -X utf8 results\generate_report.py` 生成 10 页 `report/REPORT.docx`；
+  - 第 10 页已写入 PR 链接 `https://github.com/jwentong/final_project/pull/17`；
+  - 公开 PR 标题为 `现代交换期末-肖昶烨-2024280243`，保持开放。

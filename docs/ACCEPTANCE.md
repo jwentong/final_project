@@ -20,6 +20,7 @@
 |T15 展示准备|3 分钟演示脚本与 2 分钟答辩准备可照做，每步结果可预期|`docs/PRESENTATION.md`：12 步演示表（Console 后端预演：T1→B、offline B→start T1 A、T3→D/T4→B/T5→A/T6 排队/T7→C/T8 排队、+1s 后 T6→D、cancel T6→cancelled 后 start T8 D、B 容量 2→3 后 T9→B、static T1→A vs custom T1→B）、回放 group6 指标、算法口播 6 点、16 个问答、应急兜底与评分自查|`docs/PRESENTATION.md`；预演用 `frontend/server.py` 的 `Console` 类执行|d2601e1|
 |T13 PPT 核对与图示补充|报告含架构图、成功接续时序图、故障恢复时序图；原理比较按寻址/接续/控制/统计；时延口径说明；展示含 6 分钟版|`report/REPORT.docx` 640 KB：7 张图（图 A 架构、图 B 成功时序、图 C 故障时序、图 1–4 实验图）、6 张表；表 1 按四维度；4.1 节写明图 2 口径与归一化时延不同；`docs/PRESENTATION.md` 增加 2.2 节六分钟版与第 7 节 PR/截止核对清单|`python results/plot_diagrams.py`；`python report/build_report.py`；`docs/PRESENTATION.md`|本轮提交|
 |操作台时钟修复（done 触发二次派发）|由 done 事件触发的 start 也预约 done，链式任务能继续完成|修复前 fork-join 场景 T2/T3 启动后无回执（results=1）；修复后 t=6 done T3、t=7 done T2→start T4 B、t=11 done T4，4/4 交付、费用 12、平均交付 7.00s；三分钟脚本重放预期不变；六分钟版 discover、target/reject、deadline 过滤、依赖汇合均按文档输出|`python frontend/server.py`（Console 预演）；`docs/PRESENTATION.md` 第 2.2 节|本轮提交|
+|PR 创建与回填|PR 开放，目标 main，标题含姓名学号，报告 5.5 节填 PR 链接，封面填姓名学号|PR #7：https://github.com/jwentong/final_project/pull/7，标题“现代交换期末-陈泓帆-2023280241”，state=open，base jwentong:main ← head lio-Granna:my-switch，39 个变更文件均为交付物；报告 5.5 节已回填链接，封面已填学号 2023280241、姓名 陈泓帆，专业年级与签名日期留空|GitHub API `/repos/jwentong/final_project/pulls/7`；`python report/build_report.py`|本轮提交|
 
 ## 先失败后通过记录
 
@@ -31,6 +32,6 @@
 ## 剩余问题
 
 - H4 热点与 H5 异构高负载场景本身过载（到达率超过服务能力），custom 与对照策略的 P 都明显偏低（约 0.34 / 0.65），custom 仅略优于对照；若需进一步提升可考虑在 custom 模式下按截止时间优先选择等待任务（需评估与“先到先服务”约定的兼容性）。
-- 尚未创建 PR：需在 GitHub 打开 `https://github.com/lio-Granna/final_project` 的 Compare & pull request，目标 `jwentong/final_project` 的 `main`，标题格式“现代交换期末-姓名-完整学号”（需填写本人姓名与学号）；创建后回填报告 5.5 节的 PR 链接。
-- 报告封面学号、姓名、专业年级与签名日期均留空，由本人手写填写；纸质版按课程通知 A4 双面打印提交，不将签名扫描件上传仓库。
+- PR 已创建并保持开放：https://github.com/jwentong/final_project/pull/7（标题“现代交换期末-陈泓帆-2023280241”，目标 `jwentong/final_project` 的 `main`），报告 5.5 节已回填链接；后续推送会自动更新 PR，截止前确认机器人评论的 `student.py` 版本与最新提交一致。
+- 报告封面学号（2023280241）与姓名（陈泓帆）已由 `report/build_report.py` 填写，专业年级、签名与日期留空由本人手写；纸质版按课程通知 A4 双面打印提交，不将签名扫描件上传仓库。
 - `my-switch` 已推送到 `origin`，后续修改继续推送到同一分支并保持 PR 开放。

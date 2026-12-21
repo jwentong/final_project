@@ -3,10 +3,11 @@
 用法（在项目根目录）：
     python report/build_report.py
 
-依赖：python-docx（本地 Anaconda 自带），matplotlib 生成的四张图位于 results/figures/。
-模板 cover 与承诺书原样保留，不填写签名；正文从新的一页开始。
+依赖：python-docx（本地 Anaconda 自带），matplotlib 生成的图位于 results/figures/。
+封面学号与姓名由 COVER_FIELDS 填写，专业年级、签名与日期留空手写；承诺书原样保留，正文从新的一页开始。
 """
 
+import copy
 import json
 from pathlib import Path
 
@@ -26,6 +27,26 @@ BODY_FONT = "宋体"
 HEAD_FONT = "黑体"
 ASCII_FONT = "Times New Roman"
 MONO_FONT = "Consolas"
+
+# 封面表格第 2 行（索引 1）中各字段值单元格的列索引；专业年级留空由本人手写
+COVER_FIELDS = {"学号": (1, "2023280241"), "姓名": (6, "陈泓帆")}
+COVER_LABEL_CELL = 4  # 含“姓名”标签的单元格，用于复制字号与字体
+
+
+def fill_cover(doc):
+    row = doc.tables[0].rows[1]
+    cells = row.cells
+    style_run = cells[COVER_LABEL_CELL].paragraphs[0].runs[0]._r
+    rpr = style_run.find(qn("w:rPr"))
+    for label, (idx, value) in COVER_FIELDS.items():
+        para = cells[idx].paragraphs[0]
+        if para.runs:
+            para.runs[0].text = value
+            continue
+        run = para.add_run(value)
+        if rpr is not None:
+            run._r.insert(0, copy.deepcopy(rpr))
+        para.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
 
 def set_run_font(run, cn=BODY_FONT, ascii_font=ASCII_FONT, size=None, bold=None, color=None):
@@ -177,6 +198,7 @@ def load(name):
 
 def build():
     doc = Document(str(TEMPLATE))
+    fill_cover(doc)
     # 统一 Normal 样式字体
     normal = doc.styles["Normal"]
     normal.font.name = ASCII_FONT
@@ -524,8 +546,8 @@ def build():
         ["5834eb8", "补全验收记录与展示说明"],
         ["本轮提交", "按课堂评分细则补充架构图、成功/故障时序图与六分钟展示脚本，修复操作台链式派发时钟（哈希见 PR 页面）"],
     ], widths=[2.4, 13.4])
-    b.para("PR 链接：https://github.com/lio-Granna/final_project（fork 仓库，分支 my-switch → 目标 jwentong/final_project 的 main；"
-           "PR 创建后回填具体编号与链接）。")
+    b.para("PR 链接：https://github.com/jwentong/final_project/pull/7（标题“现代交换期末-陈泓帆-2023280241”，"
+           "来源分支 lio-Granna/final_project:my-switch，目标分支 jwentong/final_project:main，状态 Open）。")
 
     # 6 总结
     b.heading("6  总结与不足", 1)

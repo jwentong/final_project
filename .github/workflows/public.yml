@@ -1,0 +1,47 @@
+name: 公开评测
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  grade:
+    if: github.repository == 'jwentong/final_project'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: 只提取指定版本的 student.py
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          mkdir submission
+          cp worker.py baselines.py submission/
+          if [ -n "$PR" ]; then
+            git fetch --depth=1 origin "refs/pull/$PR/head"
+            test "$(git rev-parse FETCH_HEAD)" = "$SHA"
+            git show "$SHA:student.py" > submission/student.py
+          else
+            cp student.py submission/
+          fi
+          docker pull python:3.12-slim
+      - name: 隔离评测
+        run: |
+          set -o pipefail
+          python3 run_public_tests.py submission | tee score.txt
+          cat score.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/github-script@v7
+        if: always() && github.event.pull_request.number
+        with:
+          script: |
+            const fs = require('fs')
+            const result = fs.existsSync('score.txt') ? fs.readFileSync('score.txt','utf8').trim() : ''
+            const body = result.includes('基础功能') ? result : '评测中断，请查看 Actions，检查 student.py 和本地运行结果。'
+            await github.rest.issues.createComment({...context.repo, issue_number:context.issue.number,
+              body:'公开评测 '+context.payload.pull_request.head.sha.slice(0,8)+'\n\n    '+body.replaceAll('\n','\n    ')})

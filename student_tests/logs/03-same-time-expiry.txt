@@ -1,0 +1,40 @@
+$ python -m unittest discover -s student_tests -t . -v
+test_cancelled_root_rejects_all_descendants (student_tests.test_dependency.Dependency.test_cancelled_root_rejects_all_descendants) ... ok
+test_parent_and_child_expire_at_the_same_time (student_tests.test_dependency.Dependency.test_parent_and_child_expire_at_the_same_time)
+父子任务同一时刻到期，各自只产生一个终态动作。 ... ERROR
+test_request_after_failed_predecessor_is_rejected (student_tests.test_dependency.Dependency.test_request_after_failed_predecessor_is_rejected) ... ok
+test_terminal_actions_come_before_new_dispatch (student_tests.test_dependency.Dependency.test_terminal_actions_come_before_new_dispatch)
+取消占着唯一并发位的任务，释放后排队的任务马上派发。 ... ok
+test_failure_path (student_tests.test_failover.Failover.test_failure_path) ... ok
+test_normal_path (student_tests.test_failover.Failover.test_normal_path) ... ok
+test_t1_is_delivered_once_and_released (student_tests.test_first_exchange.FirstExchange.test_t1_is_delivered_once_and_released) ... ok
+test_every_group_is_legal_for_every_mode (student_tests.test_scenarios.Scenarios.test_every_group_is_legal_for_every_mode) ... ok
+test_same_input_gives_same_output (student_tests.test_scenarios.Scenarios.test_same_input_gives_same_output) ... ok
+test_old_receipt_from_same_node_is_ignored (student_tests.test_stale_receipt.StaleReceipt.test_old_receipt_from_same_node_is_ignored) ... ok
+test_receipt_at_deadline_is_not_delivered (student_tests.test_stale_receipt.StaleReceipt.test_receipt_at_deadline_is_not_delivered) ... ok
+
+======================================================================
+ERROR: test_parent_and_child_expire_at_the_same_time (student_tests.test_dependency.Dependency.test_parent_and_child_expire_at_the_same_time)
+父子任务同一时刻到期，各自只产生一个终态动作。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_dependency.py", line 40, in test_parent_and_child_expire_at_the_same_time
+    switch, out = run([
+                  ^^^^^
+  File "student_tests\helpers.py", line 14, in run
+    return switch, [switch.step(dict(e, mode=mode)) for e in events]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "student.py", line 51, in step
+    actions = self._expire(now)
+              ^^^^^^^^^^^^^^^^^
+  File "student.py", line 118, in _expire
+    self._finish(key, "expire", actions)
+  File "student.py", line 123, in _finish
+    task = self.active.pop(key, None) or self.waiting.pop(key)
+                                         ^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'child'
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.902s
+
+FAILED (errors=1)

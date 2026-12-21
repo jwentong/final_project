@@ -35,6 +35,18 @@ class Dependency(unittest.TestCase):
         ])
         self.assertEqual(out[-1], [["cancelled", "root"], ["reject", "child"], ["start", "other", "A"]])
 
+    def test_parent_and_child_expire_at_the_same_time(self):
+        """父子任务同一时刻到期，各自只产生一个终态动作。"""
+        switch, out = run([
+            register(agent("A", delay=5)),
+            request(task("busy", deadline=30), 0),
+            request(task("root", deadline=3), 0),
+            request(task("child", deadline=3, deps=["root"]), 0),
+            event("tick", 3, id="root"),
+        ])
+        self.assertEqual(sorted(key for _, key in out[-1]), ["child", "root"])
+        self.assertEqual(switch.snapshot()["waiting"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

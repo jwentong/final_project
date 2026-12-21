@@ -30,6 +30,7 @@ class Task:
         self.deps = list(info["deps"])
         self.target = info["target"]
         self.node = None
+        self.finish = None      # 本次派发的预计完成时刻，用来识别旧回执
 
 
 class Switch:
@@ -38,6 +39,7 @@ class Switch:
         self.waiting = {}          # 等待队列：编号 -> Task，字典保持入队顺序
         self.active = {}           # 活动会话：编号 -> Task
         self.outcome = {}          # 见过的任务：编号 -> None（未结束）或终态名称
+        self.children = {}         # 依赖索引：前驱编号 -> 等它的任务编号
         self.cursor = 0            # 轮询游标
         self.rng = random.Random(42)
 
@@ -86,12 +88,17 @@ class Switch:
         self.waiting[task.id] = task
         if task.deadline <= now:
             self._finish(task.id, "expire", actions)
-        elif not self._match(task.skill, task.target):
+        elif not self._match(task.skill, task.target) or any(
+                self.outcome.get(d) not in (None, "result") for d in task.deps):
             self._finish(task.id, "reject", actions)
+        else:
+            for d in task.deps:
+                self.children.setdefault(d, []).append(task.id)
 
     def _on_done(self, event, now, actions):
+        """节点编号对不上，或早于本次派发的预计完成时刻，都是以前某次执行的旧回执。"""
         task = self.active.get(event["id"])
-        if task and task.node == event["agent"]:
+        if task and task.node == event["agent"] and now >= task.finish:
             self._finish(task.id, "result", actions)
 
     def _on_cancel(self, event, now, actions):
@@ -112,13 +119,21 @@ class Switch:
         return actions
 
     def _finish(self, key, name, actions):
-        """任务进入终态，归还并发位。"""
+        """任务进入终态，归还并发位。没有成功的任务，后继逐级拒绝。"""
         task = self.active.pop(key, None) or self.waiting.pop(key)
         if task.node is not None:
             self.nodes[task.node].busy -= 1
             task.node = None
         self.outcome[key] = name
         actions.append([name, key])
+        blocked = [] if name == "result" else [key]
+        for failed in blocked:              # 边遍历边追加，相当于广度优先
+            for child in self.children.pop(failed, []):
+                if child in self.waiting:
+                    del self.waiting[child]
+                    self.outcome[child] = "reject"
+                    actions.append(["reject", child])
+                    blocked.append(child)
 
     # ---- 调度 ----
 
@@ -139,12 +154,13 @@ class Switch:
                     for n in self._free_nodes(task)]
             picked = choose(free, mode, self.cursor, self.rng)
             if picked:
-                self._start(task, self.nodes[picked["id"]], actions)
+                self._start(task, self.nodes[picked["id"]], now, actions)
 
-    def _start(self, task, node, actions):
+    def _start(self, task, node, now, actions):
         del self.waiting[task.id]
         self.active[task.id] = task
         task.node = node.id
+        task.finish = now + node.delay
         node.busy += 1
         self.cursor += 1
         actions.append(["start", task.id, node.id])

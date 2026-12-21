@@ -1,0 +1,13 @@
+test_cancel_skips_unready (test_switch.Switching.test_cancel_skips_unready) ... ok
+test_capacity_change_and_discovery (test_switch.Switching.test_capacity_change_and_discovery) ... ok
+test_custom_avoids_impossible_start (test_switch.Switching.test_custom_avoids_impossible_start) ... ok
+test_deadline_beats_done (test_switch.Switching.test_deadline_beats_done) ... ok
+test_discovery_update_and_no_route (test_switch.Switching.test_discovery_update_and_no_route) ... ok
+test_failover_stale_then_duplicate (test_switch.Switching.test_failover_stale_then_duplicate) ... ok
+test_target_recovery_and_old_same_id (test_switch.Switching.test_target_recovery_and_old_same_id) ... ok
+test_wrap_join_and_snapshot_isolation (test_switch.Switching.test_wrap_join_and_snapshot_isolation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

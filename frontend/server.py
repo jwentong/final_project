@@ -89,19 +89,18 @@ class Console:
         actions = self.switch.step(event)
         self.log.append({"time": self.now, "event": event, "actions": actions})
         self._observe(event, actions)
-        if schedule:
-            if event["type"] == "request":
-                tid = event["task"]["id"]
-                if tid in self.tasks and self.tasks[tid]["scheduled"] is False:
-                    self.tasks[tid]["scheduled"] = True
-                    if self._live(tid):
-                        self._enqueue({"type": "tick", "time": event["task"]["deadline"], "id": tid}, -1)
-            for action in actions:
-                if action[0] == "start":
-                    _, tid, nid = action
-                    delay = self.node_info[nid]["delay"]
-                    self._enqueue({"type": "done", "time": self.now + delay,
-                                   "id": tid, "agent": nid}, 0)
+        if schedule and event["type"] == "request":
+            tid = event["task"]["id"]
+            if tid in self.tasks and self.tasks[tid]["scheduled"] is False:
+                self.tasks[tid]["scheduled"] = True
+                if self._live(tid):
+                    self._enqueue({"type": "tick", "time": event["task"]["deadline"], "id": tid}, -1)
+        for action in actions:
+            if action[0] == "start":
+                _, tid, nid = action
+                delay = self.node_info[nid]["delay"]
+                self._enqueue({"type": "done", "time": self.now + delay,
+                               "id": tid, "agent": nid}, 0)
         return actions
 
     def advance(self, dt):

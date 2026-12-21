@@ -17,9 +17,9 @@
 |T10 操作台：后端事件接口 + 前端拓扑/队列/日志/回放|T7|`frontend/`|`python frontend/server.py` 人工核验，按 `frontend/README.md` 操作|已完成|
 |T11 四组对照实验：到达率、节点数、故障比例、策略成本|T9|`results/`|`python results/run_experiments.py`，生成 `results/raw/*.json` 与 `results/figures/*.png`|已完成|
 |T12 报告：按评分项撰写并写入 `report/REPORT.docx`|T11|`report/REPORT.docx`|对照评分细则自查|已完成|
-|T13 验收与 AI 记录：补全 `docs/AI_LOG.md`、`docs/ACCEPTANCE.md`|T6–T12|`docs/`|逐项命令可复现，记录提交编号|待办|
-|T14 提交 PR：推送 `my-switch`，标题"现代交换期末-姓名-学号"，保持开放|T12、T13|—|GitHub PR 页面与机器人评论版本号|待办|
-|T15 展示准备：3 分钟演示 + 2 分钟答辩脚本（现场改容量/下线节点）|T14|`docs/PRESENTATION.md`|按脚本预演计时|进行中（脚本已完成并预演，待本人计时演练）|
+|T13 验收与 AI 记录：补全 `docs/AI_LOG.md`、`docs/ACCEPTANCE.md`|T6–T12|`docs/`|逐项命令可复现，记录提交编号|已完成（含课堂 PPT 核对后的架构图/时序图与操作台时钟修复）|
+|T14 提交 PR：推送 `my-switch`，标题"现代交换期末-姓名-学号"（英文半角连字符），保持开放|T12、T13|—|GitHub PR 页面与机器人评论版本号|待办（需本人 GitHub 账号操作，并填写姓名与完整学号）|
+|T15 展示准备：演示 + 2 分钟答辩脚本（现场改容量/下线节点）|T14|`docs/PRESENTATION.md`|按脚本预演计时|已完成脚本（3 分钟精简版 + 6 分钟加长版，均经 Console 预演；待本人计时演练）|
 
 ## 依赖关系
 

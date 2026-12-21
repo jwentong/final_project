@@ -16,6 +16,7 @@
 |T9 权重调优与留出验证|custom 在 8 类场景上 mean P 高于对照策略|调优种子 1–4：custom (1.0,0.1,0.5,1.5) mean P 0.7699 排名 1/36，round_robin 0.7265；留出种子 7/13/42：custom 0.7717，round_robin 0.7277、random 0.7248、least_load 0.7241、static 0.7008；权重保持不变|`python results/tune_custom.py`；`results/raw/tune_custom.json`、`results/README.md`|687fbd3|
 |T10 操作台|交互页可发起请求/取消/查询、节点上下线、推进时钟；拓扑显示动态路径与负载；回放可用|`python frontend/server.py` 启动后浏览器实测：4 个示例节点渲染；提交 math 请求 → `start T1 B`；+5s 后日志出现 `done T1@B → result T1`，统计费用 2、按时率 100%、平均交付 4.00s；下线 B 后节点卡片变离线；切到轨迹回放可逐事件/拖动/播放，group1 末尾显示 rate=1、latency=0.0926、cost=5.05、fairness=0.6723|`python frontend/server.py --port 8766`；API 用 curl 验证 `/api/state`、`/api/request`、`/api/advance`、`/api/node/offline`、`/api/traces`；说明见 `frontend/README.md`|d1f5657|
 |T11 四组对照实验|四张图 + 原始数据 + 可复现脚本，横纵轴/单位/图例齐全|图1：到达率 0.1–0.75 请求/秒均 100%，4.0 时 custom 90.7% vs static 88.3%；图2：custom 时延 24.07→3.37s（2→30 节点），8 节点起成功率 100%；图3：custom 完成率 96.1%→74.8%（0→50% 故障）；图4：custom 成本 5.54 vs round_robin 6.15、random 6.17、least_load 6.19、static 6.34；四组共 35s 跑完|`python results/run_experiments.py`、`python results/plot_experiments.py`；`results/raw/exp1_arrival_rate.json`、`exp2_nodes.json`、`exp3_failure_ratio.json`、`exp4_strategy_cost.json`、`results/figures/fig1–fig4.png`、`results/README.md`|69e74a8|
+|T12 报告|report/REPORT.docx 含封面+承诺书+正文，覆盖评分五项，四张图与实测数据一致，注明 PR 链接与受测版本|已生成 365 KB docx：正文约 1.15 万字、6 张表、4 张图；封面与承诺书原样保留；受测版本 student.py 20143a9，分支 head e75d790；PR 链接暂填 fork 地址，待创建后回填|`python report/build_report.py`；`report/REPORT.docx`、`report/build_report.py`、`report/template_cover.docx`|83fa816|
 
 ## 先失败后通过记录
 
@@ -27,5 +28,6 @@
 ## 剩余问题
 
 - H4 热点与 H5 异构高负载场景本身过载（到达率超过服务能力），custom 与对照策略的 P 都明显偏低（约 0.34 / 0.65），custom 仅略优于对照；若需进一步提升可考虑在 custom 模式下按截止时间优先选择等待任务（需评估与“先到先服务”约定的兼容性）。
-- 尚未创建 PR：需在 GitHub 打开 `https://github.com/lio-Granna/final_project` 的 Compare & pull request，目标 `jwentong/final_project` 的 `main`，标题格式“现代交换期末-姓名-完整学号”（需填写本人姓名与学号）。
+- 尚未创建 PR：需在 GitHub 打开 `https://github.com/lio-Granna/final_project` 的 Compare & pull request，目标 `jwentong/final_project` 的 `main`，标题格式“现代交换期末-姓名-完整学号”（需填写本人姓名与学号）；创建后回填报告 5.5 节的 PR 链接。
+- 报告封面学号、姓名、专业年级与签名日期均留空，由本人手写填写；纸质版按课程通知 A4 双面打印提交，不将签名扫描件上传仓库。
 - `my-switch` 已推送到 `origin`，后续修改继续推送到同一分支并保持 PR 开放。

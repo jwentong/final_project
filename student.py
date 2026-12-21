@@ -291,9 +291,8 @@ class Switch:
             actions.append(["start", task["id"], node["id"]])
 
     def _dispatch_custom(self, actions):
-        # v1: FIFO among ready tasks, deadline-feasible node with a delay/load/cost score.
         while True:
-            picked = None
+            best = None
             for task_id in self.waiting:
                 task = self.tasks[task_id]
                 if not all(dep in self.completed for dep in task["deps"]):
@@ -301,17 +300,20 @@ class Switch:
                 if self.now >= task["deadline"]:
                     continue
                 pool = self._pool(task)
+                if not pool:
+                    continue
                 feasible = [
                     node for node in pool if self.now + node["delay"] < task["deadline"]
                 ]
                 if not feasible:
                     continue
                 node = min(feasible, key=lambda n: (self._node_score(task, n), n["id"]))
-                picked = (task, node)
-                break
-            if picked is None:
+                key = (task["deadline"] + ARRIVAL_WEIGHT * task["arrival"], task["seq"])
+                if best is None or key < best[0]:
+                    best = (key, task, node)
+            if best is None:
                 return
-            task, node = picked
+            _, task, node = best
             self.waiting.remove(task["id"])
             self._start(task, node)
             actions.append(["start", task["id"], node["id"]])
@@ -324,10 +326,21 @@ class Switch:
         node["active"].add(task["id"])
 
     def _node_score(self, task, node):
+        stat = self.stats.get(node["id"], [0.0, 0.0])
+        delay = node["delay"]
+        remaining_active = 0.0
+        for task_id in node["active"]:
+            other = self.tasks[task_id]
+            elapsed = self.now - (other["start"] if other["start"] is not None else self.now)
+            remaining_active += max(0.0, other["delay_at_start"] - elapsed)
+        committed = stat[0] + remaining_active + delay
+        capacity_time = stat[1] + node["capacity"] * EPS_CAPACITY
+        utilisation = committed / capacity_time
         remaining = max(1, task["deadline"] - self.now)
-        busy = len(node["active"])
+        allowed = max(1, task["deadline"] - task["arrival"])
         return (
-            node["delay"] / remaining
-            + 2.0 * (busy + 1) / node["capacity"]
-            + 0.05 * node["cost"]
+            utilisation
+            + WEIGHT_COST * node["cost"] / 10.0
+            + WEIGHT_REMAIN * delay / remaining
+            + WEIGHT_ALLOWED * delay / allowed
         )

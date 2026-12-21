@@ -23,6 +23,7 @@
 |T3‑03|编写results下仿真脚本，批量跑不同策略仿真，导出原始csv数据；固定随机种子保证可复现|T3‑02完成|results/sim_run.py|`python demo.py --group 8 --size 600 --seed 42`|□未开始 □进行中 ☑已完成|
 |T3‑04|绘制四张要求实验图表；标注坐标轴、图例、单位；附带数据趋势解释|T3‑03完成|results/*.png|查看图片文件|□未开始 □进行中 ☑已完成|
 |T3‑05|编写docs/AI_LOG.md记录AI使用过程；docs/ACCEPTANCE.md整理全部验收证据与命令|T3‑04完成|docs/AI_LOG.md docs/ACCEPTANCE.md|查看文档|□未开始 □进行中 ☑已完成|
-|T4‑01|撰写report/REPORT.docx完整项目报告（学校模板Word），填入PR链接与commit版本号|T3‑05完成|report/REPORT.docx|打开Word核对章节完整|□未开始 □进行中 ☑已完成|
-|T4‑02|全部文件git add/commit/push；本地再次运行公开测试确认分数；提交GitHub PR|T4‑01完成|全部工程文件|`python run_public_tests.py`<br>提交PR标题：现代交换期末‑姓名‑学号|□未开始 □进行中 ☑已完成|
-|T4‑03|打印A4双面纸质版报告课堂上交，PR保持开放等待教师评测|T4‑02完成|纸质报告|纸质打印|□未开始 □进行中 ☑已完成|
+|T3‑06|修复"取消排队任务未回cancelled""节点恢复不唤醒等待队列"两处缺陷，并补两条先失败后通过的自拟用例|T2‑06完成|student.py student_tests/*|`python student_tests/run_all.py` 5/5；`python run_public_tests.py` 30/30|□未开始 □进行中 ☑已完成|
+|T4‑01|撰写report/REPORT.docx完整项目报告（学校模板Word），填入PR链接与commit版本号|T3‑05完成|report/REPORT.docx|打开Word核对章节完整|□未开始 ☑进行中 □已完成|
+|T4‑02|全部文件git add/commit/push；本地再次运行公开测试确认分数；提交GitHub PR|T4‑01完成|全部工程文件|`python run_public_tests.py`<br>提交PR标题：现代交换期末‑姓名‑学号|□未开始 ☑进行中 □已完成|
+|T4‑03|打印A4双面纸质版报告课堂上交，PR保持开放等待教师评测|T4‑02完成|纸质报告|纸质打印|☑未开始 □进行中 □已完成|

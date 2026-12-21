@@ -1,0 +1,79 @@
+﻿AgentSwitch 操作台演示：3 个节点、混合能力、一次故障改路与一次满载排队
+
+> up A0 math,code cap=2 delay=6 cost=3
+  t=0    register A0 能力=math,code 容量=2 耗时=6 费用=3              -> []
+> up A1 math cap=1 delay=8 cost=1
+  t=0    register A1 能力=math 容量=1 耗时=8 费用=1                   -> []
+> up A2 code cap=1 delay=4 cost=2
+  t=0    register A2 能力=code 容量=1 耗时=4 费用=2                   -> []
+> req math dl=20
+  t=0    request T1 能力=math 截止=20                             -> [start,T1,A1]
+> req math dl=20
+  t=0    request T2 能力=math 截止=20                             -> [start,T2,A0]
+> req math dl=20
+  t=0    request T3 能力=math 截止=20                             -> [start,T3,A0]
+> req code dl=20
+  t=0    request T4 能力=code 截止=20                             -> [start,T4,A2]
+> show
+
+  ── 快照 ──────────────────────────────
+  时刻 0s   在线 3 个节点   执行中 4 个   排队 0 个
+  节点          能力            容量  占用  负载
+  A0          math,code       2     2     ██
+  A1          math            1     1     █
+  A2          code            1     1     █
+  执行中: {'T1': 'A1', 'T2': 'A0', 'T3': 'A0', 'T4': 'A2'}
+  等待队列: 空
+  ─────────────────────────────────────
+
+> run 3
+  t=1    tick 时钟 1                                            -> []
+  t=2    tick 时钟 2                                            -> []
+  t=3    tick 时钟 3                                            -> []
+> down A0
+  t=3    offline A0                                           -> []
+> show
+
+  ── 快照 ──────────────────────────────
+  时刻 3s   在线 2 个节点   执行中 2 个   排队 2 个
+  节点          能力            容量  占用  负载
+  A1          math            1     1     █
+  A2          code            1     1     █
+  执行中: {'T1': 'A1', 'T4': 'A2'}
+  等待队列: ['T2', 'T3']
+  ─────────────────────────────────────
+
+> until
+  t=4    done T4 由 A2 完成                                      -> [result,T4]
+  t=4    tick 时钟 4                                            -> []
+  t=5    tick 时钟 5                                            -> []
+  t=6    tick 时钟 6                                            -> []
+  t=7    tick 时钟 7                                            -> []
+  t=8    done T1 由 A1 完成                                      -> [result,T1]  [start,T2,A1]
+  t=8    tick 时钟 8                                            -> []
+  t=9    tick 时钟 9                                            -> []
+  t=10   tick 时钟 10                                           -> []
+  t=11   tick 时钟 11                                           -> []
+  t=12   tick 时钟 12                                           -> []
+  t=13   tick 时钟 13                                           -> []
+  t=14   tick 时钟 14                                           -> []
+  t=15   tick 时钟 15                                           -> []
+  t=16   done T2 由 A1 完成                                      -> [result,T2]  [start,T3,A1]
+  t=16   tick 时钟 16                                           -> []
+  t=17   tick 时钟 17                                           -> []
+  t=18   tick 时钟 18                                           -> []
+  t=19   tick 时钟 19                                           -> []
+  t=20   tick 时钟 20                                           -> [expire,T3]
+  推进 17s，已无待处理任务
+> show
+
+  ── 快照 ──────────────────────────────
+  时刻 20s   在线 2 个节点   执行中 0 个   排队 0 个
+  节点          能力            容量  占用  负载
+  A1          math            1     0     ·
+  A2          code            1     0     ·
+  执行中: 无
+  等待队列: 空
+  ─────────────────────────────────────
+
+演示结束：以上动作全部由 student.Switch 现场产生。

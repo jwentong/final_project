@@ -21,6 +21,7 @@
 |T13 PPT 核对与图示补充|报告含架构图、成功接续时序图、故障恢复时序图；原理比较按寻址/接续/控制/统计；时延口径说明；展示含 6 分钟版|`report/REPORT.docx` 640 KB：7 张图（图 A 架构、图 B 成功时序、图 C 故障时序、图 1–4 实验图）、6 张表；表 1 按四维度；4.1 节写明图 2 口径与归一化时延不同；`docs/PRESENTATION.md` 增加 2.2 节六分钟版与第 7 节 PR/截止核对清单|`python results/plot_diagrams.py`；`python report/build_report.py`；`docs/PRESENTATION.md`|本轮提交|
 |操作台时钟修复（done 触发二次派发）|由 done 事件触发的 start 也预约 done，链式任务能继续完成|修复前 fork-join 场景 T2/T3 启动后无回执（results=1）；修复后 t=6 done T3、t=7 done T2→start T4 B、t=11 done T4，4/4 交付、费用 12、平均交付 7.00s；三分钟脚本重放预期不变；六分钟版 discover、target/reject、deadline 过滤、依赖汇合均按文档输出|`python frontend/server.py`（Console 预演）；`docs/PRESENTATION.md` 第 2.2 节|本轮提交|
 |PR 创建与回填|PR 开放，目标 main，标题含姓名学号，报告 5.5 节填 PR 链接，封面填姓名学号|PR #7：https://github.com/jwentong/final_project/pull/7，标题“现代交换期末-陈泓帆-2023280241”，state=open，base jwentong:main ← head lio-Granna:my-switch，39 个变更文件均为交付物；报告 5.5 节已回填链接，封面已填学号 2023280241、姓名 陈泓帆，专业年级与签名日期留空|GitHub API `/repos/jwentong/final_project/pulls/7`；`python report/build_report.py`|本轮提交|
+|操作台界面布局修正|各视口无溢出、无文字重叠、无截断，回放页正常两栏布局|1920×1000 与 1366×768：文档宽高等于视口（无滚动条），左侧四张卡片输入框全部在卡片内，拓扑节点文字均在卡片矩形内（nid 左对齐、技能右对齐、d/c 与负载分列左右），活动任务标签在 SVG 内，日志无横向溢出；回放 group7（30 节点）卡片宽 119px、无文字溢出，末尾指标 rate=1、latency=0.229039、cost=5.725、fairness=0.660626|无头 Edge + CDP 量测脚本（临时，未入库）；`frontend/index.html`、`app.js`、`style.css`|4be6d83、本轮提交|
 
 ## 先失败后通过记录
 

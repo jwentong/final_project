@@ -1,6 +1,6 @@
 # AgentSwitch 本地验收
 
-工作目录为含 student.py 的项目根目录，使用 Windows 上的 Python 3.12.16，未接入外部模型服务。上游 jwentong/final_project 基线为 7bb6e888d0072e0faebaa9e9fa257f0972ebf1b8。规格提交 326452f 在实现之前。受测代码版本为 422c7d5c7b8b52a38b1b333fc4a2929dc87c7de9，交换核心从 8e925ef 起未变。报告版本为 016fc08。以下 E 代表 student_tests/evidence/。
+工作目录为含 student.py 的项目根目录，使用 Windows 上的 Python 3.12.16，未接入外部模型服务。上游 jwentong/final_project 基线为 7bb6e888d0072e0faebaa9e9fa257f0972ebf1b8。规格提交 326452f 在实现之前。受测代码版本为 422c7d5c7b8b52a38b1b333fc4a2929dc87c7de9，交换核心从 8e925ef 起未变。报告版本为 8e8fe48。以下 E 代表 student_tests/evidence/。
 
 |场景|预期|实际|命令及证据路径|提交编号|
 |---|---|---|---|---|
@@ -15,7 +15,7 @@
 |公开生成器八类业务|各 10 组有成功且结束后资源归零|80 组通过检查，最大业务动作响应 277 字节|同上，种子 42 至 51，E/sweep.csv|ab27756|
 |控制变量实验|按相同输入可复算|39 个工况输入，156 次仿真，保留 74,880 条逐任务记录|`python results/experiment.py --check`，results/README.md、runs.csv、summary.csv|ab27756|
 |图表及独立记账|从原始路径重建时延与费用|192 行与 64 行汇总通过，超时任务费用 902 和 5|`python student_tests/check_results.py`，E/cost_check.txt。作图用 `python results/figures.py`，依赖见 results/README.md|2055d10、422c7d5|
-|报告|保留模板，图文和日志一致|学校表格、承诺文本、签名空栏、5 幅图、7 个目录跳转和 4 个来源链接通过结构检查|report/REPORT.docx，第 7 节对照 docs/AI_LOG.md|016fc08|
+|报告|保留模板，图文和日志一致|学校表格、承诺文本、签名空栏、5 幅图、7 个目录跳转和 4 个来源链接通过结构检查|report/REPORT.docx，第 7 节对照 docs/AI_LOG.md|8e8fe48|
 
 ## 先失败后通过的两项复查
 

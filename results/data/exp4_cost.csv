@@ -1,0 +1,5 @@
+﻿experiment,strategy,arrival_rate,nodes,requests,rate,cost,latency,fairness,throughput
+cost,random,2.0,12,400,0.6433,8.869,0.6787,0.9136,1.2161
+cost,round_robin,2.0,12,400,0.6125,9.309,0.687,0.913,1.1661
+cost,least_load,2.0,12,400,0.6733,8.714,0.6385,0.8992,1.2797
+cost,custom,2.0,12,400,0.8508,6.748,0.5591,0.8222,1.6199

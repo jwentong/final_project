@@ -76,7 +76,9 @@ class Switch:
             tradeoff = 0.55 * node["cost"] + 8 * ratio + 2 * load
             return (node["delay"] + min(1, slack / 20) * tradeoff, node["id"])
 
-        return min((n for n in pool if n["delay"] < slack), key=priority, default=None)
+        # 与执行器使用相同的加法，避免分数秒相减时把同刻到期误判为可行。
+        feasible = (n for n in pool if now + n["delay"] < task["deadline"])
+        return min(feasible, key=priority, default=None)
 
     def _schedule(self, now, mode, actions):
         for key in list(self.waiting):

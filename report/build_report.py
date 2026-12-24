@@ -34,13 +34,14 @@ def para(text, size=21, bold=False, align="both", before=40, after=120, east="хо
 
 
 def image_para(rid, width_emu, height_emu, caption):
+    doc_id = int(rid.replace("rIdImg", ""))
     drawing = (
         f'<w:p><w:pPr><w:spacing w:before="60" w:after="40"/><w:jc w:val="center"/></w:pPr>'
         f'<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'
         f'<wp:extent cx="{width_emu}" cy="{height_emu}"/>'
-        f'<wp:docPr id="{abs(hash(rid)) % 100000}" name="fig{rid}"/>'
+        f'<wp:docPr id="{doc_id}" name="fig{doc_id}"/>'
         f'<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
-        f'<pic:pic><pic:nvPicPr><pic:cNvPr id="{abs(hash(rid)) % 100000}" name="fig{rid}"/>'
+        f'<pic:pic><pic:nvPicPr><pic:cNvPr id="{doc_id}" name="fig{doc_id}"/>'
         f'<pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="{rid}"/>'
         f'<a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
         f'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{width_emu}" cy="{height_emu}"/></a:xfrm>'

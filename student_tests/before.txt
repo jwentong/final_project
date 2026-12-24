@@ -1,0 +1,51 @@
+test_busy_discovery_on_update (test_switch.Edge.test_busy_discovery_on_update) ... FAIL
+test_join_skips_blocked_head (test_switch.Edge.test_join_skips_blocked_head) ... FAIL
+test_snapshot_isolation (test_switch.Edge.test_snapshot_isolation) ... ERROR
+test_stale_then_cancel (test_switch.Edge.test_stale_then_cancel) ... FAIL
+test_two_expire_before_done (test_switch.Edge.test_two_expire_before_done) ... FAIL
+
+======================================================================
+ERROR: test_snapshot_isolation (test_switch.Edge.test_snapshot_isolation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<root>\student_tests\test_switch.py", line 38, in test_snapshot_isolation
+    self.s.snapshot()['active'].clear()
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+FAIL: test_busy_discovery_on_update (test_switch.Edge.test_busy_discovery_on_update)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<root>\student_tests\test_switch.py", line 44, in test_busy_discovery_on_update
+    self.assertEqual(self.send(event('discover',1,skill='audio',target=None)),[['found',['A']]])
+AssertionError: None != [['found', ['A']]]
+
+======================================================================
+FAIL: test_join_skips_blocked_head (test_switch.Edge.test_join_skips_blocked_head)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<root>\student_tests\test_switch.py", line 33, in test_join_skips_blocked_head
+    self.assertEqual(self.send(event('done', 2, id='p', agent='A')),
+AssertionError: None != [['result', 'p'], ['start', 'join', 'A']]
+
+======================================================================
+FAIL: test_stale_then_cancel (test_switch.Edge.test_stale_then_cancel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<root>\student_tests\test_switch.py", line 18, in test_stale_then_cancel
+    self.assertEqual(self.send(event('cancel', 2, id='x')),
+AssertionError: None != [['cancelled', 'x'], ['start', 'y', 'B']]
+
+======================================================================
+FAIL: test_two_expire_before_done (test_switch.Edge.test_two_expire_before_done)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<root>\student_tests\test_switch.py", line 25, in test_two_expire_before_done
+    self.assertEqual(self.send(event('done', 2, id='x', agent='A')),
+AssertionError: None != [['expire', 'x'], ['expire', 'y'], ['start', 'z', 'A']]
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=4, errors=1)

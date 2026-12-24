@@ -1,4 +1,4 @@
-# 验收记录
+﻿# 验收记录
 
 |场景|预期|实际|命令及证据路径|提交编号|
 |---|---|---|---|---|
@@ -9,8 +9,8 @@
 |故障改路与旧回执|offline 后立即改派 B；旧 agent A 的 done 忽略；B 的 done 交付一次|["start","x","B"]，[]，["result","x"]，最终 active 空|test_offline_reroutes_and_ignores_stale_done；public_cases 27、30|d93c3e7|
 |并行分支与汇合|根完成后两分支并发；两分支都 success 后汇合才可派发|done root→start b1 A,b2 B；done b1→仅 result b1；done b2→result b2,start join A|test_join_waits_for_both_branches|d93c3e7|
 |custom 截止可行性|时延不可行的慢节点不得被选中；无可行节点时任务留等待|deadline=5 时选 fast(delay1) 而非 slow(delay8)；无可行节点返回 [] 且 waiting=['z']|test_custom_skips_infeasible_slow_node|d93c3e7|
-|操作台真实交换|注册→请求 start→推进 1s 仍 active→再推进 2s 收到 result|与预期一致|frontend_smoke：after 1s active {'T1':'A'}，after +2s counters result=1；启动 python frontend/server.py，http://127.0.0.1:8060|（前端提交）|
-|四图与原始数据|脚本重跑可复现，种子、参数、四图齐全|done；4 个 data JSON 与 fig1–fig4 PNG|python results/run_experiments.py|（结果提交）|
+|操作台真实交换|注册→请求 start→推进 1s 仍 active→再推进 2s 收到 result|与预期一致|frontend_smoke：after 1s active {'T1':'A'}，after +2s counters result=1；启动 python frontend/server.py，http://127.0.0.1:8060|74dc36e|
+|四图与原始数据|脚本重跑可复现，种子、参数、四图齐全|done；4 个 data JSON 与 fig1–fig4 PNG|python results/run_experiments.py|74dc36e|
 
 ## 两次测试先失败后通过
 

@@ -1,0 +1,10 @@
+test_busy_discovery_on_update (test_switch.Edge.test_busy_discovery_on_update) ... ok
+test_join_skips_blocked_head (test_switch.Edge.test_join_skips_blocked_head) ... ok
+test_snapshot_isolation (test_switch.Edge.test_snapshot_isolation) ... ok
+test_stale_then_cancel (test_switch.Edge.test_stale_then_cancel) ... ok
+test_two_expire_before_done (test_switch.Edge.test_two_expire_before_done) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

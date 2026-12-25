@@ -1,0 +1,15 @@
+custom {'type': 'register', 'time': 0, 'agent': {'id': 'A', 'skills': ['math'], 'capacity': 1, 'delay': 6, 'cost': 2}, 'mode': 'custom'} []
+custom {'type': 'register', 'time': 0, 'agent': {'id': 'B', 'skills': ['math'], 'capacity': 1, 'delay': 2, 'cost': 8}, 'mode': 'custom'} []
+custom {'type': 'request', 'time': 0, 'task': {'id': 'long', 'skill': 'math', 'target': None, 'deps': [], 'deadline': 16}, 'mode': 'custom'} [['start', 'long', 'B']]
+custom {'type': 'request', 'time': 1, 'task': {'id': 'urgent', 'skill': 'math', 'target': None, 'deps': [], 'deadline': 4}, 'mode': 'custom'} []
+custom {'type': 'done', 'time': 2, 'id': 'long', 'agent': 'B', 'mode': 'custom'} [['result', 'long']]
+custom {'type': 'tick', 'time': 4, 'id': 'urgent', 'mode': 'custom'} [['expire', 'urgent']]
+{'requests': 2, 'success': 1, 'starts': 1, 'retries': 0, 'bill': 8, 'seconds': 2, 'mean_s': 2.0, 'rate': 0.5, 'latency': 0.5625, 'cost': 8.0, 'fairness': 0.5, 'blocked': 0.0, 'throughput': 0.25, 'utilization': 0.25}
+round_robin {'type': 'register', 'time': 0, 'agent': {'id': 'A', 'skills': ['math'], 'capacity': 1, 'delay': 6, 'cost': 2}, 'mode': 'round_robin'} []
+round_robin {'type': 'register', 'time': 0, 'agent': {'id': 'B', 'skills': ['math'], 'capacity': 1, 'delay': 2, 'cost': 8}, 'mode': 'round_robin'} []
+round_robin {'type': 'request', 'time': 0, 'task': {'id': 'long', 'skill': 'math', 'target': None, 'deps': [], 'deadline': 16}, 'mode': 'round_robin'} [['start', 'long', 'A']]
+round_robin {'type': 'request', 'time': 1, 'task': {'id': 'urgent', 'skill': 'math', 'target': None, 'deps': [], 'deadline': 4}, 'mode': 'round_robin'} [['start', 'urgent', 'B']]
+round_robin {'type': 'done', 'time': 3, 'id': 'urgent', 'agent': 'B', 'mode': 'round_robin'} [['result', 'urgent']]
+round_robin {'type': 'done', 'time': 6, 'id': 'long', 'agent': 'A', 'mode': 'round_robin'} [['result', 'long']]
+{'requests': 2, 'success': 2, 'starts': 2, 'retries': 0, 'bill': 10, 'seconds': 8, 'mean_s': 4.0, 'rate': 1.0, 'latency': 0.5208333333333333, 'cost': 5.0, 'fairness': 0.7999999999999999, 'blocked': 0.0, 'throughput': 0.3333333333333333, 'utilization': 0.6666666666666666}
+No success: {'requests': 1, 'success': 0, 'starts': 0, 'retries': 0, 'bill': 0, 'seconds': 0, 'mean_s': None, 'rate': 0.0, 'latency': 1.0, 'cost': None, 'fairness': 0.0, 'blocked': 0.0, 'throughput': 0.0, 'utilization': 0.0}

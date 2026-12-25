@@ -1,0 +1,20 @@
+
+least_load
+  第  0 秒  register []
+  第  0 秒  register []
+  第  0 秒  request  [['start', 'T1', 'A']]
+  第  0 秒  request  [['start', 'T2', 'B']]
+  第  4 秒  offline  []
+  第  5 秒  done     [['result', 'T2'], ['start', 'T1', 'B']]
+  第 10 秒  done     [['result', 'T1']]
+  按时完成率 100%，单位成功成本 10.50
+
+custom
+  第  0 秒  register []
+  第  0 秒  register []
+  第  0 秒  request  [['start', 'T1', 'A']]
+  第  0 秒  request  []
+  第  4 秒  offline  [['start', 'T2', 'B']]
+  第  9 秒  done     [['result', 'T2']]
+  第 12 秒  tick     [['expire', 'T1']]
+  按时完成率 50%，单位成功成本 11.00

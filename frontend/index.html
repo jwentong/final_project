@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentSwitch 操作台</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f3f5f4;--panel:#fff;--ink:#1c2826;--soft:#5d6b68;--line:#d8dfdc;--main:#0f6b5c;--main-soft:#dff0ec;
+--warn:#b4541a;--warn-soft:#fbeadd;--bad:#a8323a;--bad-soft:#f8e1e2;--wait:#7a6410;--wait-soft:#f6eecb;--mono:Consolas,"Cascadia Mono","Microsoft YaHei",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font-size:17px;margin:0}h2{font-size:14px;margin:0 0 8px}
+.clock{font:600 22px var(--mono);color:var(--main);min-width:92px}
+button,select,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:6px;background:#fff;padding:5px 9px;min-width:0}
+button{cursor:pointer}button:hover{border-color:var(--main)}button.main{background:var(--main);border-color:var(--main);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--main);outline-offset:1px}
+.group{display:flex;gap:6px;align-items:center}.group>span{color:var(--soft)}
+main{display:grid;grid-template-columns:270px minmax(0,1fr) 300px;gap:12px;padding:12px 18px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+form{display:grid;grid-template-columns:72px minmax(0,1fr);gap:6px 8px;align-items:center}
+form label{color:var(--soft)}form button{grid-column:1/-1}form input,form select{width:100%}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
+.stats div{background:var(--bg);border-radius:6px;padding:6px 9px}.stats b{display:block;font:600 18px var(--mono)}.stats span{color:var(--soft);font-size:12px}
+svg{display:block;width:100%;height:auto}svg text{font-family:"Microsoft YaHei",sans-serif}
+.scroll{overflow:auto;max-height:250px}#log{max-height:300px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:400;position:sticky;top:0;background:var(--panel)}td.num{font-family:var(--mono);white-space:nowrap}
+.tag{display:inline-block;border-radius:4px;padding:0 6px;margin:1px 4px 1px 0;font-size:12px;white-space:nowrap;background:var(--bg)}
+.start{background:var(--main-soft);color:var(--main)}.result{background:var(--main);color:#fff}.reject,.expire{background:var(--bad-soft);color:var(--bad)}
+.cancelled{background:var(--warn-soft);color:var(--warn)}.waiting{background:var(--wait-soft);color:var(--wait)}
+.empty{color:var(--soft)}#error{color:var(--bad);min-height:1.5em;padding:0 18px}
+@media(max-width:1080px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>AgentSwitch 操作台</h1>
+  <div class="clock" id="clock" aria-label="仿真时间">0 s</div>
+  <div class="group"><button data-op="advance" data-seconds="1">前进 1 秒</button><button data-op="next" class="main">下一个事件</button><button id="auto">自动播放</button></div>
+  <div class="group"><span>策略</span><select id="mode" aria-label="调度策略"></select></div>
+  <div class="group"><span>载入场景</span><select id="preset" aria-label="预设场景">
+    <option value="normal">图 2 正常路径</option><option value="failover">图 2 故障改路</option><option value="parallel">并行分支与汇合</option>
+    <option value="group1">常规 40 请求</option><option value="group3">突发 40 请求</option><option value="group6">离线与恢复 40 请求</option><option value="group8">混合 40 请求</option>
+  </select><button id="load">载入</button><button data-op="reset">清空</button></div>
+</header>
+<div id="error" role="alert"></div>
+<main>
+  <div class="col">
+    <section><h2>发起请求</h2><form id="request">
+      <label for="r-skill">能力</label><input id="r-skill" name="skill" list="skills" value="math" required>
+      <label for="r-window">允许时长</label><input id="r-window" name="window" type="number" min="1" value="20" title="单位：秒">
+      <label for="r-target">指定节点</label><select id="r-target" name="target"></select>
+      <label for="r-deps">前驱任务</label><input id="r-deps" name="deps" placeholder="可不填，如 T1,T2">
+      <label for="r-id">任务编号</label><input id="r-id" name="id" placeholder="自动编号">
+      <button class="main">发送</button></form><datalist id="skills"></datalist></section>
+    <section><h2>注册或修改节点</h2><form id="register">
+      <label for="n-id">编号</label><input id="n-id" name="id" value="D" required>
+      <label for="n-skills">能力</label><input id="n-skills" name="skills" value="math" required title="多种能力用逗号分隔">
+      <label for="n-cap">容量</label><input id="n-cap" name="capacity" type="number" min="1" value="1">
+      <label for="n-delay">耗时</label><input id="n-delay" name="delay" type="number" min="1" value="3" title="单位：秒">
+      <label for="n-cost">费用</label><input id="n-cost" name="cost" type="number" min="0" value="2">
+      <button>注册</button></form><p class="empty" style="margin:8px 0 0">点拓扑图里的节点可以上线、下线。填已有编号即修改容量。</p></section>
+  </div>
+  <div class="col">
+    <section><div class="stats" id="stats"></div><div id="map"></div></section>
+    <section><h2>事件日志</h2><div class="scroll" id="log"></div></section>
+  </div>
+  <div class="col">
+    <section><h2>等待队列</h2><div class="scroll" id="waiting"></div></section>
+    <section><h2>执行中</h2><div class="scroll" id="active"></div></section>
+    <section><h2>结果</h2><div class="scroll" id="results"></div></section>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const names={custom:"custom 边际影响",static:"static 最小编号",random:"random 随机",round_robin:"round_robin 轮询",least_load:"least_load 最小负载"};
+const verbs={start:"派发",result:"交付",reject:"拒绝",expire:"超时",cancelled:"取消",found:"查到"};
+let timer=null;
+async function call(op,data={}){
+  const r=await fetch("/"+op,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)}),s=await r.json();
+  $("error").textContent=s.error||"";if(!s.error)draw(s);return s;
+}
+const tag=(c,t)=>`<span class="tag ${c}">${esc(t)}</span>`;
+function table(id,head,rows,none){$(id).innerHTML=rows.length?`<table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.join("")}</table>`:`<span class="empty">${none}</span>`}
+function describe(e){
+  if(e.type=="register")return `注册 ${e.agent.id}（${e.agent.skills.join("、")}，容量 ${e.agent.capacity}）`;
+  if(e.type=="offline")return `${e.id} 下线`;
+  if(e.type=="request")return `请求 ${e.task.id}：${e.task.skill}${e.task.target?"，指定 "+e.task.target:""}${e.task.deps.length?"，等待 "+e.task.deps.join("、"):""}`;
+  if(e.type=="done")return `${e.agent} 送回 ${e.id} 的回执`;
+  if(e.type=="cancel")return `取消 ${e.id}`;
+  if(e.type=="tick")return `${e.id||""} 到达截止时刻`;
+  return `查询 ${e.skill}${e.target?" @ "+e.target:""}`;
+}
+function actions(row){
+  if(!row.actions.length)return `<span class="empty">${row.event.type=="done"?"旧回执，忽略":"无动作"}</span>`;
+  return row.actions.map(a=>a[0]=="found"?tag("",`查到 ${a[1].join("、")||"无"}`):tag(a[0],`${verbs[a[0]]} ${a[1]}${a[2]?" → "+a[2]:""}`)).join("");
+}
+function topology(s){
+  const online=new Set(s.snapshot.online),n=s.agents.length,cols=Math.max(1,Math.ceil(n/8)),rows=Math.ceil(n/cols)||1;
+  const w=cols>1?150:240,h=56,left=300,W=left+cols*(w+14),H=Math.max(230,rows*(h+12)+10),mid=H/2,busy={};
+  for(const [t,a] of Object.entries(s.snapshot.active))(busy[a]??=[]).push(t);
+  // 最近一次有派发动作的事件，画成高亮路径
+  const last=s.log.at(-1),fresh=new Set((last?.actions||[]).filter(a=>a[0]=="start").map(a=>a[2]));
+  let lines="",cards="";
+  s.agents.forEach((a,i)=>{
+    const x=left+(i%cols)*(w+14),y=10+Math.floor(i/cols)*(h+12),on=online.has(a.id),jobs=busy[a.id]||[],cy=y+h/2;
+    const path=`M190 ${mid} C 250 ${mid}, 240 ${cy}, ${x} ${cy}`;
+    if(cols==1||jobs.length)lines+=`<path d="${path}" fill="none" stroke="${jobs.length?"#0f6b5c":"#d8dfdc"}" stroke-width="${jobs.length?(fresh.has(a.id)?4:2):1}" ${on?"":'stroke-dasharray="4 5"'}/>`;
+    if(fresh.has(a.id))lines+=`<circle r="5" fill="#b4541a"><animateMotion dur="0.8s" path="${path}" fill="freeze"/></circle>`;
+    const size=Math.min(16,(w-20)/a.capacity-3);
+    let slots="";for(let k=0;k<Math.max(a.capacity,jobs.length);k++)slots+=`<rect x="${x+10+k*(size+3)}" y="${y+h-19}" width="${size}" height="11" rx="2" fill="${jobs[k]?"#0f6b5c":"#e6ebe9"}"/>`;
+    const label=cols==1&&jobs.length?`<text x="${x+w-10}" y="${y+h-9}" font-size="11" text-anchor="end" fill="#0f6b5c">${esc(jobs.join(" "))}</text>`:"";
+    cards+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="#fff"/><g data-node="${esc(a.id)}" data-on="${on?1:0}" style="cursor:pointer" opacity="${on?1:.45}" tabindex="0" role="button" aria-label="${esc(a.id)}，${on?"在线，点击下线":"离线，点击上线"}">
+      <title>${on?"点击下线":"点击上线"}</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="#fff" stroke="${on?"#9fb3ae":"#a8323a"}"/>
+      <text x="${x+10}" y="${y+20}" font-size="14" font-weight="700" fill="#1c2826">${esc(a.id)}</text>
+      <text x="${x+w-10}" y="${y+20}" font-size="11" text-anchor="end" fill="#5d6b68">${on?esc(a.skills.join("、")):"离线"} · ${a.delay} s · 费用 ${a.cost}</text>${slots}${label}</g>`;
+  });
+  const box=(x,t,sub,c)=>`<rect x="${x}" y="${mid-30}" width="80" height="60" rx="8" fill="${c}"/><text x="${x+40}" y="${mid-3}" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">${t}</text><text x="${x+40}" y="${mid+16}" text-anchor="middle" fill="#fff" font-size="11">${sub}</text>`;
+  $("map").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="拓扑图">${lines}<path d="M82 ${mid}H110" stroke="#5d6b68" stroke-width="2"/>${box(2,"请求方",`${s.submitted} 个请求`,"#5d6b68")}${box(110,"交换机",`排队 ${s.snapshot.waiting.length}`,"#0f6b5c")}${cards}</svg>`;
+}
+function draw(s){
+  $("clock").textContent=s.now+" s";
+  if(!$("mode").options.length)$("mode").innerHTML=s.modes.map(m=>`<option value="${m}">${names[m]}</option>`).join("");
+  $("mode").value=s.mode;
+  const keep=$("r-target").value;
+  $("r-target").innerHTML=`<option value="">不指定</option>`+s.snapshot.online.map(i=>`<option>${esc(i)}</option>`).join("");$("r-target").value=keep;if($("r-target").selectedIndex<0)$("r-target").value="";
+  $("skills").innerHTML=[...new Set(s.agents.flatMap(a=>a.skills))].map(k=>`<option value="${esc(k)}">`).join("");
+  const ok=s.results.filter(r=>r.outcome=="result"),mean=ok.length?(ok.reduce((x,r)=>x+r.time-r.arrived,0)/ok.length).toFixed(1)+" s":"–";
+  $("stats").innerHTML=[["在线节点",s.snapshot.online.length+" / "+s.agents.length],["已交付",ok.length+" / "+s.submitted],["平均服务时延",mean],["派发总费用",s.bill],["单位成功成本",ok.length?(s.bill/ok.length).toFixed(2):"无数据"]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join("");
+  topology(s);
+  const due=t=>`${s.tasks[t].deadline} s`,stop=t=>`<button data-op="cancel" data-id="${esc(t)}">取消</button>`;
+  table("waiting",["任务","能力","截止",""],s.snapshot.waiting.map(t=>`<tr><td>${tag("waiting",t)}</td><td>${esc(s.tasks[t].skill)}</td><td class="num">${due(t)}</td><td>${stop(t)}</td></tr>`),"没有任务在排队");
+  table("active",["任务","节点","截止",""],Object.entries(s.snapshot.active).map(([t,a])=>`<tr><td>${tag("start",t)}</td><td>${esc(a)}</td><td class="num">${due(t)}</td><td>${stop(t)}</td></tr>`),"没有任务在执行");
+  table("results",["任务","结局","经过节点","耗时"],s.results.slice().reverse().map(r=>`<tr><td>${esc(r.id)}</td><td>${tag(r.outcome,verbs[r.outcome])}</td><td>${esc(r.route.map(h=>h.node).join(" → "))||"–"}</td><td class="num">${r.time-r.arrived} s</td></tr>`),"还没有结束的任务");
+  table("log",["序号","时刻","事件","交换机动作"],s.log.slice().reverse().map(r=>`<tr><td class="num">${r.n}</td><td class="num">${r.time} s</td><td>${esc(describe(r.event))}</td><td>${actions(r)}</td></tr>`),"还没有事件");
+  if(timer&&!s.pending)stopAuto();
+}
+function stopAuto(){clearInterval(timer);timer=null;$("auto").textContent="自动播放"}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-op]");if(b)call(b.dataset.op,{seconds:b.dataset.seconds,id:b.dataset.id});
+  const n=e.target.closest("[data-node]");if(n)call(n.dataset.on=="1"?"offline":"online",{id:n.dataset.node});
+});
+document.addEventListener("keydown",e=>{const n=e.target.closest?.("[data-node]");if(n&&(e.key=="Enter"||e.key==" ")){e.preventDefault();n.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
+for(const id of ["request","register"])$(id).addEventListener("submit",async e=>{e.preventDefault();const s=await call(id,Object.fromEntries(new FormData(e.target)));if(!s.error&&id=="request")$("r-id").value=""});
+$("mode").onchange=e=>call("mode",{mode:e.target.value});
+$("load").onclick=()=>{stopAuto();call("preset",{name:$("preset").value})};
+$("auto").onclick=()=>{if(timer)return stopAuto();timer=setInterval(()=>call("next"),900);$("auto").textContent="暂停"};
+call("state");
+</script>
+</body>
+</html>

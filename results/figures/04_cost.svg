@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 625" width="1040" height="625">
+<title>不同调度策略的单位成功任务成本</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="520" y="39" text-anchor="middle" fill="#162d45" font-size="29" font-weight="700" >不同调度策略的单位成功任务成本</text>
+<text x="30" y="290.0" text-anchor="middle" fill="#162d45" font-size="20" font-weight="400" transform="rotate(-90 30 290.0)">单位成功成本（费用单位/任务）</text>
+<text x="99" y="471.0" text-anchor="end" fill="#405971" font-size="19" font-weight="400" >0</text>
+<path d="M115 465.0 H985" stroke="#d5dfe8" stroke-width="1.6"/>
+<text x="99" y="421.0" text-anchor="end" fill="#405971" font-size="19" font-weight="400" >1</text>
+<path d="M115 415.0 H985" stroke="#d5dfe8" stroke-width="1.6"/>
+<text x="99" y="371.0" text-anchor="end" fill="#405971" font-size="19" font-weight="400" >2</text>
+<path d="M115 365.0 H985" stroke="#d5dfe8" stroke-width="1.6"/>
+<text x="99" y="321.0" text-anchor="end" fill="#405971" font-size="19" font-weight="400" >3</text>
+<path d="M115 315.0 H985" stroke="#d5dfe8" stroke-width="1.6"/>
+<text x="99" y="271.0" text-anchor="end" fill="#405971" font-size="19" font-weight="400" >4</text>
+<path d="M115 265.0 H985" stroke="#d5dfe8" stroke-width="1.6"/>
+<text x="99" y="221.0" text-anchor="end" fill="#405971" font-size="19" font-weight="400" >5</text>
+<path d="M115 215.0 H985" stroke="#d5dfe8" stroke-width="1.6"/>
+<text x="99" y="171.0" text-anchor="end" fill="#405971" font-size="19" font-weight="400" >6</text>
+<path d="M115 165.0 H985" stroke="#d5dfe8" stroke-width="1.6"/>
+<text x="99" y="121.0" text-anchor="end" fill="#405971" font-size="19" font-weight="400" >7</text>
+<path d="M115 115.0 H985" stroke="#d5dfe8" stroke-width="1.6"/>
+<path d="M115 115 V465 H985" stroke="#405971" fill="none"/>
+<text x="550" y="531" text-anchor="middle" fill="#162d45" font-size="21" font-weight="700" >调度策略</text>
+<rect x="106" y="67" width="26" height="16" fill="#3366ad"/>
+<text x="146" y="83" text-anchor="start" fill="#162d45" font-size="21" font-weight="700" >random</text>
+<rect x="346" y="67" width="26" height="16" fill="#ad550d"/>
+<text x="386" y="83" text-anchor="start" fill="#162d45" font-size="21" font-weight="700" >round_robin</text>
+<rect x="586" y="67" width="26" height="16" fill="#7749a0"/>
+<text x="626" y="83" text-anchor="start" fill="#162d45" font-size="21" font-weight="700" >least_load</text>
+<rect x="826" y="67" width="26" height="16" fill="#007867"/>
+<text x="866" y="83" text-anchor="start" fill="#162d45" font-size="21" font-weight="700" >custom</text>
+<text x="223.75" y="496" text-anchor="middle" fill="#162d45" font-size="21" font-weight="700" >random</text>
+<rect x="164.75" y="168.3868092691622" width="118" height="296.6131907308378" fill="#3366ad"/>
+<text x="223.75" y="158.3868092691622" text-anchor="middle" fill="#162d45" font-size="22" font-weight="700" >5.9323</text>
+<text x="223.75" y="447" text-anchor="middle" fill="white" font-size="19" font-weight="700" >3328 ÷ 561</text>
+<text x="441.25" y="496" text-anchor="middle" fill="#162d45" font-size="21" font-weight="700" >round_robin</text>
+<rect x="382.25" y="167.75735294117646" width="118" height="297.24264705882354" fill="#ad550d"/>
+<text x="441.25" y="157.75735294117646" text-anchor="middle" fill="#162d45" font-size="22" font-weight="700" >5.9449</text>
+<text x="441.25" y="447" text-anchor="middle" fill="white" font-size="19" font-weight="700" >3234 ÷ 544</text>
+<text x="658.75" y="496" text-anchor="middle" fill="#162d45" font-size="21" font-weight="700" >least_load</text>
+<rect x="599.75" y="190.66844919786098" width="118" height="274.331550802139" fill="#7749a0"/>
+<text x="658.75" y="180.66844919786098" text-anchor="middle" fill="#162d45" font-size="22" font-weight="700" >5.4866</text>
+<text x="658.75" y="447" text-anchor="middle" fill="white" font-size="19" font-weight="700" >3078 ÷ 561</text>
+<text x="876.25" y="496" text-anchor="middle" fill="#162d45" font-size="21" font-weight="700" >custom</text>
+<rect x="817.25" y="254.14141414141415" width="118" height="210.85858585858585" fill="#007867"/>
+<text x="876.25" y="244.14141414141415" text-anchor="middle" fill="#162d45" font-size="22" font-weight="700" >4.2172</text>
+<text x="876.25" y="447" text-anchor="middle" fill="white" font-size="19" font-weight="700" >2505 ÷ 594</text>
+<text x="520" y="585" text-anchor="middle" fill="#405971" font-size="18" font-weight="400" >混合业务组 8，600 个请求，种子 42。柱内为总派发费用 ÷ 按时成功数，含失败和重试费用。</text>
+</g></svg>

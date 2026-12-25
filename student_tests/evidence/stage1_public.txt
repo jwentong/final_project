@@ -1,0 +1,39 @@
+01 注册  PASS
+02 重复注册  PASS
+03 下线  PASS
+04 恢复  PASS
+05 按ID  PASS
+06 按能力  PASS
+07 能力缺失  PASS
+08 能力变化  PASS
+09 转发  PASS
+10 关联结果  PASS
+11 指定接收端  PASS
+12 无路由  PASS
+13 并发关联  PASS
+14 静态排序  PASS
+15 最小负载  FAIL
+  第 4 步 request，预期 [['start', 'y', 'B']]
+  实际 [['start', 'y', 'A']]
+16 轮询  FAIL
+  第 5 步 request，预期 [['start', 'y', 'B']]
+  实际 [['start', 'y', 'A']]
+17 自主策略唯一可用  PASS
+18 满载排队  PASS
+19 释放再调度  PASS
+20 容量为二  PASS
+21 释放归属  PASS
+22 等待前驱  PASS
+23 串行唤醒  PASS
+24 并行汇合  PASS
+25 超时  FAIL
+  第 3 步 tick，预期 [['expire', 'x']]
+  实际 []
+26 取消  FAIL
+  第 3 步 cancel，预期 [['cancelled', 'x']]
+  实际 []
+27 故障改路  PASS
+28 重复请求  PASS
+29 运行快照  PASS
+30 过期回执  PASS
+通过 26/30，基础功能 43.33/50

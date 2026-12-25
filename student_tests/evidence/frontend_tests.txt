@@ -1,0 +1,15 @@
+test_cancel (__main__.ConsoleTest.test_cancel) ... ok
+test_capacity (__main__.ConsoleTest.test_capacity) ... ok
+test_deadline (__main__.ConsoleTest.test_deadline) ... ok
+test_fault (__main__.ConsoleTest.test_fault) ... ok
+test_initial (__main__.ConsoleTest.test_initial) ... ok
+test_join (__main__.ConsoleTest.test_join) ... ok
+test_local_api (__main__.ConsoleTest.test_local_api) ... ok
+test_modes (__main__.ConsoleTest.test_modes) ... ok
+test_reject_restore (__main__.ConsoleTest.test_reject_restore) ... ok
+test_same_node_timer (__main__.ConsoleTest.test_same_node_timer) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.531s
+
+OK

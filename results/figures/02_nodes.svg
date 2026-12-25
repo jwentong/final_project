@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 710" width="1040" height="710">
+<title>节点数量与平均服务时延</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="520" y="39" text-anchor="middle" fill="#162d45" font-size="29" font-weight="700" >节点数量与平均服务时延</text>
+<text x="30" y="244.0" text-anchor="middle" fill="#162d45" font-size="20" font-weight="400" transform="rotate(-90 30 244.0)">平均服务时延（秒）</text>
+<text x="99" y="379.0" text-anchor="end" fill="#405971" font-size="19" font-weight="400" >0</text>
+<path d="M115 373.0 H985" stroke="#d5dfe8" stroke-width="1.6"/>
+<text x="99" y="342.14285714285717" text-anchor="end" fill="#405971" font-size="19" font-weight="400" >2</text>
+<path d="M115 336.14285714285717 H985" stroke="#d5dfe8" stroke-width="1.6"/>
+<text x="99" y="305.2857142857143" text-anchor="end" fill="#405971" font-size="19" font-weight="400" >4</text>
+<path d="M115 299.2857142857143 H985" stroke="#d5dfe8" stroke-width="1.6"/>
+<text x="99" y="268.42857142857144" text-anchor="end" fill="#405971" font-size="19" font-weight="400" >6</text>
+<path d="M115 262.42857142857144 H985" stroke="#d5dfe8" stroke-width="1.6"/>
+<text x="99" y="231.57142857142858" text-anchor="end" fill="#405971" font-size="19" font-weight="400" >8</text>
+<path d="M115 225.57142857142858 H985" stroke="#d5dfe8" stroke-width="1.6"/>
+<text x="99" y="194.71428571428572" text-anchor="end" fill="#405971" font-size="19" font-weight="400" >10</text>
+<path d="M115 188.71428571428572 H985" stroke="#d5dfe8" stroke-width="1.6"/>
+<text x="99" y="157.85714285714286" text-anchor="end" fill="#405971" font-size="19" font-weight="400" >12</text>
+<path d="M115 151.85714285714286 H985" stroke="#d5dfe8" stroke-width="1.6"/>
+<text x="99" y="121.0" text-anchor="end" fill="#405971" font-size="19" font-weight="400" >14</text>
+<path d="M115 115.0 H985" stroke="#d5dfe8" stroke-width="1.6"/>
+<path d="M115 115 V373 H985" stroke="#405971" fill="none"/>
+<text x="550" y="439" text-anchor="middle" fill="#162d45" font-size="21" font-weight="700" >节点数（个）</text>
+<text x="125.0" y="403" text-anchor="middle" fill="#162d45" font-size="20" font-weight="400" >12</text>
+<text x="337.5" y="403" text-anchor="middle" fill="#162d45" font-size="20" font-weight="400" >24</text>
+<text x="550.0" y="403" text-anchor="middle" fill="#162d45" font-size="20" font-weight="400" >36</text>
+<text x="762.5" y="403" text-anchor="middle" fill="#162d45" font-size="20" font-weight="400" >48</text>
+<text x="975.0" y="403" text-anchor="middle" fill="#162d45" font-size="20" font-weight="400" >60</text>
+<polyline points="95.00,76.00 133.00,76.00" fill="none" stroke="#3366ad" stroke-width="3.5" stroke-dasharray="11 5"/>
+<g transform="translate(95.00,76.00)" fill="white" stroke="#3366ad" stroke-width="3">
+<circle r="6"/>
+</g>
+<g transform="translate(133.00,76.00)" fill="white" stroke="#3366ad" stroke-width="3">
+<circle r="6"/>
+</g>
+<text x="146" y="83" text-anchor="start" fill="#162d45" font-size="21" font-weight="700" >random</text>
+<polyline points="125.00,139.35 337.50,264.64 550.00,274.17 762.50,272.84 975.00,273.77" fill="none" stroke="#3366ad" stroke-width="3.5" stroke-dasharray="11 5"/>
+<g transform="translate(125.00,139.35)" fill="white" stroke="#3366ad" stroke-width="3">
+<circle r="6"/>
+</g>
+<g transform="translate(337.50,264.64)" fill="white" stroke="#3366ad" stroke-width="3">
+<circle r="6"/>
+</g>
+<g transform="translate(550.00,274.17)" fill="white" stroke="#3366ad" stroke-width="3">
+<circle r="6"/>
+</g>
+<g transform="translate(762.50,272.84)" fill="white" stroke="#3366ad" stroke-width="3">
+<circle r="6"/>
+</g>
+<g transform="translate(975.00,273.77)" fill="white" stroke="#3366ad" stroke-width="3">
+<circle r="6"/>
+</g>
+<polyline points="335.00,76.00 373.00,76.00" fill="none" stroke="#ad550d" stroke-width="3.5" stroke-dasharray="3 5"/>
+<g transform="translate(335.00,76.00)" fill="white" stroke="#ad550d" stroke-width="3">
+<path d="M0 -7 L7 6 H-7 Z"/>
+</g>
+<g transform="translate(373.00,76.00)" fill="white" stroke="#ad550d" stroke-width="3">
+<path d="M0 -7 L7 6 H-7 Z"/>
+</g>
+<text x="386" y="83" text-anchor="start" fill="#162d45" font-size="21" font-weight="700" >round_robin</text>
+<polyline points="125.00,136.40 337.50,263.63 550.00,272.51 762.50,271.21 975.00,272.46" fill="none" stroke="#ad550d" stroke-width="3.5" stroke-dasharray="3 5"/>
+<g transform="translate(125.00,136.40)" fill="white" stroke="#ad550d" stroke-width="3">
+<path d="M0 -7 L7 6 H-7 Z"/>
+</g>
+<g transform="translate(337.50,263.63)" fill="white" stroke="#ad550d" stroke-width="3">
+<path d="M0 -7 L7 6 H-7 Z"/>
+</g>
+<g transform="translate(550.00,272.51)" fill="white" stroke="#ad550d" stroke-width="3">
+<path d="M0 -7 L7 6 H-7 Z"/>
+</g>
+<g transform="translate(762.50,271.21)" fill="white" stroke="#ad550d" stroke-width="3">
+<path d="M0 -7 L7 6 H-7 Z"/>
+</g>
+<g transform="translate(975.00,272.46)" fill="white" stroke="#ad550d" stroke-width="3">
+<path d="M0 -7 L7 6 H-7 Z"/>
+</g>
+<polyline points="575.00,76.00 613.00,76.00" fill="none" stroke="#7749a0" stroke-width="3.5" stroke-dasharray="13 4 3 4"/>
+<g transform="translate(575.00,76.00)" fill="white" stroke="#7749a0" stroke-width="3">
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<g transform="translate(613.00,76.00)" fill="white" stroke="#7749a0" stroke-width="3">
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="626" y="83" text-anchor="start" fill="#162d45" font-size="21" font-weight="700" >least_load</text>
+<polyline points="125.00,142.64 337.50,268.37 550.00,280.14 762.50,280.66 975.00,281.05" fill="none" stroke="#7749a0" stroke-width="3.5" stroke-dasharray="13 4 3 4"/>
+<g transform="translate(125.00,142.64)" fill="white" stroke="#7749a0" stroke-width="3">
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<g transform="translate(337.50,268.37)" fill="white" stroke="#7749a0" stroke-width="3">
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<g transform="translate(550.00,280.14)" fill="white" stroke="#7749a0" stroke-width="3">
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<g transform="translate(762.50,280.66)" fill="white" stroke="#7749a0" stroke-width="3">
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<g transform="translate(975.00,281.05)" fill="white" stroke="#7749a0" stroke-width="3">
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<polyline points="815.00,76.00 853.00,76.00" fill="none" stroke="#007867" stroke-width="3.5" stroke-dasharray="none"/>
+<g transform="translate(815.00,76.00)" fill="white" stroke="#007867" stroke-width="3">
+<path d="M0 -6 L6 0 L0 6 L-6 0 Z" fill="#007867"/>
+</g>
+<g transform="translate(853.00,76.00)" fill="white" stroke="#007867" stroke-width="3">
+<path d="M0 -6 L6 0 L0 6 L-6 0 Z" fill="#007867"/>
+</g>
+<text x="866" y="83" text-anchor="start" fill="#162d45" font-size="21" font-weight="700" >custom</text>
+<polyline points="125.00,147.45 337.50,271.68 550.00,294.07 762.50,303.57 975.00,307.13" fill="none" stroke="#007867" stroke-width="3.5" stroke-dasharray="none"/>
+<g transform="translate(125.00,147.45)" fill="white" stroke="#007867" stroke-width="3">
+<path d="M0 -6 L6 0 L0 6 L-6 0 Z" fill="#007867"/>
+</g>
+<g transform="translate(337.50,271.68)" fill="white" stroke="#007867" stroke-width="3">
+<path d="M0 -6 L6 0 L0 6 L-6 0 Z" fill="#007867"/>
+</g>
+<g transform="translate(550.00,294.07)" fill="white" stroke="#007867" stroke-width="3">
+<path d="M0 -6 L6 0 L0 6 L-6 0 Z" fill="#007867"/>
+</g>
+<g transform="translate(762.50,303.57)" fill="white" stroke="#007867" stroke-width="3">
+<path d="M0 -6 L6 0 L0 6 L-6 0 Z" fill="#007867"/>
+</g>
+<g transform="translate(975.00,307.13)" fill="white" stroke="#007867" stroke-width="3">
+<path d="M0 -6 L6 0 L0 6 L-6 0 Z" fill="#007867"/>
+</g>
+<text x="45" y="484" text-anchor="start" fill="#162d45" font-size="19" font-weight="700" >平均时延（秒） / 成功率</text>
+<text x="338.5" y="484" text-anchor="middle" fill="#162d45" font-size="19" font-weight="700" >12</text>
+<text x="485.5" y="484" text-anchor="middle" fill="#162d45" font-size="19" font-weight="700" >24</text>
+<text x="632.5" y="484" text-anchor="middle" fill="#162d45" font-size="19" font-weight="700" >36</text>
+<text x="779.5" y="484" text-anchor="middle" fill="#162d45" font-size="19" font-weight="700" >48</text>
+<text x="926.5" y="484" text-anchor="middle" fill="#162d45" font-size="19" font-weight="700" >60</text>
+<rect x="35" y="495" width="970" height="40" fill="#eef3f8"/>
+<text x="46" y="522" text-anchor="start" fill="#3366ad" font-size="19" font-weight="700" >random</text>
+<text x="338.5" y="522" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >12.68 / 50.83%</text>
+<text x="485.5" y="522" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >5.88 / 91.50%</text>
+<text x="632.5" y="522" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >5.36 / 91.83%</text>
+<text x="779.5" y="522" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >5.43 / 92.00%</text>
+<text x="926.5" y="522" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >5.38 / 91.00%</text>
+<rect x="35" y="536" width="970" height="40" fill="#f8fafc"/>
+<text x="46" y="563" text-anchor="start" fill="#ad550d" font-size="19" font-weight="700" >round_robin</text>
+<text x="338.5" y="563" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >12.84 / 50.67%</text>
+<text x="485.5" y="563" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >5.94 / 89.83%</text>
+<text x="632.5" y="563" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >5.45 / 91.67%</text>
+<text x="779.5" y="563" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >5.52 / 92.33%</text>
+<text x="926.5" y="563" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >5.46 / 90.67%</text>
+<rect x="35" y="577" width="970" height="40" fill="#eef3f8"/>
+<text x="46" y="604" text-anchor="start" fill="#7749a0" font-size="19" font-weight="700" >least_load</text>
+<text x="338.5" y="604" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >12.50 / 51.33%</text>
+<text x="485.5" y="604" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >5.68 / 89.50%</text>
+<text x="632.5" y="604" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >5.04 / 93.83%</text>
+<text x="779.5" y="604" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >5.01 / 94.17%</text>
+<text x="926.5" y="604" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >4.99 / 93.50%</text>
+<rect x="35" y="618" width="970" height="40" fill="#e3f3ef"/>
+<text x="46" y="645" text-anchor="start" fill="#007867" font-size="19" font-weight="700" >custom</text>
+<text x="338.5" y="645" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >12.24 / 50.17%</text>
+<text x="485.5" y="645" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >5.50 / 92.33%</text>
+<text x="632.5" y="645" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >4.28 / 96.67%</text>
+<text x="779.5" y="645" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >3.77 / 99.00%</text>
+<text x="926.5" y="645" text-anchor="middle" fill="#162d45" font-size="18" font-weight="400" >3.57 / 99.83%</text>
+<text x="520" y="692" text-anchor="middle" fill="#405971" font-size="18" font-weight="400" >平均到达率为 5 请求/秒，时延只统计按时成功的任务，包含排队时间。</text>
+</g></svg>

@@ -1,0 +1,23 @@
+arrival_1        random 556/600  round_robin 546/600  least_load 553/600  custom 598/600
+arrival_2        random 547/600  round_robin 540/600  least_load 546/600  custom 589/600
+arrival_3        random 551/600  round_robin 548/600  least_load 556/600  custom 584/600
+arrival_4        random 550/600  round_robin 545/600  least_load 551/600  custom 566/600
+arrival_5        random 549/600  round_robin 539/600  least_load 537/600  custom 554/600
+arrival_6        random 511/600  round_robin 514/600  least_load 512/600  custom 520/600
+arrival_8        random 400/600  round_robin 397/600  least_load 405/600  custom 404/600
+arrival_10       random 332/600  round_robin 331/600  least_load 337/600  custom 335/600
+nodes_12         random 305/600  round_robin 304/600  least_load 308/600  custom 301/600
+nodes_24         random 549/600  round_robin 539/600  least_load 537/600  custom 554/600
+nodes_36         random 551/600  round_robin 550/600  least_load 563/600  custom 580/600
+nodes_48         random 552/600  round_robin 554/600  least_load 565/600  custom 594/600
+nodes_60         random 546/600  round_robin 544/600  least_load 561/600  custom 599/600
+fault_0          random 549/600  round_robin 539/600  least_load 537/600  custom 554/600
+fault_12.5       random 520/600  round_robin 509/600  least_load 519/600  custom 520/600
+fault_25         random 443/600  round_robin 432/600  least_load 439/600  custom 446/600
+fault_37.5       random 414/600  round_robin 400/600  least_load 417/600  custom 409/600
+fault_50         random 370/600  round_robin 357/600  least_load 369/600  custom 371/600
+fault_62.5       random 323/600  round_robin 310/600  least_load 313/600  custom 317/600
+fault_75         random 222/600  round_robin 213/600  least_load 213/600  custom 218/600
+cost_8           random 561/600  round_robin 544/600  least_load 561/600  custom 594/600
+完成 21 个实验点、84 次仿真，已核对成功率和单位成功成本。
+复现通过：输入、参数、逐任务记录、汇总表和 4 张图均一致。

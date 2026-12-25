@@ -1,0 +1,67 @@
+{
+  "seed": 42,
+  "requests": 600,
+  "modes": [
+    "random",
+    "round_robin",
+    "least_load",
+    "custom"
+  ],
+  "rates_per_s": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10
+  ],
+  "node_counts": [
+    12,
+    24,
+    36,
+    48,
+    60
+  ],
+  "offline_counts": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18
+  ],
+  "fault_time_s": 30,
+  "base_nodes": 24,
+  "base_rate_per_s": 5,
+  "cost_group": 8,
+  "profiles_capacity_delay_cost": [
+    [
+      2,
+      9,
+      2
+    ],
+    [
+      1,
+      5,
+      4
+    ],
+    [
+      1,
+      3,
+      8
+    ]
+  ],
+  "skills": [
+    "math",
+    "text",
+    "image",
+    "search"
+  ],
+  "ttl_range_s": [
+    6,
+    24
+  ]
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentSwitch · 智能体交换操作台</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><span class="logo" data-i="switch"></span>AgentSwitch</div>
+  <span class="title">智能体交换操作台</span>
+  <span class="gap"></span>
+  <div class="live" id="link"><i></i>本地仿真</div>
+  <a class="btn" href="/export"><span data-i="save"></span>导出日志</a>
+</div></header>
+<main>
+  <section class="toolbar">
+    <div class="scenes">
+      <span data-i="layers"></span>
+      <select id="scene" aria-label="演示场景">
+        <option value="demo">综合接续</option>
+        <option value="fault">故障改路</option>
+        <option value="queue">满载排队</option>
+        <option value="join">并行汇合</option>
+        <option value="timeout">截止边界</option>
+        <option value="empty">空白场景</option>
+      </select>
+    </div>
+    <button id="reset" title="重置当前场景"><span data-i="reset"></span>重置</button>
+    <span class="gap"></span>
+    <div class="clock"><span data-i="clock"></span>仿真时间 <b id="time">0 s</b></div>
+    <button id="step"><span data-i="step"></span>前进 1 秒</button>
+    <button id="play" class="primary">自动运行</button>
+  </section>
+  <section class="metrics panel" id="metrics"></section>
+  <div class="work">
+    <section class="network">
+      <div class="netTitle"><h2><span data-i="net"></span>交换拓扑</h2>
+        <div class="legend"><span><i></i>传输中</span><span><i></i>空闲</span><span><i></i>离线</span></div>
+      </div>
+      <div class="map" id="map">
+        <svg id="wires" aria-hidden="true"></svg>
+        <div id="client" class="endpoint"><span class="device" data-i="client"></span><b>请求方</b><small id="reqinfo"></small></div>
+        <div id="switch" class="endpoint"><span class="device" data-i="switch"></span><b>交换机</b><small id="netmode"></small></div>
+        <div id="nodes"></div>
+      </div>
+      <div class="netFoot"><span data-i="info"></span><span id="hint"></span></div>
+    </section>
+    <section class="panel sendPanel">
+      <h2><span data-i="send"></span>发起任务</h2>
+      <form id="form">
+        <label for="mode">调度策略</label>
+        <select id="mode">
+          <option value="custom">自定义 · custom</option>
+          <option value="static">静态 · static</option>
+          <option value="random">随机 · random</option>
+          <option value="round_robin">轮询 · round_robin</option>
+          <option value="least_load">最小负载 · least_load</option>
+        </select>
+        <fieldset><legend>服务能力</legend><div class="skills">
+          <label><input type="radio" name="skill" value="math" checked><span>数学</span></label>
+          <label><input type="radio" name="skill" value="text"><span>文本</span></label>
+          <label><input type="radio" name="skill" value="image"><span>图像</span></label>
+        </div></fieldset>
+        <label for="target">目标节点</label>
+        <select id="target"><option value="">自动匹配</option></select>
+        <div class="pair">
+          <label>允许时长（秒）<input id="ttl" type="number" value="15" min="1" max="120" required></label>
+          <label>任务数量<input id="count" type="number" value="1" min="1" max="10" required></label>
+        </div>
+        <button class="primary submit" type="submit"><span data-i="plus"></span>发起请求</button>
+      </form>
+    </section>
+  </div>
+  <div class="lower">
+    <section class="panel tasks">
+      <div class="tabBar">
+        <h2>任务列表</h2>
+        <nav id="tabs"><button data-tab="all" class="chosen">全部</button><button data-tab="run">执行中</button><button data-tab="wait">排队中</button><button data-tab="end">已结束</button></nav>
+      </div>
+      <div class="scroll">
+        <table><thead><tr><th>任务</th><th>能力</th><th>状态</th><th>派发路径</th><th>截止</th><th>费用</th><th>操作</th></tr></thead>
+        <tbody id="jobs"></tbody></table>
+      </div>
+      <div id="summary"></div>
+    </section>
+    <section class="panel log">
+      <div class="tabBar"><h2>事件日志</h2><button class="link" id="raw">查看快照 <span data-i="arrow"></span></button></div>
+      <div class="scroll" id="logs"></div>
+    </section>
+  </div>
+</main>
+<dialog id="modal"><div class="tabBar"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="details"></div></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

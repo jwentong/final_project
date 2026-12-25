@@ -1,0 +1,11 @@
+test_01_queue_and_release (test_switch.TestSwitch.test_01_queue_and_release)
+测试一：满载排队与资源释放 ... ok
+test_02_deadline_boundary (test_switch.TestSwitch.test_02_deadline_boundary)
+测试二：截止时间与完成时刻相同 ... ok
+test_03_reroute_and_old_receipt (test_switch.TestSwitch.test_03_reroute_and_old_receipt)
+测试三：故障改路与旧回执 ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

@@ -1,0 +1,38 @@
+test_01_queue_and_release (test_switch.TestSwitch.test_01_queue_and_release)
+测试一：满载排队与资源释放 ... FAIL
+test_02_deadline_boundary (test_switch.TestSwitch.test_02_deadline_boundary)
+测试二：截止时间与完成时刻相同 ... FAIL
+test_03_reroute_and_old_receipt (test_switch.TestSwitch.test_03_reroute_and_old_receipt)
+测试三：故障改路与旧回执 ... FAIL
+
+======================================================================
+FAIL: test_01_queue_and_release (test_switch.TestSwitch.test_01_queue_and_release)
+测试一：满载排队与资源释放
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\大三课程\现代交换原理\期末项目\final_project\student_tests\test_switch.py", line 52, in test_01_queue_and_release
+    self.assertEqual(
+AssertionError: None != [['start', 'T1', 'A']]
+
+======================================================================
+FAIL: test_02_deadline_boundary (test_switch.TestSwitch.test_02_deadline_boundary)
+测试二：截止时间与完成时刻相同
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\大三课程\现代交换原理\期末项目\final_project\student_tests\test_switch.py", line 126, in test_02_deadline_boundary
+    self.assertEqual(
+AssertionError: None != [['start', 'T1', 'A']]
+
+======================================================================
+FAIL: test_03_reroute_and_old_receipt (test_switch.TestSwitch.test_03_reroute_and_old_receipt)
+测试三：故障改路与旧回执
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\大三课程\现代交换原理\期末项目\final_project\student_tests\test_switch.py", line 179, in test_03_reroute_and_old_receipt
+    self.assertEqual(
+AssertionError: None != [['start', 'T1', 'A']]
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+FAILED (failures=3)

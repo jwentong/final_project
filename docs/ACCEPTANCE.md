@@ -10,7 +10,7 @@
 |逐事件公开测试|正确动作和快照|30/30，基础功能 50/50|python run_public_tests.py，logs/public.txt|9606d8b|
 |定向接续|逆序注册，发现有序，定向 B|执行前后 active 为空，中间 T1→B，花费 2 点|python student_tests/replay.py，logs/target.jsonl|75553e3|
 |正常与中断|1 秒开始，5 秒正常交付或 7 秒恢复交付|正常 6 点，恢复 8 点。旧回执返回 []，T1 仍在 B|python student_tests/replay.py，logs/normal.jsonl、failover.jsonl|75553e3|
-|交互终端|可输入上下线、查询、请求、取消与推进|手动命令流经标准输入驱动，终端显示路径、占用、排队、结果、费用|python frontend/console.py，步骤见 frontend/README.md|75553e3|
+|交互终端|可输入上下线、查询、请求、取消与推进|通过标准输入批量发送命令，终端显示路径、占用、排队、结果、费用|python frontend/console.py，步骤见 frontend/README.md|75553e3|
 |小规模跟踪|四种策略完整执行|custom 20/20，单位成功费用 4.55|python demo.py --group 1 --size 20 --seed 42 --trace，logs/small.txt|9606d8b，日志 75553e3|
 |混合业务|可完成仿真，无非法动作|custom 595/600，成本约 4.0975|python demo.py --group 8 --size 600 --seed 42，logs/mixed.txt|9606d8b，日志 75553e3|
 |对照与公开生成器|每点配对，统计成功时间和全部派发|228 次对照、32 次场景运行|python results/experiment.py，results/events.jsonl.gz、runs.csv、summary.csv、groups.csv|49f1002|
@@ -27,5 +27,7 @@
 两项都以未实现的接口为起点。可用 `git diff d39029d 9606d8b -- student_tests/test_switch.py` 检查原始断言未被修改。另有重复注册保留占用、同 ID 恢复、分叉汇合、严格截止时间、定向唯一交付测试。
 
 ## 验证范围
+
+复跑实验后，原始压缩日志与各 CSV 相对 49f1002 均无差异。另用教师 Channel 逐组调用 simulate，公开生成器 1 至 8 组取默认规模与种子 42，custom 的全部返回指标与 groups.csv 一致。
 
 本地复验未运行教师私有种子或远程评分，未在教师的限额容器内测量内存和 CPU。协议没有派发代次，若同节点两次执行在完全同一时刻回执，交换机不能区分两者来源，但仅交付一次。custom 使用固定经验权重，热点能力不足和紧急请求晚到均可能使任务超时。当前仅保存本地提交，无远程推送或 PR。

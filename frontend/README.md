@@ -1,3 +1,8 @@
 # 操作台
 
-在此添加界面代码并记录启动方法。
+## 启动方法
+
+在项目根目录 `final_project` 下执行：
+
+```powershell
+py frontend/server.py

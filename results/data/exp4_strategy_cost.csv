@@ -1,0 +1,6 @@
+﻿strategy,requests,success_on_time,success_rate_pct,total_cost,unit_cost_per_success,dispatches
+static,200,193,96.5,406.0,2.1036,201
+random,200,192,96.0,406.5,2.1172,201
+round_robin,200,195,97.5,408.5,2.0949,201
+least_load,200,193,96.5,406.0,2.1036,201
+custom,200,193,96.5,408.5,2.1166,201

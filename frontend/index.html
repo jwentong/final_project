@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentSwitch 操作台</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #111827;
+    --panel-2: #0f172a;
+    --border: #1f2937;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --green: #4ade80;
+    --red: #f87171;
+    --yellow: #facc15;
+    --blue: #60a5fa;
+    --purple: #c084fc;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: #0f172a;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  header h1 {
+    font-size: 18px;
+    margin: 0 14px 0 0;
+    color: #f8fafc;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .controls label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  input, select {
+    background: #0b1220;
+    color: var(--text);
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 13px;
+    outline: none;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--blue);
+  }
+
+  button {
+    background: #1d4ed8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+
+  button:hover { background: #2563eb; }
+  button.danger { background: #b91c1c; }
+  button.danger:hover { background: #dc2626; }
+
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(320px, 1fr);
+    gap: 14px;
+    padding: 14px;
+    align-items: start;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+    min-width: 0;
+  }
+
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: #bfdbfe;
+    font-weight: 600;
+  }
+
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: end;
+  }
+
+  .form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .form-grid button {
+    grid-column: span 2;
+    justify-self: start;
+  }
+
+  .inline-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .inline-form label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  #topology {
+    width: 100%;
+    height: auto;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 28px;
+    align-items: center;
+  }
+
+  .chip {
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    border: 1px solid transparent;
+  }
+
+  .waiting-chip {
+    background: #422006;
+    border-color: #a16207;
+    color: #fde68a;
+  }
+
+  .active-chip {
+    background: #052e16;
+    border-color: #15803d;
+    color: #bbf7d0;
+  }
+
+  .muted { color: var(--muted); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  th, td {
+    border-bottom: 1px solid #1e293b;
+    padding: 6px 5px;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  th {
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  tr.task-completed td:nth-child(3) { color: var(--green); }
+  tr.task-active td:nth-child(3) { color: var(--blue); }
+  tr.task-waiting td:nth-child(3) { color: var(--yellow); }
+  tr.task-expired td:nth-child(3),
+  tr.task-rejected td:nth-child(3),
+  tr.task-cancelled td:nth-child(3) { color: var(--red); }
+
+  #stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .stat-item {
+    background: var(--panel-2);
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 8px;
+  }
+
+  .stat-label {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+
+  .stat-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+
+  .log-list {
+    height: 520px;
+    overflow-y: auto;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .log-entry {
+    padding: 7px 0;
+    border-bottom: 1px dashed #1e293b;
+  }
+
+  .log-entry:last-child { border-bottom: none; }
+
+  .log-head { color: #bfdbfe; }
+  .log-actions { color: #86efac; margin-top: 2px; word-break: break-all; }
+  .log-snap { color: var(--muted); margin-top: 2px; word-break: break-all; }
+
+  .status {
+    font-size: 12px;
+    color: var(--green);
+    max-width: 520px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .status.error { color: var(--red); }
+
+  @media (max-width: 1050px) {
+    main { grid-template-columns: 1fr; }
+    .grid2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>AgentSwitch 操作台</h1>
+  <div class="controls">
+    <label>调度策略
+      <select id="modeSelect">
+        <option value="static">static</option>
+        <option value="random">random</option>
+        <option value="round_robin">round_robin</option>
+        <option value="least_load">least_load</option>
+        <option value="custom">custom</option>
+      </select>
+    </label>
+    <label>事件时间
+      <input id="nowInput" type="number" step="0.5" value="0">
+    </label>
+    <button id="applyTimeBtn">应用时间</button>
+    <button id="resetBtn" class="danger">重置场景</button>
+    <span id="statusMsg" class="status"></span>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="card">
+      <h2>拓扑、动态路径与负载</h2>
+      <svg id="topology" viewBox="0 0 700 420"></svg>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>注册 / 更新节点</h2>
+        <form id="registerForm" class="form-grid">
+          <label>节点 ID
+            <input id="regId" value="A" required>
+          </label>
+          <label>技能（逗号分隔）
+            <input id="regSkills" value="math">
+          </label>
+          <label>并发容量
+            <input id="regCap" type="number" min="1" value="1">
+          </label>
+          <label>执行时延
+            <input id="regDelay" type="number" min="0" step="0.5" value="2">
+          </label>
+          <label>费用
+            <input id="regCost" type="number" min="0" step="0.5" value="2">
+          </label>
+          <button type="submit">注册 / 更新</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>发起任务请求</h2>
+        <form id="requestForm" class="form-grid">
+          <label>任务 ID
+            <input id="reqId" value="T1" required>
+          </label>
+          <label>所需技能
+            <input id="reqSkill" value="math">
+          </label>
+          <label>截止时刻
+            <input id="reqDeadline" type="number" step="0.5" value="20">
+          </label>
+          <label>依赖任务（逗号分隔）
+            <input id="reqDeps" placeholder="T0,T1">
+          </label>
+          <label>指定节点（可空）
+            <input id="reqTarget" placeholder="A">
+          </label>
+          <button type="submit">发起请求</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>事件操作</h2>
+
+      <div class="inline-form">
+        <label>节点
+          <select id="nodeSelect"></select>
+        </label>
+        <button id="offlineBtn">下线节点</button>
+        <button id="onlineBtn">上线 / 重注册</button>
+      </div>
+
+      <div class="inline-form">
+        <label>活动任务
+          <select id="activeSelect"></select>
+        </label>
+        <label>回执节点
+          <select id="agentSelect"></select>
+        </label>
+        <button id="doneBtn">提交完成回执</button>
+      </div>
+
+      <div class="inline-form">
+        <label>取消任务
+          <select id="cancelSelect"></select>
+        </label>
+        <button id="cancelBtn" class="danger">取消任务</button>
+        <button id="tickBtn">触发 tick 到期检查</button>
+      </div>
+
+      <div class="inline-form">
+        <label>发现技能
+          <input id="discoverSkill" value="math" placeholder="math">
+        </label>
+        <label>目标节点（可空）
+          <input id="discoverTarget" placeholder="A">
+        </label>
+        <button id="discoverBtn">查询能力</button>
+        <span id="discoverResult" class="muted"></span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>等待队列（按入队顺序）</h2>
+        <div id="waitingList" class="chip-list"></div>
+      </div>
+      <div class="card">
+        <h2>活动会话（任务 → 节点）</h2>
+        <div id="activeList" class="chip-list"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>任务与结果</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>任务 ID</th>
+            <th>技能</th>
+            <th>状态</th>
+            <th>deadline</th>
+            <th>到达</th>
+            <th>执行节点</th>
+            <th>尝试</th>
+            <th>费用</th>
+            <th>依赖</th>
+            <th>预计完成</th>
+          </tr>
+        </thead>
+        <tbody id="taskTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h2>运行统计</h2>
+      <div id="stats"></div>
+    </div>
+
+    <div class="card">
+      <h2>真实事件与动作日志</h2>
+      <div id="logList" class="log-list"></div>
+    </div>
+  </aside>
+</main>
+
+<script>
+let state = null;
+
+const $ = (id) => document.getElementById(id);
+const val = (id) => $(id).value;
+
+function setStatus(msg, isError = false) {
+  const el = $('statusMsg');
+  el.textContent = msg;
+  el.className = isError ? 'status error' : 'status';
+}
+
+async function api(path, options = {}) {
+  const res = await fetch(path, options);
+  const text = await res.text();
+  let data;
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch {
+    data = { error: text };
+  }
+  if (!res.ok) {
+    throw new Error(data.error || `HTTP ${res.status}`);
+  }
+  return data;
+}
+
+async function refresh() {
+  try {
+    state = await api('/api/state');
+    render();
+  } catch (e) {
+    setStatus('刷新失败: ' + e.message, true);
+  }
+}
+
+async function sendEvent(ev) {
+  const t = parseFloat($('nowInput').value);
+  if (!Number.isNaN(t)) ev.time = t;
+  ev.mode = $('modeSelect').value;
+
+  try {
+    const data = await api('/api/event', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(ev)
+    });
+
+    state = data.state;
+    render();
+
+    const actions = data.actions;
+    if (
+      ev.type === 'discover' &&
+      Array.isArray(actions) &&
+      actions[0] &&
+      actions[0][0] === 'found'
+    ) {
+      $('discoverResult').textContent =
+        '匹配节点: ' + JSON.stringify(actions[0][1]);
+      setStatus('发现完成');
+    } else {
+      setStatus('动作: ' + JSON.stringify(actions));
+    }
+  } catch (e) {
+    setStatus('事件处理失败: ' + e.message, true);
+  }
+}
+
+function stateLabel(s) {
+  return ({
+    waiting: '等待',
+    active: '执行中',
+    completed: '已完成',
+    expired: '已超时',
+    rejected: '已拒绝',
+    cancelled: '已取消'
+  })[s] || s;
+}
+
+function svgEl(tag, attrs = {}, text) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    e.setAttribute(k, v);
+  }
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function renderTopology() {
+  const svg = $('topology');
+  svg.innerHTML = '';
+
+  const W = 700, H = 420;
+  const cx = W / 2, cy = H / 2 + 5;
+  const nodes = state.nodes || [];
+  const n = nodes.length;
+
+  const pos = {};
+  const R = n <= 4 ? 150 : 165;
+
+  nodes.forEach((node, i) => {
+    const angle = n === 1 ? -Math.PI / 2 : (-Math.PI / 2 + 2 * Math.PI * i / n);
+    const x = cx + R * Math.cos(angle);
+    const y = cy + R * Math.sin(angle);
+    pos[node.id] = { x, y };
+  });
+
+  const activeByNode = {};
+  for (const [tid, nid] of Object.entries(state.active || {})) {
+    (activeByNode[nid] = activeByNode[nid] || []).push(tid);
+  }
+
+  const palette = ['#38bdf8', '#f472b6', '#facc15', '#a78bfa', '#fb923c', '#34d399'];
+  let pi = 0;
+
+  for (const node of nodes) {
+    const tasks = activeByNode[node.id];
+    if (tasks && tasks.length) {
+      const { x, y } = pos[node.id];
+      const color = palette[pi % palette.length];
+      pi += 1;
+
+      svg.appendChild(svgEl('line', {
+        x1: cx, y1: cy, x2: x, y2: y,
+        stroke: color,
+        'stroke-width': 2.5,
+        opacity: 0.85
+      }));
+
+      const mx = (cx + x) / 2;
+      const my = (cy + y) / 2 - 7;
+      svg.appendChild(svgEl('text', {
+        x: mx, y: my,
+        fill: '#e2e8f0',
+        'font-size': 12,
+        'text-anchor': 'middle',
+        'paint-order': 'stroke',
+        stroke: '#0f172a',
+        'stroke-width': 4
+      }, tasks.join(',')));
+    }
+  }
+
+  svg.appendChild(svgEl('circle', {
+    cx, cy, r: 36,
+    fill: '#1e3a8a',
+    stroke: '#60a5fa',
+    'stroke-width': 2
+  }));
+  svg.appendChild(svgEl('text', {
+    x: cx, y: cy - 2,
+    fill: '#fff',
+    'font-size': 14,
+    'font-weight': 'bold',
+    'text-anchor': 'middle'
+  }, 'Switch'));
+  svg.appendChild(svgEl('text', {
+    x: cx, y: cy + 14,
+    fill: '#bfdbfe',
+    'font-size': 10,
+    'text-anchor': 'middle'
+  }, `wait:${state.waiting.length}`));
+
+  for (const node of nodes) {
+    const { x, y } = pos[node.id];
+    const g = svgEl('g');
+
+    const circle = svgEl('circle', {
+      cx: x, cy: y, r: 28,
+      fill: node.online ? '#14532d' : '#3f3f46',
+      stroke: node.online ? '#4ade80' : '#a1a1aa',
+      'stroke-width': 2
+    });
+    if (!node.online) {
+      circle.setAttribute('stroke-dasharray', '4 3');
+    }
+    g.appendChild(circle);
+
+    g.appendChild(svgEl('text', {
+      x, y: y - 3,
+      fill: '#f8fafc',
+      'font-size': 14,
+      'font-weight': 'bold',
+      'text-anchor': 'middle'
+    }, node.id));
+
+    g.appendChild(svgEl('text', {
+      x, y: y + 13,
+      fill: '#cbd5e1',
+      'font-size': 11,
+      'text-anchor': 'middle'
+    }, `${node.busy}/${node.capacity}`));
+
+    g.appendChild(svgEl('text', {
+      x, y: y + 44,
+      fill: '#94a3b8',
+      'font-size': 10,
+      'text-anchor': 'middle'
+    }, (node.skills || []).join(',')));
+
+    svg.appendChild(g);
+  }
+
+  if (!nodes.length) {
+    svg.appendChild(svgEl('text', {
+      x: cx, y: cy + 80,
+      fill: '#94a3b8',
+      'font-size': 14,
+      'text-anchor': 'middle'
+    }, '尚未注册节点'));
+  }
+}
+
+function renderStats() {
+  const s = state.stats;
+  const items = [
+    ['在线节点', state.nodes.filter(n => n.online).length],
+    ['等待任务', state.waiting.length],
+    ['活动任务', Object.keys(state.active || {}).length],
+    ['已完成', s.completed],
+    ['超时/拒绝/取消', `${s.expired}/${s.rejected}/${s.cancelled}`],
+    ['总派发次数', s.total_attempts],
+    ['总费用', s.total_cost],
+    ['平均交付时延', s.avg_delivery_delay === null ? '—' : s.avg_delivery_delay.toFixed(2) + ' s']
+  ];
+
+  const el = $('stats');
+  el.innerHTML = '';
+  for (const [k, v] of items) {
+    const div = document.createElement('div');
+    div.className = 'stat-item';
+
+    const label = document.createElement('div');
+    label.className = 'stat-label';
+    label.textContent = k;
+
+    const value = document.createElement('div');
+    value.className = 'stat-value';
+    value.textContent = String(v);
+
+    div.appendChild(label);
+    div.appendChild(value);
+    el.appendChild(div);
+  }
+}
+
+function renderQueues() {
+  const waitingEl = $('waitingList');
+  waitingEl.innerHTML = '';
+  if (!state.waiting.length) {
+    waitingEl.innerHTML = '<span class="muted">空</span>';
+  } else {
+    for (const tid of state.waiting) {
+      const chip = document.createElement('span');
+      chip.className = 'chip waiting-chip';
+      chip.textContent = tid;
+      waitingEl.appendChild(chip);
+    }
+  }
+
+  const activeEl = $('activeList');
+  activeEl.innerHTML = '';
+  const entries = Object.entries(state.active || {});
+  if (!entries.length) {
+    activeEl.innerHTML = '<span class="muted">空</span>';
+  } else {
+    for (const [tid, nid] of entries) {
+      const chip = document.createElement('span');
+      chip.className = 'chip active-chip';
+      chip.textContent = `${tid} → ${nid}`;
+      activeEl.appendChild(chip);
+    }
+  }
+}
+
+function renderTasks() {
+  const tbody = $('taskTbody');
+  tbody.innerHTML = '';
+
+  if (!state.tasks.length) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 10;
+    td.className = 'muted';
+    td.textContent = '暂无任务';
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+    return;
+  }
+
+  for (const t of state.tasks) {
+    const tr = document.createElement('tr');
+    tr.className = 'task-' + t.state;
+
+    const cells = [
+      t.id,
+      t.skill,
+      stateLabel(t.state),
+      t.deadline,
+      t.arrival,
+      t.agent ?? '—',
+      t.attempts,
+      t.cost_paid,
+      (t.deps && t.deps.length) ? t.deps.join(',') : '—',
+      t.expected_finish ?? '—'
+    ];
+
+    for (const c of cells) {
+      const td = document.createElement('td');
+      td.textContent = String(c);
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+}
+
+function fillSelect(select, items, getValue, getLabel, placeholder) {
+  const prev = select.value;
+  select.innerHTML = '';
+
+  if (!items.length) {
+    const opt = document.createElement('option');
+    opt.value = '';
+    opt.textContent = placeholder || '（无）';
+    select.appendChild(opt);
+    return;
+  }
+
+  for (const it of items) {
+    const opt = document.createElement('option');
+    opt.value = getValue(it);
+    opt.textContent = getLabel(it);
+    select.appendChild(opt);
+  }
+
+  if ([...select.options].some(o => o.value === prev)) {
+    select.value = prev;
+  }
+}
+
+function renderSelectors() {
+  const nodes = state.nodes || [];
+
+  fillSelect(
+    $('nodeSelect'),
+    nodes,
+    n => n.id,
+    n => `${n.id} ${n.online ? '在线' : '离线'} (${n.busy}/${n.capacity})`,
+    '无节点'
+  );
+
+  const activeTasks = state.tasks.filter(t => t.state === 'active');
+  fillSelect(
+    $('activeSelect'),
+    activeTasks,
+    t => t.id,
+    t => `${t.id} @ ${t.agent} (预计 ${t.expected_finish})`,
+    '无活动任务'
+  );
+
+  fillSelect(
+    $('agentSelect'),
+    nodes,
+    n => n.id,
+    n => `${n.id}${n.online ? '' : ' (离线)'}`,
+    '无节点'
+  );
+
+  if (activeTasks.length) {
+    const tid = $('activeSelect').value;
+    const task = activeTasks.find(t => t.id === tid);
+    if (task && task.agent) {
+      if ([...$('agentSelect').options].some(o => o.value === task.agent)) {
+        $('agentSelect').value = task.agent;
+      }
+    }
+  }
+
+  const unfinished = state.tasks.filter(
+    t => t.state === 'waiting' || t.state === 'active'
+  );
+  fillSelect(
+    $('cancelSelect'),
+    unfinished,
+    t => t.id,
+    t => `${t.id} [${stateLabel(t.state)}]`,
+    '无未结束任务'
+  );
+}
+
+function eventSummary(ev) {
+  switch (ev.type) {
+    case 'register':
+      return `注册 ${ev.agent && ev.agent.id} skills=${JSON.stringify((ev.agent && ev.agent.skills) || [])} cap=${ev.agent && ev.agent.capacity} delay=${ev.agent && ev.agent.delay} cost=${ev.agent && ev.agent.cost}`;
+    case 'request':
+      return `请求 ${ev.task && ev.task.id} skill=${ev.task && ev.task.skill} deadline=${ev.task && ev.task.deadline} deps=${JSON.stringify((ev.task && ev.task.deps) || [])} target=${ev.task && ev.task.target}`;
+    case 'offline':
+      return `下线 ${ev.id}`;
+    case 'done':
+      return `回执 ${ev.id} @ ${ev.agent}`;
+    case 'cancel':
+      return `取消 ${ev.id}`;
+    case 'tick':
+      return '到期检查';
+    case 'discover':
+      return `发现 skill=${ev.skill} target=${ev.target}`;
+    default:
+      return JSON.stringify(ev);
+  }
+}
+
+function renderLog() {
+  const el = $('logList');
+  el.innerHTML = '';
+  const log = state.log || [];
+
+  if (!log.length) {
+    el.innerHTML = '<div class="muted">暂无事件</div>';
+    return;
+  }
+
+  for (const entry of log) {
+    const div = document.createElement('div');
+    div.className = 'log-entry';
+
+    const head = document.createElement('div');
+    head.className = 'log-head';
+    head.textContent = `#${entry.id} t=${entry.time}  ${entry.event.type}  ${eventSummary(entry.event)}`;
+
+    const actions = document.createElement('div');
+    actions.className = 'log-actions';
+    actions.textContent = '动作: ' + JSON.stringify(entry.actions);
+
+    const snap = document.createElement('div');
+    snap.className = 'log-snap';
+    snap.textContent = `快照: online=${JSON.stringify(entry.snapshot.online)} waiting=${JSON.stringify(entry.snapshot.waiting)} active=${JSON.stringify(entry.snapshot.active)}`;
+
+    div.appendChild(head);
+    div.appendChild(actions);
+    div.appendChild(snap);
+    el.appendChild(div);
+  }
+
+  el.scrollTop = el.scrollHeight;
+}
+
+function render() {
+  if (!state) return;
+
+  $('nowInput').value = state.now;
+  $('modeSelect').value = state.mode;
+
+  renderTopology();
+  renderStats();
+  renderQueues();
+  renderTasks();
+  renderSelectors();
+  renderLog();
+}
+
+$('registerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = val('regId').trim();
+  if (!id) return setStatus('节点 ID 不能为空', true);
+
+  const skills = val('regSkills')
+    .split(',')
+    .map(s => s.trim())
+    .filter(Boolean);
+
+  const capacity = parseInt(val('regCap'), 10);
+  const delay = parseFloat(val('regDelay'));
+  const cost = parseFloat(val('regCost'));
+
+  const agent = {
+    id,
+    skills: skills.length ? skills : ['math'],
+    capacity: Number.isFinite(capacity) && capacity > 0 ? capacity : 1,
+    delay: Number.isFinite(delay) && delay >= 0 ? delay : 0,
+    cost: Number.isFinite(cost) && cost >= 0 ? cost : 0
+  };
+
+  await sendEvent({ type: 'register', agent });
+});
+
+$('requestForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = val('reqId').trim();
+  if (!id) return setStatus('任务 ID 不能为空', true);
+
+  const deadline = parseFloat(val('reqDeadline'));
+  if (!Number.isFinite(deadline)) return setStatus('deadline 无效', true);
+
+  const deps = val('reqDeps')
+    .split(',')
+    .map(s => s.trim())
+    .filter(Boolean);
+
+  const target = val('reqTarget').trim() || null;
+
+  const task = {
+    id,
+    skill: val('reqSkill').trim() || 'math',
+    deadline,
+    deps,
+    target
+  };
+
+  await sendEvent({ type: 'request', task });
+});
+
+$('offlineBtn').addEventListener('click', () => {
+  const id = $('nodeSelect').value;
+  if (!id) return setStatus('无节点可下线', true);
+  sendEvent({ type: 'offline', id });
+});
+
+$('onlineBtn').addEventListener('click', () => {
+  const id = $('nodeSelect').value;
+  const node = state && state.nodes.find(n => n.id === id);
+  if (!node) return setStatus('无节点可上线', true);
+
+  sendEvent({
+    type: 'register',
+    agent: {
+      id: node.id,
+      skills: node.skills,
+      capacity: node.capacity,
+      delay: node.delay,
+      cost: node.cost
+    }
+  });
+});
+
+$('doneBtn').addEventListener('click', () => {
+  const id = $('activeSelect').value;
+  if (!id) return setStatus('无活动任务', true);
+  const agent = $('agentSelect').value;
+  if (!agent) return setStatus('无回执节点', true);
+  sendEvent({ type: 'done', id, agent });
+});
+
+$('activeSelect').addEventListener('change', () => {
+  if (!state) return;
+  const task = state.tasks.find(t => t.id === $('activeSelect').value);
+  if (task && task.agent) {
+    $('agentSelect').value = task.agent;
+  }
+});
+
+$('cancelBtn').addEventListener('click', () => {
+  const id = $('cancelSelect').value;
+  if (!id) return setStatus('无可取消任务', true);
+  sendEvent({ type: 'cancel', id });
+});
+
+$('tickBtn').addEventListener('click', () => {
+  sendEvent({ type: 'tick' });
+});
+
+$('discoverBtn').addEventListener('click', () => {
+  const skill = val('discoverSkill').trim() || null;
+  const target = val('discoverTarget').trim() || null;
+  $('discoverResult').textContent = '';
+  sendEvent({ type: 'discover', skill, target });
+});
+
+$('resetBtn').addEventListener('click', async () => {
+  try {
+    const data = await api('/api/reset', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{}'
+    });
+    state = data.state;
+    $('discoverResult').textContent = '';
+    render();
+    setStatus('场景已重置');
+  } catch (e) {
+    setStatus('重置失败: ' + e.message, true);
+  }
+});
+
+$('applyTimeBtn').addEventListener('click', async () => {
+  const t = parseFloat(val('nowInput'));
+  if (!Number.isFinite(t)) return setStatus('时间无效', true);
+
+  try {
+    const data = await api('/api/time', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ now: t })
+    });
+    state = data.state;
+    render();
+    setStatus('当前时间已设为 ' + t);
+  } catch (e) {
+    setStatus('设置时间失败: ' + e.message, true);
+  }
+});
+
+$('modeSelect').addEventListener('change', async () => {
+  try {
+    const data = await api('/api/mode', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: $('modeSelect').value })
+    });
+    state = data.state;
+    render();
+    setStatus('策略已切换为 ' + state.mode);
+  } catch (e) {
+    setStatus('切换策略失败: ' + e.message, true);
+  }
+});
+
+refresh();
+</script>
+</body>
+</html>

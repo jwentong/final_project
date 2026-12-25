@@ -2,7 +2,6 @@
 
 | 任务 | 前置条件 | 实现文件 | 验收命令 | 完成情况 |
 |---|---|---|---|---|
-| 读懂 PRD、协议与评分规则 | 无 | — | 阅读 PRD.md / PROTOCOL.md / SCORING.md | 完成 |
 | 实现注册、能力索引与单次派发 | 协议 | student.py | python run_public_tests.py | 完成 |
 | 实现并发、排队、依赖、取消与超时 | 上一步 | student.py | python run_public_tests.py | 完成 |
 | 实现故障改路与旧回执忽略 | 上一步 | student.py | python run_public_tests.py | 完成 |

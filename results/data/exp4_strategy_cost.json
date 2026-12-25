@@ -1,0 +1,55 @@
+{
+  "params": {
+    "purpose": "四种策略单位成功任务成本；H8 混合业务，40 节点，600 请求，种子 42",
+    "group": 8,
+    "nodes": 40,
+    "tasks": 600,
+    "seed": 42
+  },
+  "results": {
+    "random": {
+      "rate": 0.9583333333333334,
+      "latency": 0.36443224973662286,
+      "cost": 5.55304347826087,
+      "fairness": 0.7953350984361446,
+      "blocked": 0.0,
+      "throughput": 2.3858921161825726,
+      "utilization": 0.14843568406861607,
+      "avg_service_latency": 11.307826086956522,
+      "success_count": 575
+    },
+    "round_robin": {
+      "rate": 0.955,
+      "latency": 0.3710240617604366,
+      "cost": 5.5794066317626525,
+      "fairness": 0.783677325174687,
+      "blocked": 0.0,
+      "throughput": 2.1622641509433964,
+      "utilization": 0.1375817683055497,
+      "avg_service_latency": 11.61780104712042,
+      "success_count": 573
+    },
+    "least_load": {
+      "rate": 0.96,
+      "latency": 0.32626073683319096,
+      "cost": 5.256944444444445,
+      "fairness": 0.7084635714023263,
+      "blocked": 0.0,
+      "throughput": 2.3703703703703702,
+      "utilization": 0.1251094823214862,
+      "avg_service_latency": 10.01736111111111,
+      "success_count": 576
+    },
+    "custom": {
+      "rate": 0.9866666666666667,
+      "latency": 0.27386743739550107,
+      "cost": 5.033783783783784,
+      "fairness": 0.994408087043707,
+      "blocked": 0.0,
+      "throughput": 2.519148936170213,
+      "utilization": 0.12120200333889816,
+      "avg_service_latency": 8.81081081081081,
+      "success_count": 592
+    }
+  }
+}

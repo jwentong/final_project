@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AgentSwitch 智能交换操作台</title>
+<style>
+  :root {
+    --bg: #f2f5fb; --card: #ffffff; --ink: #1b2438; --muted: #63708a;
+    --line: #dce3f0; --accent: #3b5bdb; --accent-soft: #edf1ff;
+    --green: #0ca678; --green-soft: #e6fcf5;
+    --orange: #e8590c; --orange-soft: #fff4e6;
+    --red: #e03131; --red-soft: #fff5f5;
+    --shadow: 0 6px 22px rgba(27, 36, 56, 0.07);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    font-size: 14px; line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(120deg, #1e2a4a 0%, #2b4178 55%, #3559b4 100%);
+    color: #fff; padding: 18px 26px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+  }
+  header h1 { margin: 0; font-size: 21px; letter-spacing: .5px; }
+  header .sub { color: #c7d4f5; font-size: 12.5px; margin-top: 2px; }
+  .header-tools { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .header-tools label { font-size: 12.5px; color: #dbe4fb; }
+  select, input, button { font: inherit; }
+  select, input[type=text], input[type=number] {
+    border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px;
+    background: #fff; color: var(--ink); min-width: 0;
+  }
+  header select { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; }
+  button {
+    border: 1px solid transparent; border-radius: 7px; padding: 7px 12px;
+    background: var(--accent); color: #fff; cursor: pointer; transition: .15s;
+    white-space: nowrap;
+  }
+  button:hover { filter: brightness(1.06); }
+  button:active { transform: translateY(1px); }
+  button.ghost { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.32); color: #fff; }
+  button.soft { background: var(--accent-soft); color: var(--accent); border-color: #c9d5ff; }
+  button.danger { background: var(--red-soft); color: var(--red); border-color: #ffc9c9; }
+  button.green { background: var(--green-soft); color: var(--green); border-color: #b2f2e5; }
+  button.sm { padding: 3px 8px; font-size: 12px; border-radius: 6px; }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(8, minmax(110px, 1fr));
+    gap: 10px; padding: 14px 20px 0;
+  }
+  .stat {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 12px; box-shadow: var(--shadow);
+  }
+  .stat .k { font-size: 12px; color: var(--muted); }
+  .stat .v { font-size: 20px; font-weight: 700; margin-top: 2px; }
+  .stat .v small { font-size: 12px; font-weight: 400; color: var(--muted); }
+
+  main { padding: 14px 20px 26px; display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: var(--shadow); padding: 13px 15px; min-width: 0;
+  }
+  .card h2 {
+    margin: 0 0 10px; font-size: 15px; display: flex; align-items: center; gap: 8px;
+  }
+  .card h2 .hint { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .full { grid-column: 1 / -1; }
+  .span-left { grid-column: 1; }
+  .span-right { grid-column: 2; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 1100px) {
+    main { grid-template-columns: 1fr; }
+    .span-left, .span-right { grid-column: 1; }
+    .stats { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 700px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .row2 { grid-template-columns: 1fr; }
+  }
+
+  #topoSvg { width: 100%; height: auto; display: block; background: #fbfcff; border-radius: 10px; border: 1px solid #e8edf7; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+
+  .node-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 9px; }
+  .node-card {
+    border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; background: #fbfcff;
+    position: relative;
+  }
+  .node-card.offline { background: #f6f7f9; color: #7b8496; border-style: dashed; }
+  .node-top { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .node-id { font-weight: 700; font-size: 15px; }
+  .pill { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .pill.green { background: var(--green-soft); color: var(--green); }
+  .pill.orange { background: var(--orange-soft); color: var(--orange); }
+  .pill.red { background: var(--red-soft); color: var(--red); }
+  .pill.gray { background: #eef1f6; color: #6b7689; }
+  .meta { font-size: 12px; color: var(--muted); line-height: 1.55; }
+  .bar { height: 6px; background: #e9eef8; border-radius: 99px; overflow: hidden; margin: 5px 0 4px; }
+  .bar > span { display: block; height: 100%; background: linear-gradient(90deg, #4c6ef5, #845ef7); border-radius: 99px; transition: width .3s; }
+  .bar.full > span { background: linear-gradient(90deg, #f76707, #e03131); }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .form-grid label { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+  .form-grid label.wide { grid-column: 1 / -1; }
+  .form-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  .list { display: flex; flex-direction: column; gap: 7px; max-height: 300px; overflow-y: auto; padding-right: 2px; }
+  .list.tall { max-height: 360px; }
+  .queue-item, .active-item, .result-item {
+    border: 1px solid var(--line); border-radius: 9px; padding: 7px 9px; background: #fbfcff;
+  }
+  .queue-item { display: flex; align-items: center; gap: 8px; }
+  .q-pos { width: 22px; height: 22px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .item-main { flex: 1; min-width: 0; }
+  .item-title { font-weight: 600; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .empty { color: #98a2b3; font-size: 13px; padding: 14px 4px; text-align: center; border: 1px dashed var(--line); border-radius: 9px; }
+  .chips { display: inline-flex; gap: 4px; flex-wrap: wrap; vertical-align: middle; }
+  .chip { font-size: 11px; background: #eef1f8; color: #42506b; border-radius: 5px; padding: 1px 6px; }
+
+  .active-item { border-left: 4px solid var(--accent); }
+  .result-item { display: flex; align-items: center; gap: 8px; }
+  .result-item .ok { color: var(--green); font-weight: 700; }
+  .route { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .route .node { background: var(--accent-soft); color: var(--accent); border-radius: 5px; padding: 0 6px; font-weight: 600; }
+  .route .arrow { color: #adb5bd; }
+
+  .log { max-height: 390px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; }
+  .log-entry { display: grid; grid-template-columns: 48px 76px 1fr; gap: 7px; padding: 5px 6px; border-radius: 6px; background: #fafbfe; border: 1px solid #eef2f8; }
+  .log-entry .t { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .log-entry .ty { font-size: 11px; text-align: center; border-radius: 4px; padding: 0 4px; height: 19px; line-height: 19px; background: #eef1f8; color: #42506b; overflow: hidden; text-overflow: ellipsis; }
+  .log-entry .sum { min-width: 0; }
+  .log-entry .acts { color: var(--accent); font-family: Consolas, monospace; font-size: 11.5px; margin-top: 1px; word-break: break-all; }
+  .log-entry.terminal { background: #fffaf0; }
+  .log-entry.done-type { background: #f3fbf8; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 9px; }
+  .toolbar .sep { width: 1px; height: 22px; background: var(--line); margin: 0 2px; }
+  .mode-badge { font-size: 12px; color: var(--muted); }
+
+  #toast {
+    position: fixed; right: 18px; bottom: 18px; max-width: 360px; z-index: 50;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .toast-msg {
+    background: #1e2a4a; color: #fff; padding: 9px 13px; border-radius: 9px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.2); font-size: 13px; animation: fadein .18s;
+  }
+  .toast-msg.err { background: #a61e1e; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  @keyframes flow { to { stroke-dashoffset: -26; } }
+  .flow-edge { stroke-dasharray: 8 5; animation: flow 1s linear infinite; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>AgentSwitch 智能交换操作台</h1>
+    <div class="sub">应用层任务交换 · 注册 / 发现 / 选路 / 排队 / 故障改路 / 回执关联（状态来自真实运行的 Switch）</div>
+  </div>
+  <div class="header-tools">
+    <label>路由策略
+      <select id="modeSelect"></select>
+    </label>
+    <button class="ghost" id="btnDemo" title="注入 math/log/code 任务并下线节点 A，演示排队与故障改路">注入演示任务</button>
+    <button class="ghost" id="btnReset" title="恢复 4 个预置节点并清空任务">重置操作台</button>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="k">仿真时钟</div><div class="v"><span id="stClock">0</span><small> s</small></div></div>
+  <div class="stat"><div class="k">当前策略</div><div class="v" style="font-size:15px;padding-top:4px" id="stMode">custom</div></div>
+  <div class="stat"><div class="k">在线节点</div><div class="v" id="stNodes">0</div></div>
+  <div class="stat"><div class="k">执行中</div><div class="v" id="stActive">0</div></div>
+  <div class="stat"><div class="k">等待队列</div><div class="v" id="stWaiting">0</div></div>
+  <div class="stat"><div class="k">已完成 / 提交</div><div class="v"><span id="stDone">0</span><small> / <span id="stTotal">0</span></small></div></div>
+  <div class="stat"><div class="k">按时完成率</div><div class="v"><span id="stRate">0</span><small>%</small></div></div>
+  <div class="stat"><div class="k">单位成功成本</div><div class="v" id="stCost">—</div></div>
+</div>
+
+<main>
+  <section class="card span-left">
+    <h2>网络拓扑与动态路径 <span class="hint">请求方 → Switch → 模拟服务节点；点击节点可切换上下线</span></h2>
+    <svg id="topoSvg" viewBox="0 0 940 460" role="img" aria-label="AgentSwitch 拓扑"></svg>
+    <div class="legend">
+      <span><i style="background:#0ca678"></i>在线节点</span>
+      <span><i style="background:#adb5bd"></i>离线节点</span>
+      <span><i style="background:#3b5bdb"></i>活动会话路径</span>
+      <span>节点外圈弧长 = 当前负载 busy/capacity</span>
+    </div>
+  </section>
+
+  <section class="card span-right">
+    <h2>节点注册表与负载 <span class="hint">重复注册会更新能力并保留占用</span></h2>
+    <div class="node-grid" id="nodeCards"></div>
+    <hr style="border:none;border-top:1px solid var(--line);margin:11px 0 9px" />
+    <form id="nodeForm">
+      <div class="form-grid">
+        <label>节点编号<input name="id" type="text" placeholder="如 E" required maxlength="24" /></label>
+        <label>能力（逗号分隔）<input name="skills" type="text" placeholder="math,code" required /></label>
+        <label>并发容量<input name="capacity" type="number" min="1" max="20" value="2" required /></label>
+        <label>执行耗时(秒)<input name="delay" type="number" min="1" max="120" value="2" required /></label>
+        <label>单次成本<input name="cost" type="number" min="0" max="999" value="3" required /></label>
+        <label style="justify-content:flex-end"><span>&nbsp;</span><button type="submit">注册 / 更新节点</button></label>
+      </div>
+    </form>
+  </section>
+
+  <div class="card span-left">
+    <h2>仿真时钟控制 <span class="hint">自动推进时按事件顺序处理到期、完成与队列调度</span></h2>
+    <div class="toolbar">
+      <button id="btnPlus1">+1 秒</button>
+      <button id="btnPlus5">+5 秒</button>
+      <label>步长 <input id="dtInput" type="number" min="1" max="300" value="1" style="width:68px" /> 秒</label>
+      <button class="soft" id="btnAdvance">推进</button>
+      <span class="sep"></span>
+      <button class="green" id="btnAuto">▶ 自动运行</button>
+      <span class="mode-badge" id="pendingInfo"></span>
+    </div>
+    <div class="row2">
+      <div>
+        <h2 style="font-size:14px">等待队列 <span class="hint">按入队顺序展示；调度可跳过前驱未完成任务</span></h2>
+        <div class="list tall" id="queueList"></div>
+      </div>
+      <div>
+        <h2 style="font-size:14px">执行中会话与选路</h2>
+        <div class="list tall" id="activeList"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="card span-right">
+    <h2>提交任务请求 / 能力发现</h2>
+    <form id="taskForm">
+      <div class="form-grid">
+        <label>任务编号（留空自动生成）<input name="id" type="text" placeholder="自动 T1" maxlength="24" /></label>
+        <label>所需能力<input name="skill" type="text" placeholder="math / log / code" value="math" required /></label>
+        <label>允许时长(秒)<input name="deadline_offset" type="number" min="1" max="999" value="20" required /></label>
+        <label>指定节点（可选）<select name="target" id="targetSelect"><option value="">不指定（按能力选路）</option></select></label>
+        <label class="wide">前驱任务编号（可选，逗号分隔）<input name="deps" type="text" placeholder="如 T1,T2（全部成功后才可执行）" /></label>
+      </div>
+      <div class="form-actions">
+        <button type="submit">提交请求</button>
+        <button type="button" class="soft" id="btnDiscover">按能力查询在线节点</button>
+        <span class="mode-badge" id="discoverResult"></span>
+      </div>
+    </form>
+    <hr style="border:none;border-top:1px solid var(--line);margin:10px 0 8px" />
+    <div class="row2">
+      <div>
+        <h2 style="font-size:14px">最近交付结果</h2>
+        <div class="list" id="resultList"></div>
+      </div>
+      <div>
+        <h2 style="font-size:14px">任务记录（最近）</h2>
+        <div class="list" id="historyList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card full">
+    <h2>事件与动作日志 <span class="hint">每条记录对应发送给 Switch.step() 的真实事件及返回动作（最新在上）</span></h2>
+    <div class="log" id="logList"></div>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<script>
+let STATE = null;
+let autoTimer = null;
+let busy = false;
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function toast(msg, isErr=false) {
+  const box = $("toast");
+  const div = document.createElement("div");
+  div.className = "toast-msg" + (isErr ? " err" : "");
+  div.textContent = msg;
+  box.appendChild(div);
+  setTimeout(() => div.remove(), 2600);
+}
+
+async function api(action) {
+  if (busy) throw new Error("正在处理上一个操作");
+  busy = true;
+  try {
+    const res = await fetch("/api/action", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(action),
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || "操作失败");
+    if (data.state) applyState(data.state);
+    if (data.message) toast(data.message);
+    if (Array.isArray(data.found)) {
+      $("discoverResult").textContent = "匹配节点：" + (data.found.length ? data.found.join("、") : "无");
+    }
+    return data;
+  } finally {
+    busy = false;
+  }
+}
+
+function applyState(state) {
+  STATE = state;
+  const m = state.metrics;
+  $("stClock").textContent = m.now;
+  $("stMode").textContent = m.mode;
+  const onlineCount = state.snapshot.online.length;
+  $("stNodes").textContent = onlineCount + " / " + state.nodes.length;
+  $("stActive").textContent = m.active;
+  $("stWaiting").textContent = m.waiting;
+  $("stDone").textContent = m.completed;
+  $("stTotal").textContent = m.total_tasks;
+  $("stRate").textContent = m.completion_rate.toFixed(1);
+  $("stCost").textContent = m.unit_cost == null ? "—" : m.unit_cost.toFixed(2);
+  $("pendingInfo").textContent = "待处理定时事件：" + m.pending_timers + " · 累计费用 " + m.total_cost;
+  if ($("modeSelect").value !== m.mode) $("modeSelect").value = m.mode;
+
+  renderTopo(state);
+  renderNodes(state);
+  renderQueue(state);
+  renderActive(state);
+  renderResults(state);
+  renderHistory(state);
+  renderLog(state);
+  updateTargetSelect(state);
+}
+
+function renderTopo(state) {
+  const svg = $("topoSvg");
+  const W = 940, H = 460;
+  const nodes = state.nodes;
+  const hub = {x: 330, y: 230};
+  const user = {x: 78, y: 230};
+  const online = new Set(state.snapshot.online);
+  const pos = {};
+  const n = Math.max(nodes.length, 1);
+  nodes.forEach((node, i) => {
+    let theta;
+    if (n === 1) theta = 0;
+    else theta = (-68 + 136 * i / (n - 1)) * Math.PI / 180;
+    pos[node.id] = {
+      x: 560 + 238 * Math.cos(theta),
+      y: 230 + 150 * Math.sin(theta),
+    };
+  });
+  let h = "";
+  h += `<defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b5bdb"/></marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,100 L0,100 z" fill="#b8c2d6"/></marker>
+    <filter id="glow"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>`;
+  // base links hub -> nodes
+  nodes.forEach((node) => {
+    const p = pos[node.id];
+    const isOn = online.has(node.id);
+    h += `<line x1="${hub.x + 62}" y1="${hub.y}" x2="${p.x}" y2="${p.y}" stroke="${isOn ? '#c7d2e8' : '#e3e7ef'}" stroke-width="2" stroke-dasharray="${isOn ? '' : '5 5'}" />`;
+  });
+  // user -> hub base
+  const hasActive = state.active.length > 0;
+  h += `<line x1="${user.x + 28}" y1="${user.y}" x2="${hub.x - 64}" y2="${hub.y}" stroke="${hasActive ? '#3b5bdb' : '#c7d2e8'}" stroke-width="${hasActive ? 2.6 : 2}" />`;
+  if (hasActive) {
+    h += `<line class="flow-edge" x1="${user.x + 28}" y1="${user.y}" x2="${hub.x - 64}" y2="${hub.y}" stroke="#3b5bdb" stroke-width="3.4" marker-end="url(#arrowBlue)"/>`;
+  }
+  // active edges hub -> agent
+  const byAgent = {};
+  state.active.forEach((t) => { (byAgent[t.agent] = byAgent[t.agent] || []).push(t.id); });
+  Object.entries(byAgent).forEach(([nid, tids]) => {
+    const p = pos[nid];
+    if (!p) return;
+    h += `<line class="flow-edge" x1="${hub.x + 62}" y1="${hub.y}" x2="${p.x - 29}" y2="${p.y}" stroke="#3b5bdb" stroke-width="3.6" marker-end="url(#arrowBlue)" filter="url(#glow)"/>`;
+    const mx = hub.x + 62 + (p.x - 29 - hub.x - 62) * 0.50;
+    const my = hub.y + (p.y - hub.y) * 0.50 - 8;
+    const label = tids.join(" · ");
+    const w = Math.max(44, label.length * 8 + 16);
+    h += `<rect x="${mx - w/2}" y="${my - 11}" width="${w}" height="21" rx="8" fill="#edf1ff" stroke="#b9c8ff"/>`;
+    h += `<text x="${mx}" y="${my + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3147b8">${esc(label)}</text>`;
+  });
+  // user node
+  h += `<circle cx="${user.x}" cy="${user.y}" r="28" fill="#e7f1ff" stroke="#4c6ef5" stroke-width="2.4"/>`;
+  h += `<text x="${user.x}" y="${user.y + 4}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b4bc0">请求方</text>`;
+  h += `<text x="${user.x}" y="${user.y + 46}" text-anchor="middle" font-size="11.5" fill="#63708a">任务请求 / 回执交付</text>`;
+  // hub
+  h += `<rect x="${hub.x - 66}" y="${hub.y - 34}" width="132" height="68" rx="16" fill="#1e2a4a" stroke="#3b5bdb" stroke-width="2"/>`;
+  h += `<text x="${hub.x}" y="${hub.y - 6}" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">AgentSwitch</text>`;
+  h += `<text x="${hub.x}" y="${hub.y + 14}" text-anchor="middle" font-size="11.5" fill="#bfd0ff">${esc(state.metrics.mode)} · t=${state.metrics.now}s</text>`;
+  // nodes
+  nodes.forEach((node) => {
+    const p = pos[node.id];
+    const isOn = online.has(node.id);
+    const r = 28;
+    const load = Math.min(1, node.load || 0);
+    h += `<g style="cursor:pointer" onclick="toggleNode('${esc(node.id)}')"><title>${esc(node.id)} · ${esc(node.skills.join(','))} · busy ${node.busy}/${node.capacity}</title>`;
+    h += `<circle cx="${p.x}" cy="${p.y}" r="${r + 6}" fill="none" stroke="#e9edf6" stroke-width="4"/>`;
+    if (load > 0) {
+      const dash = 2 * Math.PI * (r + 6) * load;
+      h += `<circle cx="${p.x}" cy="${p.y}" r="${r + 6}" fill="none" stroke="${load >= 1 ? '#e03131' : '#e8590c'}" stroke-width="4" stroke-dasharray="${dash} ${2 * Math.PI * (r + 6)}" stroke-linecap="round" transform="rotate(-90 ${p.x} ${p.y})"/>`;
+    }
+    h += `<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${isOn ? '#e6fcf5' : '#f1f3f5'}" stroke="${isOn ? '#0ca678' : '#adb5bd'}" stroke-width="2.2" stroke-dasharray="${isOn ? '' : '4 4'}"/>`;
+    h += `<text x="${p.x}" y="${p.y + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="${isOn ? '#087f5b' : '#868e96'}">${esc(node.id)}</text>`;
+    h += `<text x="${p.x}" y="${p.y + r + 20}" text-anchor="middle" font-size="11.5" fill="#2b3750" font-weight="600">${esc(node.skills.join(','))}</text>`;
+    h += `<text x="${p.x}" y="${p.y + r + 35}" text-anchor="middle" font-size="11" fill="#63708a">${node.busy}/${node.capacity} · ${node.delay}s · ¥${node.cost}</text>`;
+    h += `</g>`;
+    if (!isOn) {
+      h += `<text x="${p.x + 20}" y="${p.y - 22}" text-anchor="middle" font-size="11" fill="#868e96" font-weight="700">离线</text>`;
+    }
+  });
+  if (!nodes.length) {
+    h += `<text x="470" y="230" text-anchor="middle" font-size="14" fill="#98a2b3">暂无节点，请在右侧注册节点</text>`;
+  }
+  svg.innerHTML = h;
+}
+
+function renderNodes(state) {
+  const box = $("nodeCards");
+  if (!state.nodes.length) {
+    box.innerHTML = `<div class="empty" style="grid-column:1/-1">暂无节点</div>`;
+    return;
+  }
+  box.innerHTML = state.nodes.map((n) => {
+    const cls = n.online ? "" : " offline";
+    const pct = Math.min(100, Math.round(n.load * 100));
+    const active = n.active_tasks.map((t) => `<span class="chip">${esc(t)}</span>`).join("");
+    return `<div class="node-card${cls}">
+      <div class="node-top">
+        <span class="node-id">${esc(n.id)}</span>
+        <span class="pill ${n.online ? "green" : "gray"}">${n.online ? "在线" : "离线"}</span>
+        <span class="pill ${n.load >= 1 ? "red" : (n.busy ? "orange" : "gray")}">${n.busy}/${n.capacity}</span>
+      </div>
+      <div class="chips">${n.skills.map((s) => `<span class="pill">${esc(s)}</span>`).join("")}</div>
+      <div class="meta" style="margin-top:4px">耗时 ${n.delay}s · 成本 ${n.cost} · 负载 ${pct}%</div>
+      <div class="bar ${n.load >= 1 ? "full" : ""}"><span style="width:${pct}%"></span></div>
+      <div style="display:flex;align-items:center;gap:6px;justify-content:space-between">
+        <span class="chips">${active || '<span class="meta">无活动任务</span>'}</span>
+        <button class="sm ${n.online ? "danger" : "green"}" onclick="toggleNode('${esc(n.id)}')">${n.online ? "下线" : "上线"}</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function renderQueue(state) {
+  const box = $("queueList");
+  if (!state.waiting.length) {
+    box.innerHTML = `<div class="empty">队列为空：当前没有等待任务</div>`;
+    return;
+  }
+  box.innerHTML = state.waiting.map((t, i) => {
+    const deps = t.deps.length ? `<span class="chip">依赖 ${t.deps.map(esc).join(",")}</span>` : "";
+    const target = t.target ? `<span class="chip">指定 ${esc(t.target)}</span>` : "";
+    const left = t.deadline - state.metrics.now;
+    return `<div class="queue-item">
+      <div class="q-pos">${i + 1}</div>
+      <div class="item-main">
+        <div class="item-title">${esc(t.id)} <span class="pill">${esc(t.skill)}</span>${deps}${target}</div>
+        <div class="item-sub">到达 ${t.arrival}s · 截止 ${t.deadline}s（剩余 ${left}s）${t.route.length ? " · 已改派 " + t.route.map((r) => esc(r.node)).join("→") : ""}</div>
+      </div>
+      <button class="sm danger" onclick="cancelTask('${esc(t.id)}')">取消</button>
+    </div>`;
+  }).join("");
+}
+
+function renderActive(state) {
+  const box = $("activeList");
+  if (!state.active.length) {
+    box.innerHTML = `<div class="empty">当前没有执行中的任务</div>`;
+    return;
+  }
+  box.innerHTML = state.active.map((t) => {
+    const routeNodes = t.route.map((r) => `<span class="node">${esc(r.node)}</span><span class="arrow">→</span>`).join("");
+    const reroute = t.route.length > 1 ? `<span class="pill orange">故障改派</span>` : "";
+    const finish = t.expected_finish != null ? `${t.expected_finish}s` : "—";
+    return `<div class="active-item">
+      <div class="item-title">${esc(t.id)} <span class="pill">${esc(t.skill)}</span>${reroute}
+        <span class="pill green">执行中 @ ${esc(t.agent)}</span></div>
+      <div class="item-sub">开始 ${t.start}s · 预计完成 ${finish} · 截止 ${t.deadline}s · 已计成本 ${t.cost}</div>
+      <div class="route">请求方 <span class="arrow">→</span> Switch <span class="arrow">→</span> ${routeNodes || `<span class="node">${esc(t.agent)}</span>`}</div>
+      <div style="margin-top:6px"><button class="sm danger" onclick="cancelTask('${esc(t.id)}')">取消任务</button></div>
+    </div>`;
+  }).join("");
+}
+
+function renderResults(state) {
+  const box = $("resultList");
+  if (!state.results.length) {
+    box.innerHTML = `<div class="empty">尚无交付结果</div>`;
+    return;
+  }
+  box.innerHTML = state.results.map((r) => {
+    const route = r.route && r.route.length ? r.route.join(" → ") : "—";
+    return `<div class="result-item">
+      <span class="ok">✓</span>
+      <div class="item-main">
+        <div class="item-title">${esc(r.id)} <span class="pill">${esc(r.skill)}</span> <span class="pill green">已完成</span></div>
+        <div class="item-sub">交付时刻 ${r.finish}s · 执行节点 ${esc(r.agent)} · 时延 ${r.latency}s · 路径 ${esc(route)}</div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function renderHistory(state) {
+  const box = $("historyList");
+  if (!state.history.length) {
+    box.innerHTML = `<div class="empty">暂无任务记录</div>`;
+    return;
+  }
+  const label = {done: ["green","完成"], running: ["orange","执行中"], waiting: ["gray","等待"], rejected: ["red","拒绝"], expired: ["red","过期"], cancelled: ["gray","取消"]};
+  box.innerHTML = state.history.slice(0, 12).map((t) => {
+    const [color, txt] = label[t.status] || ["gray", t.status];
+    const route = t.route.length ? t.route.join("→") : "—";
+    return `<div class="result-item">
+      <div class="item-main">
+        <div class="item-title">${esc(t.id)} <span class="pill">${esc(t.skill)}</span> <span class="pill ${color}">${txt}</span></div>
+        <div class="item-sub">到达 ${t.arrival}s · 截止 ${t.deadline}s · 费用 ${t.cost} · 路径 ${esc(route)}</div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function renderLog(state) {
+  const box = $("logList");
+  const entries = [...state.log].reverse();
+  if (!entries.length) { box.innerHTML = `<div class="empty">暂无事件</div>`; return; }
+  const terminal = new Set(["result", "expire", "reject", "cancelled"]);
+  box.innerHTML = entries.map((e) => {
+    const acts = e.actions.map((a) => {
+      if (a[0] === "start") return `start ${a[1]}→${a[2]}`;
+      if (a[0] === "found") return `found [${a[1].join(",")}]`;
+      return `${a[0]} ${a[1] ?? ""}`;
+    }).filter(Boolean).join(" ; ");
+    const hasTerm = e.actions.some((a) => terminal.has(a[0]));
+    return `<div class="log-entry ${hasTerm ? "terminal" : ""} ${e.type === "done" ? "done-type" : ""}">
+      <span class="t">t=${e.time}s</span>
+      <span class="ty">${esc(e.type)}</span>
+      <div class="sum">${esc(e.summary)}${acts ? `<div class="acts">→ ${esc(acts)}</div>` : ""}</div>
+    </div>`;
+  }).join("");
+}
+
+function updateTargetSelect(state) {
+  const sel = $("targetSelect");
+  const current = sel.value;
+  const opts = [`<option value="">不指定（按能力选路）</option>`].concat(
+    state.nodes.map((n) => `<option value="${esc(n.id)}">${esc(n.id)}（${n.online ? "在线" : "离线"}）</option>`)
+  );
+  sel.innerHTML = opts.join("");
+  if ([...sel.options].some((o) => o.value === current)) sel.value = current;
+}
+
+async function toggleNode(id) {
+  try { await api({op: "toggle", id}); } catch (e) { toast(e.message, true); }
+}
+async function cancelTask(id) {
+  try { await api({op: "cancel", id}); } catch (e) { toast(e.message, true); }
+}
+async function advance(dt) {
+  try { await api({op: "advance", dt}); } catch (e) { toast(e.message, true); }
+}
+
+$("nodeForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const f = new FormData(ev.target);
+  try {
+    await api({op: "register", node: {
+      id: f.get("id"), skills: f.get("skills"), capacity: f.get("capacity"),
+      delay: f.get("delay"), cost: f.get("cost"),
+    }});
+    ev.target.elements.id.value = "";
+    ev.target.elements.skills.value = "";
+  } catch (e) { toast(e.message, true); }
+});
+
+$("taskForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const f = new FormData(ev.target);
+  try {
+    await api({op: "request", id: f.get("id"), skill: f.get("skill"),
+      deadline_offset: f.get("deadline_offset"), deps: f.get("deps"),
+      target: f.get("target")});
+    ev.target.elements.id.value = "";
+  } catch (e) { toast(e.message, true); }
+});
+
+$("btnDiscover").addEventListener("click", async () => {
+  const f = new FormData($("taskForm"));
+  try {
+    await api({op: "discover", skill: f.get("skill"), target: f.get("target")});
+  } catch (e) { toast(e.message, true); }
+});
+
+$("modeSelect").addEventListener("change", async (ev) => {
+  try { await api({op: "set_mode", mode: ev.target.value}); } catch (e) { toast(e.message, true); }
+});
+
+$("btnPlus1").addEventListener("click", () => advance(1));
+$("btnPlus5").addEventListener("click", () => advance(5));
+$("btnAdvance").addEventListener("click", () => {
+  const v = parseInt($("dtInput").value, 10);
+  if (!Number.isFinite(v) || v <= 0) { toast("步长必须为正整数", true); return; }
+  advance(v);
+});
+$("btnReset").addEventListener("click", async () => {
+  stopAuto();
+  try { await api({op: "reset", preset: true, mode: $("modeSelect").value}); } catch (e) { toast(e.message, true); }
+});
+$("btnDemo").addEventListener("click", async () => {
+  try { await api({op: "demo_tasks"}); } catch (e) { toast(e.message, true); }
+});
+
+function stopAuto() {
+  if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+  $("btnAuto").textContent = "▶ 自动运行";
+  $("btnAuto").classList.add("green");
+}
+$("btnAuto").addEventListener("click", () => {
+  if (autoTimer) { stopAuto(); return; }
+  $("btnAuto").textContent = "⏸ 暂停";
+  $("btnAuto").classList.remove("green");
+  autoTimer = setInterval(async () => {
+    if (busy) return;
+    try { await api({op: "advance", dt: 1}); } catch (e) { toast(e.message, true); stopAuto(); }
+  }, 850);
+});
+
+async function init() {
+  try {
+    const res = await fetch("/api/state");
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || "加载失败");
+    const sel = $("modeSelect");
+    sel.innerHTML = data.state.modes.map((m) => `<option value="${m}">${m}</option>`).join("");
+    applyState(data.state);
+  } catch (e) {
+    toast("加载状态失败：" + e.message, true);
+  }
+}
+window.toggleNode = toggleNode;
+window.cancelTask = cancelTask;
+init();
+</script>
+</body>
+</html>

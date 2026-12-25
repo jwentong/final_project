@@ -1,0 +1,1865 @@
+{
+  "params": {
+    "purpose": "故障节点比例与完成率；固定业务请求，在 t=40 秒将选定节点永久下线",
+    "nodes": 20,
+    "tasks": 600,
+    "rate": 5.0,
+    "failure_time": 40,
+    "fractions": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7
+    ],
+    "seeds": [
+      2026,
+      21,
+      42
+    ]
+  },
+  "points": [
+    {
+      "fraction": 0.0,
+      "offline_count": 0,
+      "offline_nodes": [],
+      "by_mode": {
+        "random": {
+          "rate": 0.9700000000000001,
+          "latency": 0.221614664367786,
+          "cost": 5.930450881147485,
+          "fairness": 0.8740870551030824,
+          "blocked": 0.0,
+          "utilization": 0.4753091069953012,
+          "avg_service_latency": 6.268365299850543,
+          "P": 0.8468528851755154
+        },
+        "round_robin": {
+          "rate": 0.9705555555555555,
+          "latency": 0.22230212275984354,
+          "cost": 5.905000954551178,
+          "fairness": 0.8716397615050203,
+          "blocked": 0.0,
+          "utilization": 0.46943419673972997,
+          "avg_service_latency": 6.2929659868366725,
+          "P": 0.8475022499099548
+        },
+        "least_load": {
+          "rate": 0.9700000000000001,
+          "latency": 0.19120942202778168,
+          "cost": 5.740115402246471,
+          "fairness": 0.9005385294244537,
+          "blocked": 0.0,
+          "utilization": 0.3978375431875852,
+          "avg_service_latency": 5.374399268174261,
+          "P": 0.8632473592284926
+        },
+        "custom": {
+          "rate": 0.9722222222222222,
+          "latency": 0.18263315910283318,
+          "cost": 5.731717171717172,
+          "fairness": 0.9985461543595785,
+          "blocked": 0.0,
+          "utilization": 0.3900119140099088,
+          "avg_service_latency": 5.424545454545455,
+          "P": 0.8815001139128412
+        }
+      },
+      "samples": {
+        "random": [
+          {
+            "rate": 0.9133333333333333,
+            "latency": 0.33770307181681913,
+            "cost": 7.640510948905109,
+            "fairness": 0.9026585627091004,
+            "blocked": 0.0,
+            "throughput": 3.8055555555555554,
+            "utilization": 0.48075810185185186,
+            "avg_service_latency": 9.447080291970803,
+            "success_count": 548,
+            "seed": 2026
+          },
+          {
+            "rate": 0.9966666666666667,
+            "latency": 0.191049029763217,
+            "cost": 4.752508361204013,
+            "fairness": 0.8610051777080189,
+            "blocked": 0.0,
+            "throughput": 4.635658914728682,
+            "utilization": 0.4573643410852713,
+            "avg_service_latency": 5.404682274247492,
+            "success_count": 598,
+            "seed": 21
+          },
+          {
+            "rate": 1.0,
+            "latency": 0.1360918915233219,
+            "cost": 5.398333333333333,
+            "fairness": 0.8585974248921276,
+            "blocked": 0.0,
+            "throughput": 4.878048780487805,
+            "utilization": 0.4878048780487805,
+            "avg_service_latency": 3.953333333333333,
+            "success_count": 600,
+            "seed": 42
+          }
+        ],
+        "round_robin": [
+          {
+            "rate": 0.9133333333333333,
+            "latency": 0.3401651788048389,
+            "cost": 7.658759124087592,
+            "fairness": 0.9071982880173101,
+            "blocked": 0.0,
+            "throughput": 3.779310344827586,
+            "utilization": 0.4764367816091954,
+            "avg_service_latency": 9.478102189781023,
+            "success_count": 548,
+            "seed": 2026
+          },
+          {
+            "rate": 0.9983333333333333,
+            "latency": 0.19038947949221152,
+            "cost": 4.746243739565943,
+            "fairness": 0.8517664027082763,
+            "blocked": 0.0,
+            "throughput": 4.6434108527131785,
+            "utilization": 0.46116983791402394,
+            "avg_service_latency": 5.477462437395659,
+            "success_count": 599,
+            "seed": 21
+          },
+          {
+            "rate": 1.0,
+            "latency": 0.13635170998248025,
+            "cost": 5.31,
+            "fairness": 0.8559545937894744,
+            "blocked": 0.0,
+            "throughput": 4.761904761904762,
+            "utilization": 0.4706959706959707,
+            "avg_service_latency": 3.9233333333333333,
+            "success_count": 600,
+            "seed": 42
+          }
+        ],
+        "least_load": [
+          {
+            "rate": 0.9133333333333333,
+            "latency": 0.31352901277908435,
+            "cost": 7.427007299270073,
+            "fairness": 0.9471661131321246,
+            "blocked": 0.0,
+            "throughput": 3.779310344827586,
+            "utilization": 0.417816091954023,
+            "avg_service_latency": 8.625912408759124,
+            "success_count": 548,
+            "seed": 2026
+          },
+          {
+            "rate": 0.9966666666666667,
+            "latency": 0.14670346155075,
+            "cost": 4.501672240802676,
+            "fairness": 0.9203834572992197,
+            "blocked": 0.0,
+            "throughput": 4.784,
+            "utilization": 0.36669090909090907,
+            "avg_service_latency": 4.18561872909699,
+            "success_count": 598,
+            "seed": 21
+          },
+          {
+            "rate": 1.0,
+            "latency": 0.11339579175351067,
+            "cost": 5.291666666666667,
+            "fairness": 0.8340660178420165,
+            "blocked": 0.0,
+            "throughput": 4.878048780487805,
+            "utilization": 0.4090056285178236,
+            "avg_service_latency": 3.3116666666666665,
+            "success_count": 600,
+            "seed": 42
+          }
+        ],
+        "custom": [
+          {
+            "rate": 0.9166666666666666,
+            "latency": 0.30734913448088036,
+            "cost": 7.441818181818181,
+            "fairness": 0.9991396944094921,
+            "blocked": 0.0,
+            "throughput": 3.793103448275862,
+            "utilization": 0.4081896551724138,
+            "avg_service_latency": 8.843636363636364,
+            "success_count": 550,
+            "seed": 2026
+          },
+          {
+            "rate": 1.0,
+            "latency": 0.13320483960966556,
+            "cost": 4.568333333333333,
+            "fairness": 0.9976344200107027,
+            "blocked": 0.0,
+            "throughput": 4.580152671755725,
+            "utilization": 0.3425399028452464,
+            "avg_service_latency": 4.1433333333333335,
+            "success_count": 600,
+            "seed": 21
+          },
+          {
+            "rate": 1.0,
+            "latency": 0.10734550321795364,
+            "cost": 5.185,
+            "fairness": 0.9988643486585407,
+            "blocked": 0.0,
+            "throughput": 5.042016806722689,
+            "utilization": 0.4193061840120664,
+            "avg_service_latency": 3.2866666666666666,
+            "success_count": 600,
+            "seed": 42
+          }
+        ]
+      }
+    },
+    {
+      "fraction": 0.1,
+      "offline_count": 2,
+      "offline_nodes": [
+        {
+          "id": "A16",
+          "time": 40
+        },
+        {
+          "id": "A2",
+          "time": 40
+        }
+      ],
+      "by_mode": {
+        "random": {
+          "rate": 0.9622222222222222,
+          "latency": 0.22030922556254118,
+          "cost": 5.839511499199308,
+          "fairness": 0.884620014233824,
+          "blocked": 0.0,
+          "utilization": 0.4711885885876888,
+          "avg_service_latency": 6.162299735536673,
+          "P": 0.8453365002697034
+        },
+        "round_robin": {
+          "rate": 0.9644444444444445,
+          "latency": 0.22211412555679802,
+          "cost": 5.81486255283739,
+          "fairness": 0.8704877590857865,
+          "blocked": 0.0,
+          "utilization": 0.47809753746611733,
+          "avg_service_latency": 6.230672800415341,
+          "P": 0.8449303121515944
+        },
+        "least_load": {
+          "rate": 0.9638888888888889,
+          "latency": 0.19752425933789805,
+          "cost": 5.735172102746794,
+          "fairness": 0.8960767129033149,
+          "blocked": 0.0,
+          "utilization": 0.41503643710289584,
+          "avg_service_latency": 5.429956611008348,
+          "P": 0.8562202866721288
+        },
+        "custom": {
+          "rate": 0.9655555555555555,
+          "latency": 0.1888675866338978,
+          "cost": 5.700369681949607,
+          "fairness": 0.9911763621554712,
+          "blocked": 0.0,
+          "utilization": 0.39816716041671424,
+          "avg_service_latency": 5.466292854192482,
+          "P": 0.8745177724281192
+        }
+      },
+      "samples": {
+        "random": [
+          {
+            "rate": 0.895,
+            "latency": 0.3406543772369683,
+            "cost": 7.506517690875233,
+            "fairness": 0.9130402732223926,
+            "blocked": 0.0,
+            "throughput": 3.5098039215686274,
+            "utilization": 0.45758961498746126,
+            "avg_service_latency": 9.256983240223464,
+            "success_count": 537,
+            "seed": 2026
+          },
+          {
+            "rate": 0.9916666666666667,
+            "latency": 0.1893894448345403,
+            "cost": 4.842016806722689,
+            "fairness": 0.8720764018314352,
+            "blocked": 0.0,
+            "throughput": 4.541984732824427,
+            "utilization": 0.4602962962962963,
+            "avg_service_latency": 5.389915966386555,
+            "success_count": 595,
+            "seed": 21
+          },
+          {
+            "rate": 1.0,
+            "latency": 0.13088385461611496,
+            "cost": 5.17,
+            "fairness": 0.8687433676476441,
+            "blocked": 0.0,
+            "throughput": 4.761904761904762,
+            "utilization": 0.4956798544793088,
+            "avg_service_latency": 3.84,
+            "success_count": 600,
+            "seed": 42
+          }
+        ],
+        "round_robin": [
+          {
+            "rate": 0.895,
+            "latency": 0.34931017108770523,
+            "cost": 7.4748603351955305,
+            "fairness": 0.9036081380390449,
+            "blocked": 0.0,
+            "throughput": 3.5328947368421053,
+            "utilization": 0.47060570071258906,
+            "avg_service_latency": 9.424581005586592,
+            "success_count": 537,
+            "seed": 2026
+          },
+          {
+            "rate": 0.9983333333333333,
+            "latency": 0.18868676881603866,
+            "cost": 4.836393989983305,
+            "fairness": 0.8526922473202478,
+            "blocked": 0.0,
+            "throughput": 4.6434108527131785,
+            "utilization": 0.472781954887218,
+            "avg_service_latency": 5.462437395659433,
+            "success_count": 599,
+            "seed": 21
+          },
+          {
+            "rate": 1.0,
+            "latency": 0.12834543676665022,
+            "cost": 5.133333333333334,
+            "fairness": 0.8551628918980667,
+            "blocked": 0.0,
+            "throughput": 4.761904761904762,
+            "utilization": 0.4909049567985448,
+            "avg_service_latency": 3.805,
+            "success_count": 600,
+            "seed": 42
+          }
+        ],
+        "least_load": [
+          {
+            "rate": 0.895,
+            "latency": 0.32182078449934864,
+            "cost": 7.348230912476723,
+            "fairness": 0.9476904267823565,
+            "blocked": 0.0,
+            "throughput": 3.6283783783783785,
+            "utilization": 0.4195612431444241,
+            "avg_service_latency": 8.491620111731844,
+            "success_count": 537,
+            "seed": 2026
+          },
+          {
+            "rate": 0.9966666666666667,
+            "latency": 0.15685029734638117,
+            "cost": 4.68561872909699,
+            "fairness": 0.9290197432665513,
+            "blocked": 0.0,
+            "throughput": 4.708661417322834,
+            "utilization": 0.3887022900763359,
+            "avg_service_latency": 4.474916387959866,
+            "success_count": 598,
+            "seed": 21
+          },
+          {
+            "rate": 1.0,
+            "latency": 0.11390169616796432,
+            "cost": 5.171666666666667,
+            "fairness": 0.8115199686610369,
+            "blocked": 0.0,
+            "throughput": 4.878048780487805,
+            "utilization": 0.4368457780879274,
+            "avg_service_latency": 3.3233333333333333,
+            "success_count": 600,
+            "seed": 42
+          }
+        ],
+        "custom": [
+          {
+            "rate": 0.8966666666666666,
+            "latency": 0.31675240640165647,
+            "cost": 7.349442379182156,
+            "fairness": 0.9991833203787908,
+            "blocked": 0.0,
+            "throughput": 3.4935064935064934,
+            "utilization": 0.39519202579888596,
+            "avg_service_latency": 8.74721189591078,
+            "success_count": 538,
+            "seed": 2026
+          },
+          {
+            "rate": 1.0,
+            "latency": 0.1434461928697082,
+            "cost": 4.743333333333333,
+            "fairness": 0.9896309496687519,
+            "blocked": 0.0,
+            "throughput": 4.615384615384615,
+            "utilization": 0.3782089552238806,
+            "avg_service_latency": 4.4366666666666665,
+            "success_count": 600,
+            "seed": 21
+          },
+          {
+            "rate": 1.0,
+            "latency": 0.10640416063032869,
+            "cost": 5.008333333333334,
+            "fairness": 0.9847148164188709,
+            "blocked": 0.0,
+            "throughput": 4.761904761904762,
+            "utilization": 0.4211005002273761,
+            "avg_service_latency": 3.215,
+            "success_count": 600,
+            "seed": 42
+          }
+        ]
+      }
+    },
+    {
+      "fraction": 0.2,
+      "offline_count": 4,
+      "offline_nodes": [
+        {
+          "id": "A1",
+          "time": 40
+        },
+        {
+          "id": "A10",
+          "time": 40
+        },
+        {
+          "id": "A16",
+          "time": 40
+        },
+        {
+          "id": "A2",
+          "time": 40
+        }
+      ],
+      "by_mode": {
+        "random": {
+          "rate": 0.945,
+          "latency": 0.24041838301784693,
+          "cost": 5.8490212966278134,
+          "fairness": 0.8796027588537106,
+          "blocked": 0.0,
+          "utilization": 0.4879417288289572,
+          "avg_service_latency": 6.326335216347747,
+          "P": 0.8271999543524208
+        },
+        "round_robin": {
+          "rate": 0.943888888888889,
+          "latency": 0.24060502185376512,
+          "cost": 5.834069672179633,
+          "fairness": 0.8762806713975501,
+          "blocked": 0.0,
+          "utilization": 0.4932787616835422,
+          "avg_service_latency": 6.327628078861442,
+          "P": 0.8264011509824957
+        },
+        "least_load": {
+          "rate": 0.9455555555555556,
+          "latency": 0.21700980764165234,
+          "cost": 5.693835544656145,
+          "fairness": 0.8992961153816849,
+          "blocked": 0.0,
+          "utilization": 0.4245305496943675,
+          "avg_service_latency": 5.5693074681925845,
+          "P": 0.8399822117167339
+        },
+        "custom": {
+          "rate": 0.9472222222222223,
+          "latency": 0.20968648185667815,
+          "cost": 5.699375629450066,
+          "fairness": 0.9837754474954338,
+          "blocked": 0.0,
+          "utilization": 0.4162595468487687,
+          "avg_service_latency": 5.626642791479296,
+          "P": 0.855126085508143
+        }
+      },
+      "samples": {
+        "random": [
+          {
+            "rate": 0.855,
+            "latency": 0.3638935436299704,
+            "cost": 7.3879142300194935,
+            "fairness": 0.9073988162887077,
+            "blocked": 0.0,
+            "throughput": 3.1666666666666665,
+            "utilization": 0.43296735047674084,
+            "avg_service_latency": 8.797270955165692,
+            "success_count": 513,
+            "seed": 2026
+          },
+          {
+            "rate": 0.98,
+            "latency": 0.21846072028480895,
+            "cost": 5.040816326530612,
+            "fairness": 0.862183878369353,
+            "blocked": 0.0,
+            "throughput": 4.388059701492537,
+            "utilization": 0.46376360808709177,
+            "avg_service_latency": 6.086734693877551,
+            "success_count": 588,
+            "seed": 21
+          },
+          {
+            "rate": 1.0,
+            "latency": 0.1389008851387615,
+            "cost": 5.118333333333333,
+            "fairness": 0.8692255819030713,
+            "blocked": 0.0,
+            "throughput": 4.761904761904762,
+            "utilization": 0.567094227923039,
+            "avg_service_latency": 4.095,
+            "success_count": 600,
+            "seed": 42
+          }
+        ],
+        "round_robin": [
+          {
+            "rate": 0.8533333333333334,
+            "latency": 0.361843633099992,
+            "cost": 7.392578125,
+            "fairness": 0.911209684904426,
+            "blocked": 0.0,
+            "throughput": 3.1604938271604937,
+            "utilization": 0.4316671482230569,
+            "avg_service_latency": 8.681640625,
+            "success_count": 512,
+            "seed": 2026
+          },
+          {
+            "rate": 0.9783333333333334,
+            "latency": 0.2198895630891036,
+            "cost": 4.982964224872232,
+            "fairness": 0.8459417119495802,
+            "blocked": 0.0,
+            "throughput": 4.480916030534351,
+            "utilization": 0.4840349483717236,
+            "avg_service_latency": 6.211243611584327,
+            "success_count": 587,
+            "seed": 21
+          },
+          {
+            "rate": 1.0,
+            "latency": 0.1400818693721997,
+            "cost": 5.126666666666667,
+            "fairness": 0.8716906173386441,
+            "blocked": 0.0,
+            "throughput": 4.761904761904762,
+            "utilization": 0.5641341884558461,
+            "avg_service_latency": 4.09,
+            "success_count": 600,
+            "seed": 42
+          }
+        ],
+        "least_load": [
+          {
+            "rate": 0.855,
+            "latency": 0.34359075105733744,
+            "cost": 7.220272904483431,
+            "fairness": 0.9443820720389813,
+            "blocked": 0.0,
+            "throughput": 3.1666666666666665,
+            "utilization": 0.3792256573244727,
+            "avg_service_latency": 7.916179337231969,
+            "success_count": 513,
+            "seed": 2026
+          },
+          {
+            "rate": 0.9816666666666667,
+            "latency": 0.17901605937574838,
+            "cost": 4.794567062818336,
+            "fairness": 0.9200443488000449,
+            "blocked": 0.0,
+            "throughput": 4.330882352941177,
+            "utilization": 0.379601226993865,
+            "avg_service_latency": 5.095076400679117,
+            "success_count": 589,
+            "seed": 21
+          },
+          {
+            "rate": 1.0,
+            "latency": 0.12842261249187117,
+            "cost": 5.066666666666666,
+            "fairness": 0.8334619253060284,
+            "blocked": 0.0,
+            "throughput": 4.838709677419355,
+            "utilization": 0.5147647647647647,
+            "avg_service_latency": 3.6966666666666668,
+            "success_count": 600,
+            "seed": 42
+          }
+        ],
+        "custom": [
+          {
+            "rate": 0.8533333333333334,
+            "latency": 0.33364362564700345,
+            "cost": 7.236328125,
+            "fairness": 0.9984062732038502,
+            "blocked": 0.0,
+            "throughput": 3.1604938271604937,
+            "utilization": 0.3709910430511413,
+            "avg_service_latency": 7.912109375,
+            "success_count": 512,
+            "seed": 2026
+          },
+          {
+            "rate": 0.9883333333333333,
+            "latency": 0.17564010838490446,
+            "cost": 4.8684654300168635,
+            "fairness": 0.9804162877840661,
+            "blocked": 0.0,
+            "throughput": 4.360294117647059,
+            "utilization": 0.37852760736196317,
+            "avg_service_latency": 5.3844856661045535,
+            "success_count": 593,
+            "seed": 21
+          },
+          {
+            "rate": 1.0,
+            "latency": 0.11977571153812656,
+            "cost": 4.993333333333333,
+            "fairness": 0.9725037814983851,
+            "blocked": 0.0,
+            "throughput": 4.761904761904762,
+            "utilization": 0.49925999013320177,
+            "avg_service_latency": 3.5833333333333335,
+            "success_count": 600,
+            "seed": 42
+          }
+        ]
+      }
+    },
+    {
+      "fraction": 0.3,
+      "offline_count": 6,
+      "offline_nodes": [
+        {
+          "id": "A0",
+          "time": 40
+        },
+        {
+          "id": "A1",
+          "time": 40
+        },
+        {
+          "id": "A10",
+          "time": 40
+        },
+        {
+          "id": "A13",
+          "time": 40
+        },
+        {
+          "id": "A16",
+          "time": 40
+        },
+        {
+          "id": "A2",
+          "time": 40
+        }
+      ],
+      "by_mode": {
+        "random": {
+          "rate": 0.9411111111111111,
+          "latency": 0.25098304536721133,
+          "cost": 5.776511175770931,
+          "fairness": 0.8831323131100618,
+          "blocked": 0.0,
+          "utilization": 0.4931858932724921,
+          "avg_service_latency": 6.7026984890823895,
+          "P": 0.8250447906520918
+        },
+        "round_robin": {
+          "rate": 0.9411111111111111,
+          "latency": 0.2505226357076497,
+          "cost": 5.723395058148252,
+          "fairness": 0.87745345905711,
+          "blocked": 0.0,
+          "utilization": 0.49723418606441977,
+          "avg_service_latency": 6.670909979985365,
+          "P": 0.8253869151566455
+        },
+        "least_load": {
+          "rate": 0.9416666666666668,
+          "latency": 0.22542004676665417,
+          "cost": 5.633499085230814,
+          "fairness": 0.9019586372562935,
+          "blocked": 0.0,
+          "utilization": 0.42349493382578224,
+          "avg_service_latency": 5.917448025781688,
+          "P": 0.837376101888347
+        },
+        "custom": {
+          "rate": 0.9461111111111111,
+          "latency": 0.22444516765318548,
+          "cost": 5.70035716253899,
+          "fairness": 0.9857493331248733,
+          "blocked": 0.0,
+          "utilization": 0.4284871843841413,
+          "avg_service_latency": 6.167128040648525,
+          "P": 0.8506276757112418
+        }
+      },
+      "samples": {
+        "random": [
+          {
+            "rate": 0.845,
+            "latency": 0.3834237786865204,
+            "cost": 7.374753451676528,
+            "fairness": 0.898378057214577,
+            "blocked": 0.0,
+            "throughput": 3.1296296296296298,
+            "utilization": 0.4446308724832215,
+            "avg_service_latency": 9.532544378698224,
+            "success_count": 507,
+            "seed": 2026
+          },
+          {
+            "rate": 0.98,
+            "latency": 0.20574073645077742,
+            "cost": 4.719387755102041,
+            "fairness": 0.8672523007439839,
+            "blocked": 0.0,
+            "throughput": 4.388059701492537,
+            "utilization": 0.4721476510067114,
+            "avg_service_latency": 5.795918367346939,
+            "success_count": 588,
+            "seed": 21
+          },
+          {
+            "rate": 0.9983333333333333,
+            "latency": 0.1637846209643362,
+            "cost": 5.235392320534224,
+            "fairness": 0.8837665813716249,
+            "blocked": 0.0,
+            "throughput": 4.437037037037037,
+            "utilization": 0.5627791563275434,
+            "avg_service_latency": 4.779632721202003,
+            "success_count": 599,
+            "seed": 42
+          }
+        ],
+        "round_robin": [
+          {
+            "rate": 0.8433333333333334,
+            "latency": 0.3880980481016208,
+            "cost": 7.280632411067193,
+            "fairness": 0.9070741194030771,
+            "blocked": 0.0,
+            "throughput": 3.123456790123457,
+            "utilization": 0.4428004881025015,
+            "avg_service_latency": 9.40513833992095,
+            "success_count": 506,
+            "seed": 2026
+          },
+          {
+            "rate": 0.9816666666666667,
+            "latency": 0.20546367289118375,
+            "cost": 4.684210526315789,
+            "fairness": 0.8562369674854112,
+            "blocked": 0.0,
+            "throughput": 4.4961832061068705,
+            "utilization": 0.48835616438356166,
+            "avg_service_latency": 5.894736842105263,
+            "success_count": 589,
+            "seed": 21
+          },
+          {
+            "rate": 0.9983333333333333,
+            "latency": 0.15800618613014458,
+            "cost": 5.205342237061769,
+            "fairness": 0.8690492902828417,
+            "blocked": 0.0,
+            "throughput": 4.437037037037037,
+            "utilization": 0.560545905707196,
+            "avg_service_latency": 4.712854757929883,
+            "success_count": 599,
+            "seed": 42
+          }
+        ],
+        "least_load": [
+          {
+            "rate": 0.845,
+            "latency": 0.3623116454859183,
+            "cost": 7.1420118343195265,
+            "fairness": 0.9436627957504882,
+            "blocked": 0.0,
+            "throughput": 3.1296296296296298,
+            "utilization": 0.386973764490543,
+            "avg_service_latency": 8.585798816568047,
+            "success_count": 507,
+            "seed": 2026
+          },
+          {
+            "rate": 0.9816666666666667,
+            "latency": 0.17094862195084848,
+            "cost": 4.633276740237691,
+            "fairness": 0.915224185176171,
+            "blocked": 0.0,
+            "throughput": 4.330882352941177,
+            "utilization": 0.3884105960264901,
+            "avg_service_latency": 4.8760611205432935,
+            "success_count": 589,
+            "seed": 21
+          },
+          {
+            "rate": 0.9983333333333333,
+            "latency": 0.14299987286319568,
+            "cost": 5.125208681135225,
+            "fairness": 0.8469889308422214,
+            "blocked": 0.0,
+            "throughput": 4.372262773722627,
+            "utilization": 0.4951004409603136,
+            "avg_service_latency": 4.290484140233723,
+            "success_count": 599,
+            "seed": 42
+          }
+        ],
+        "custom": [
+          {
+            "rate": 0.85,
+            "latency": 0.3592850650014352,
+            "cost": 7.176470588235294,
+            "fairness": 0.9993791848239681,
+            "blocked": 0.0,
+            "throughput": 3.1481481481481484,
+            "utilization": 0.38392312385600974,
+            "avg_service_latency": 8.852941176470589,
+            "success_count": 510,
+            "seed": 2026
+          },
+          {
+            "rate": 0.9883333333333333,
+            "latency": 0.17264607329698872,
+            "cost": 4.822934232715008,
+            "fairness": 0.9840710382402668,
+            "blocked": 0.0,
+            "throughput": 4.360294117647059,
+            "utilization": 0.39983443708609273,
+            "avg_service_latency": 5.295109612141653,
+            "success_count": 593,
+            "seed": 21
+          },
+          {
+            "rate": 1.0,
+            "latency": 0.14140436466113251,
+            "cost": 5.101666666666667,
+            "fairness": 0.9737977763103853,
+            "blocked": 0.0,
+            "throughput": 4.3478260869565215,
+            "utilization": 0.5017039922103214,
+            "avg_service_latency": 4.3533333333333335,
+            "success_count": 600,
+            "seed": 42
+          }
+        ]
+      }
+    },
+    {
+      "fraction": 0.4,
+      "offline_count": 8,
+      "offline_nodes": [
+        {
+          "id": "A0",
+          "time": 40
+        },
+        {
+          "id": "A1",
+          "time": 40
+        },
+        {
+          "id": "A10",
+          "time": 40
+        },
+        {
+          "id": "A13",
+          "time": 40
+        },
+        {
+          "id": "A16",
+          "time": 40
+        },
+        {
+          "id": "A2",
+          "time": 40
+        },
+        {
+          "id": "A4",
+          "time": 40
+        },
+        {
+          "id": "A9",
+          "time": 40
+        }
+      ],
+      "by_mode": {
+        "random": {
+          "rate": 0.9405555555555556,
+          "latency": 0.25012829432815264,
+          "cost": 5.692416225090699,
+          "fairness": 0.8855836595792125,
+          "blocked": 0.0,
+          "utilization": 0.5056012789369525,
+          "avg_service_latency": 6.744256545135696,
+          "P": 0.827125678902822
+        },
+        "round_robin": {
+          "rate": 0.9394444444444444,
+          "latency": 0.24888348930795154,
+          "cost": 5.681162719389568,
+          "fairness": 0.8794272815730512,
+          "blocked": 0.0,
+          "utilization": 0.5119287911786854,
+          "avg_service_latency": 6.669643760735867,
+          "P": 0.8260654904062975
+        },
+        "least_load": {
+          "rate": 0.9411111111111111,
+          "latency": 0.23147517994613165,
+          "cost": 5.589778027972915,
+          "fairness": 0.8779883392286495,
+          "blocked": 0.0,
+          "utilization": 0.45233380956688546,
+          "avg_service_latency": 6.105440747458528,
+          "P": 0.833507162999766
+        },
+        "custom": {
+          "rate": 0.9444444444444445,
+          "latency": 0.2298187253190683,
+          "cost": 5.627196599511177,
+          "fairness": 0.9761851244481411,
+          "blocked": 0.0,
+          "utilization": 0.4552177917060063,
+          "avg_service_latency": 6.310502047394631,
+          "P": 0.8481970538704598
+        }
+      },
+      "samples": {
+        "random": [
+          {
+            "rate": 0.845,
+            "latency": 0.37988084099391584,
+            "cost": 7.216962524654832,
+            "fairness": 0.9068537277365397,
+            "blocked": 0.0,
+            "throughput": 3.1296296296296298,
+            "utilization": 0.48385469223007066,
+            "avg_service_latency": 9.455621301775148,
+            "success_count": 507,
+            "seed": 2026
+          },
+          {
+            "rate": 0.9816666666666667,
+            "latency": 0.19795887683685692,
+            "cost": 4.573853989813243,
+            "fairness": 0.8761064633672223,
+            "blocked": 0.0,
+            "throughput": 4.395522388059701,
+            "utilization": 0.47944172010562053,
+            "avg_service_latency": 5.619694397283531,
+            "success_count": 589,
+            "seed": 21
+          },
+          {
+            "rate": 0.995,
+            "latency": 0.17254516515368512,
+            "cost": 5.28643216080402,
+            "fairness": 0.8737907876338753,
+            "blocked": 0.0,
+            "throughput": 4.204225352112676,
+            "utilization": 0.5535074244751664,
+            "avg_service_latency": 5.157453936348409,
+            "success_count": 597,
+            "seed": 42
+          }
+        ],
+        "round_robin": [
+          {
+            "rate": 0.8433333333333334,
+            "latency": 0.3846598273982259,
+            "cost": 7.2272727272727275,
+            "fairness": 0.9135754200919578,
+            "blocked": 0.0,
+            "throughput": 3.123456790123457,
+            "utilization": 0.48368651194080053,
+            "avg_service_latency": 9.365612648221344,
+            "success_count": 506,
+            "seed": 2026
+          },
+          {
+            "rate": 0.98,
+            "latency": 0.19645171947865928,
+            "cost": 4.586734693877551,
+            "fairness": 0.8647721426284949,
+            "blocked": 0.0,
+            "throughput": 4.488549618320611,
+            "utilization": 0.49567557178550836,
+            "avg_service_latency": 5.673469387755102,
+            "success_count": 588,
+            "seed": 21
+          },
+          {
+            "rate": 0.995,
+            "latency": 0.16553892104696938,
+            "cost": 5.2294807370184255,
+            "fairness": 0.8599342819987005,
+            "blocked": 0.0,
+            "throughput": 4.294964028776978,
+            "utilization": 0.5564242898097472,
+            "avg_service_latency": 4.969849246231155,
+            "success_count": 597,
+            "seed": 42
+          }
+        ],
+        "least_load": [
+          {
+            "rate": 0.845,
+            "latency": 0.3616311597055342,
+            "cost": 7.055226824457594,
+            "fairness": 0.9017105296987381,
+            "blocked": 0.0,
+            "throughput": 3.1296296296296298,
+            "utilization": 0.42650521358896737,
+            "avg_service_latency": 8.583826429980276,
+            "success_count": 507,
+            "seed": 2026
+          },
+          {
+            "rate": 0.9833333333333333,
+            "latency": 0.17088060311778291,
+            "cost": 4.47457627118644,
+            "fairness": 0.903894215888687,
+            "blocked": 0.0,
+            "throughput": 4.338235294117647,
+            "utilization": 0.41002235469448584,
+            "avg_service_latency": 4.9,
+            "success_count": 590,
+            "seed": 21
+          },
+          {
+            "rate": 0.995,
+            "latency": 0.16191377701507784,
+            "cost": 5.239530988274707,
+            "fairness": 0.8283602720985236,
+            "blocked": 0.0,
+            "throughput": 4.23404255319149,
+            "utilization": 0.5204738604172032,
+            "avg_service_latency": 4.83249581239531,
+            "success_count": 597,
+            "seed": 42
+          }
+        ],
+        "custom": [
+          {
+            "rate": 0.85,
+            "latency": 0.3595626288010247,
+            "cost": 7.011764705882353,
+            "fairness": 0.9963832572367208,
+            "blocked": 0.0,
+            "throughput": 3.1481481481481484,
+            "utilization": 0.422468886646485,
+            "avg_service_latency": 8.843137254901961,
+            "success_count": 510,
+            "seed": 2026
+          },
+          {
+            "rate": 0.9866666666666667,
+            "latency": 0.17372253340775767,
+            "cost": 4.6925675675675675,
+            "fairness": 0.9818293538195647,
+            "blocked": 0.0,
+            "throughput": 4.352941176470588,
+            "utilization": 0.4206408345752608,
+            "avg_service_latency": 5.3074324324324325,
+            "success_count": 592,
+            "seed": 21
+          },
+          {
+            "rate": 0.9966666666666667,
+            "latency": 0.15617101374842246,
+            "cost": 5.177257525083612,
+            "fairness": 0.9503427622881379,
+            "blocked": 0.0,
+            "throughput": 4.302158273381295,
+            "utilization": 0.5225436538962731,
+            "avg_service_latency": 4.780936454849498,
+            "success_count": 598,
+            "seed": 42
+          }
+        ]
+      }
+    },
+    {
+      "fraction": 0.5,
+      "offline_count": 10,
+      "offline_nodes": [
+        {
+          "id": "A0",
+          "time": 40
+        },
+        {
+          "id": "A1",
+          "time": 40
+        },
+        {
+          "id": "A10",
+          "time": 40
+        },
+        {
+          "id": "A13",
+          "time": 40
+        },
+        {
+          "id": "A15",
+          "time": 40
+        },
+        {
+          "id": "A16",
+          "time": 40
+        },
+        {
+          "id": "A2",
+          "time": 40
+        },
+        {
+          "id": "A4",
+          "time": 40
+        },
+        {
+          "id": "A6",
+          "time": 40
+        },
+        {
+          "id": "A9",
+          "time": 40
+        }
+      ],
+      "by_mode": {
+        "random": {
+          "rate": 0.8955555555555555,
+          "latency": 0.2972341310490971,
+          "cost": 5.549918846585513,
+          "fairness": 0.8845253536931588,
+          "blocked": 0.0,
+          "utilization": 0.4869123499788765,
+          "avg_service_latency": 7.271505654838989,
+          "P": 0.7917993942865292
+        },
+        "round_robin": {
+          "rate": 0.8961111111111112,
+          "latency": 0.292895722198711,
+          "cost": 5.5408728363952235,
+          "fairness": 0.8782728079703913,
+          "blocked": 0.0,
+          "utilization": 0.4826563805442366,
+          "avg_service_latency": 7.170294941837231,
+          "P": 0.7928364293599989
+        },
+        "least_load": {
+          "rate": 0.8983333333333334,
+          "latency": 0.27622612254658924,
+          "cost": 5.450749880587449,
+          "fairness": 0.8653624253904821,
+          "blocked": 0.0,
+          "utilization": 0.43444150299686163,
+          "avg_service_latency": 6.580675745475495,
+          "P": 0.7983934567655724
+        },
+        "custom": {
+          "rate": 0.9,
+          "latency": 0.2732691249991943,
+          "cost": 5.4841001292502085,
+          "fairness": 0.9609859832810921,
+          "blocked": 0.0,
+          "utilization": 0.43557339224596564,
+          "avg_service_latency": 6.8012745772927525,
+          "P": 0.8110576476957675
+        }
+      },
+      "samples": {
+        "random": [
+          {
+            "rate": 0.78,
+            "latency": 0.43053678138628676,
+            "cost": 7.42948717948718,
+            "fairness": 0.9050995091913225,
+            "blocked": 0.0,
+            "throughput": 2.888888888888889,
+            "utilization": 0.46372297544888236,
+            "avg_service_latency": 9.741452991452991,
+            "success_count": 468,
+            "seed": 2026
+          },
+          {
+            "rate": 0.9166666666666666,
+            "latency": 0.2554798035886023,
+            "cost": 4.087272727272727,
+            "fairness": 0.8720472348818576,
+            "blocked": 0.0,
+            "throughput": 3.481012658227848,
+            "utilization": 0.4578488372093023,
+            "avg_service_latency": 6.054545454545455,
+            "success_count": 550,
+            "seed": 21
+          },
+          {
+            "rate": 0.99,
+            "latency": 0.20568580817240217,
+            "cost": 5.132996632996633,
+            "fairness": 0.876429317006296,
+            "blocked": 0.0,
+            "throughput": 4.183098591549296,
+            "utilization": 0.5391652372784448,
+            "avg_service_latency": 6.018518518518518,
+            "success_count": 594,
+            "seed": 42
+          }
+        ],
+        "round_robin": [
+          {
+            "rate": 0.7816666666666666,
+            "latency": 0.4274389978207938,
+            "cost": 7.46908315565032,
+            "fairness": 0.9166237238141915,
+            "blocked": 0.0,
+            "throughput": 2.8773006134969323,
+            "utilization": 0.45379989065062876,
+            "avg_service_latency": 9.616204690831557,
+            "success_count": 469,
+            "seed": 2026
+          },
+          {
+            "rate": 0.9166666666666666,
+            "latency": 0.25813058297070485,
+            "cost": 4.072727272727272,
+            "fairness": 0.8583128980527736,
+            "blocked": 0.0,
+            "throughput": 3.374233128834356,
+            "utilization": 0.4530474840538625,
+            "avg_service_latency": 6.214545454545455,
+            "success_count": 550,
+            "seed": 21
+          },
+          {
+            "rate": 0.99,
+            "latency": 0.19311758580463448,
+            "cost": 5.08080808080808,
+            "fairness": 0.8598818020442085,
+            "blocked": 0.0,
+            "throughput": 4.273381294964029,
+            "utilization": 0.5411217669282186,
+            "avg_service_latency": 5.68013468013468,
+            "success_count": 594,
+            "seed": 42
+          }
+        ],
+        "least_load": [
+          {
+            "rate": 0.7833333333333333,
+            "latency": 0.40711876838063804,
+            "cost": 7.268085106382979,
+            "fairness": 0.9031960261119762,
+            "blocked": 0.0,
+            "throughput": 2.8834355828220857,
+            "utilization": 0.3985784581738655,
+            "avg_service_latency": 8.806382978723404,
+            "success_count": 470,
+            "seed": 2026
+          },
+          {
+            "rate": 0.92,
+            "latency": 0.23532306265541705,
+            "cost": 4.0018115942028984,
+            "fairness": 0.9141608843525224,
+            "blocked": 0.0,
+            "throughput": 3.45,
+            "utilization": 0.4028776978417266,
+            "avg_service_latency": 5.458333333333333,
+            "success_count": 552,
+            "seed": 21
+          },
+          {
+            "rate": 0.9916666666666667,
+            "latency": 0.18623653660371264,
+            "cost": 5.08235294117647,
+            "fairness": 0.7787303657069479,
+            "blocked": 0.0,
+            "throughput": 4.219858156028369,
+            "utilization": 0.5018683529749928,
+            "avg_service_latency": 5.477310924369748,
+            "success_count": 595,
+            "seed": 42
+          }
+        ],
+        "custom": [
+          {
+            "rate": 0.785,
+            "latency": 0.40552471820199987,
+            "cost": 7.2123142250530785,
+            "fairness": 0.9963823280457647,
+            "blocked": 0.0,
+            "throughput": 2.8895705521472395,
+            "utilization": 0.39110625113905595,
+            "avg_service_latency": 9.021231422505307,
+            "success_count": 471,
+            "seed": 2026
+          },
+          {
+            "rate": 0.92,
+            "latency": 0.2345364982838146,
+            "cost": 4.228260869565218,
+            "fairness": 0.9545175082449683,
+            "blocked": 0.0,
+            "throughput": 3.45,
+            "utilization": 0.4116906474820144,
+            "avg_service_latency": 5.675724637681159,
+            "success_count": 552,
+            "seed": 21
+          },
+          {
+            "rate": 0.995,
+            "latency": 0.1797461585117685,
+            "cost": 5.011725293132328,
+            "fairness": 0.9320581135525432,
+            "blocked": 0.0,
+            "throughput": 4.294964028776978,
+            "utilization": 0.5039232781168265,
+            "avg_service_latency": 5.706867671691792,
+            "success_count": 597,
+            "seed": 42
+          }
+        ]
+      }
+    },
+    {
+      "fraction": 0.6,
+      "offline_count": 12,
+      "offline_nodes": [
+        {
+          "id": "A0",
+          "time": 40
+        },
+        {
+          "id": "A1",
+          "time": 40
+        },
+        {
+          "id": "A10",
+          "time": 40
+        },
+        {
+          "id": "A13",
+          "time": 40
+        },
+        {
+          "id": "A15",
+          "time": 40
+        },
+        {
+          "id": "A16",
+          "time": 40
+        },
+        {
+          "id": "A18",
+          "time": 40
+        },
+        {
+          "id": "A2",
+          "time": 40
+        },
+        {
+          "id": "A4",
+          "time": 40
+        },
+        {
+          "id": "A6",
+          "time": 40
+        },
+        {
+          "id": "A7",
+          "time": 40
+        },
+        {
+          "id": "A9",
+          "time": 40
+        }
+      ],
+      "by_mode": {
+        "random": {
+          "rate": 0.8527777777777779,
+          "latency": 0.3471701082949499,
+          "cost": 5.508428429243781,
+          "fairness": 0.885150077545067,
+          "blocked": 0.0,
+          "utilization": 0.5121961814887362,
+          "avg_service_latency": 8.162929808299777,
+          "P": 0.7489023405204819
+        },
+        "round_robin": {
+          "rate": 0.8527777777777777,
+          "latency": 0.3440682565325967,
+          "cost": 5.525843716032395,
+          "fairness": 0.8792473967571618,
+          "blocked": 0.0,
+          "utilization": 0.508909474591318,
+          "avg_service_latency": 8.097799935913143,
+          "P": 0.7489647623268526
+        },
+        "least_load": {
+          "rate": 0.8555555555555556,
+          "latency": 0.32726871905935956,
+          "cost": 5.439549961861175,
+          "fairness": 0.8641359761716291,
+          "blocked": 0.0,
+          "utilization": 0.4614941706402651,
+          "avg_service_latency": 7.509961497947768,
+          "P": 0.7541593588620699
+        },
+        "custom": {
+          "rate": 0.8594444444444443,
+          "latency": 0.3285743932899705,
+          "cost": 5.391128507787858,
+          "fairness": 0.9582167434389574,
+          "blocked": 0.0,
+          "utilization": 0.4612468056348457,
+          "avg_service_latency": 7.910261317736411,
+          "P": 0.7695077207621441
+        }
+      },
+      "samples": {
+        "random": [
+          {
+            "rate": 0.7566666666666667,
+            "latency": 0.4648512422926507,
+            "cost": 7.418502202643172,
+            "fairness": 0.9115739370641013,
+            "blocked": 0.0,
+            "throughput": 2.802469135802469,
+            "utilization": 0.5073627844712182,
+            "avg_service_latency": 10.944933920704846,
+            "success_count": 454,
+            "seed": 2026
+          },
+          {
+            "rate": 0.9166666666666666,
+            "latency": 0.2613080794963751,
+            "cost": 3.6472727272727274,
+            "fairness": 0.8789418251848037,
+            "blocked": 0.0,
+            "throughput": 3.481012658227848,
+            "utilization": 0.524013024013024,
+            "avg_service_latency": 6.169090909090909,
+            "success_count": 550,
+            "seed": 21
+          },
+          {
+            "rate": 0.885,
+            "latency": 0.3153510030958239,
+            "cost": 5.459510357815443,
+            "fairness": 0.8649344703862962,
+            "blocked": 0.0,
+            "throughput": 3.3821656050955413,
+            "utilization": 0.5052127359819667,
+            "avg_service_latency": 7.374764595103578,
+            "success_count": 531,
+            "seed": 42
+          }
+        ],
+        "round_robin": [
+          {
+            "rate": 0.7583333333333333,
+            "latency": 0.46583892669092525,
+            "cost": 7.501098901098901,
+            "fairness": 0.9210887697197379,
+            "blocked": 0.0,
+            "throughput": 2.791411042944785,
+            "utilization": 0.504552520541861,
+            "avg_service_latency": 10.986813186813187,
+            "success_count": 455,
+            "seed": 2026
+          },
+          {
+            "rate": 0.9166666666666666,
+            "latency": 0.26242566869944883,
+            "cost": 3.6745454545454543,
+            "fairness": 0.8705718793189942,
+            "blocked": 0.0,
+            "throughput": 3.374233128834356,
+            "utilization": 0.5191887055080533,
+            "avg_service_latency": 6.325454545454545,
+            "success_count": 550,
+            "seed": 21
+          },
+          {
+            "rate": 0.8833333333333333,
+            "latency": 0.3039401742074161,
+            "cost": 5.40188679245283,
+            "fairness": 0.8460815412327534,
+            "blocked": 0.0,
+            "throughput": 3.4193548387096775,
+            "utilization": 0.5029871977240399,
+            "avg_service_latency": 6.981132075471698,
+            "success_count": 530,
+            "seed": 42
+          }
+        ],
+        "least_load": [
+          {
+            "rate": 0.76,
+            "latency": 0.4453714400941449,
+            "cost": 7.2368421052631575,
+            "fairness": 0.9094901382487365,
+            "blocked": 0.0,
+            "throughput": 2.7975460122699385,
+            "utilization": 0.4539196091494559,
+            "avg_service_latency": 10.144736842105264,
+            "success_count": 456,
+            "seed": 2026
+          },
+          {
+            "rate": 0.92,
+            "latency": 0.24100760410073255,
+            "cost": 3.6739130434782608,
+            "fairness": 0.9144401484200546,
+            "blocked": 0.0,
+            "throughput": 3.45,
+            "utilization": 0.4645161290322581,
+            "avg_service_latency": 5.605072463768116,
+            "success_count": 552,
+            "seed": 21
+          },
+          {
+            "rate": 0.8866666666666667,
+            "latency": 0.2954271129832011,
+            "cost": 5.407894736842105,
+            "fairness": 0.7684776418460961,
+            "blocked": 0.0,
+            "throughput": 3.388535031847134,
+            "utilization": 0.46604677373908143,
+            "avg_service_latency": 6.780075187969925,
+            "success_count": 532,
+            "seed": 42
+          }
+        ],
+        "custom": [
+          {
+            "rate": 0.765,
+            "latency": 0.45575550587344765,
+            "cost": 7.2026143790849675,
+            "fairness": 0.9916237121327471,
+            "blocked": 0.0,
+            "throughput": 2.815950920245399,
+            "utilization": 0.44858982900288696,
+            "avg_service_latency": 10.84967320261438,
+            "success_count": 459,
+            "seed": 2026
+          },
+          {
+            "rate": 0.92,
+            "latency": 0.2399312941054063,
+            "cost": 3.6666666666666665,
+            "fairness": 0.949670164094717,
+            "blocked": 0.0,
+            "throughput": 3.45,
+            "utilization": 0.4715725806451613,
+            "avg_service_latency": 5.795289855072464,
+            "success_count": 552,
+            "seed": 21
+          },
+          {
+            "rate": 0.8933333333333333,
+            "latency": 0.29003637989105757,
+            "cost": 5.30410447761194,
+            "fairness": 0.9333563540894078,
+            "blocked": 0.0,
+            "throughput": 3.3710691823899372,
+            "utilization": 0.46357800725648896,
+            "avg_service_latency": 7.085820895522388,
+            "success_count": 536,
+            "seed": 42
+          }
+        ]
+      }
+    },
+    {
+      "fraction": 0.7,
+      "offline_count": 14,
+      "offline_nodes": [
+        {
+          "id": "A0",
+          "time": 40
+        },
+        {
+          "id": "A1",
+          "time": 40
+        },
+        {
+          "id": "A10",
+          "time": 40
+        },
+        {
+          "id": "A13",
+          "time": 40
+        },
+        {
+          "id": "A15",
+          "time": 40
+        },
+        {
+          "id": "A16",
+          "time": 40
+        },
+        {
+          "id": "A18",
+          "time": 40
+        },
+        {
+          "id": "A2",
+          "time": 40
+        },
+        {
+          "id": "A4",
+          "time": 40
+        },
+        {
+          "id": "A5",
+          "time": 40
+        },
+        {
+          "id": "A6",
+          "time": 40
+        },
+        {
+          "id": "A7",
+          "time": 40
+        },
+        {
+          "id": "A8",
+          "time": 40
+        },
+        {
+          "id": "A9",
+          "time": 40
+        }
+      ],
+      "by_mode": {
+        "random": {
+          "rate": 0.7161111111111111,
+          "latency": 0.46612435911040445,
+          "cost": 5.609442961589301,
+          "fairness": 0.879265123579312,
+          "blocked": 0.04111111111111111,
+          "utilization": 0.49892485912312967,
+          "avg_service_latency": 9.712896533591591,
+          "P": 0.6279048118168141
+        },
+        "round_robin": {
+          "rate": 0.7166666666666667,
+          "latency": 0.4613206233866521,
+          "cost": 5.596731867300998,
+          "fairness": 0.868656127292721,
+          "blocked": 0.04111111111111111,
+          "utilization": 0.49865402565757067,
+          "avg_service_latency": 9.472362625612961,
+          "P": 0.6286855093057017
+        },
+        "least_load": {
+          "rate": 0.7194444444444444,
+          "latency": 0.44702724969552055,
+          "cost": 5.516434784440093,
+          "fairness": 0.841672002747217,
+          "blocked": 0.04111111111111111,
+          "utilization": 0.445527341312411,
+          "avg_service_latency": 8.97138918725385,
+          "P": 0.6319398246910961
+        },
+        "custom": {
+          "rate": 0.7244444444444444,
+          "latency": 0.44954084191637494,
+          "cost": 5.447547676495045,
+          "fairness": 0.9390220661725311,
+          "blocked": 0.04111111111111111,
+          "utilization": 0.44878721174004194,
+          "avg_service_latency": 9.370998786788261,
+          "P": 0.6463427130097185
+        }
+      },
+      "samples": {
+        "random": [
+          {
+            "rate": 0.6283333333333333,
+            "latency": 0.5243941558350339,
+            "cost": 7.9655172413793105,
+            "fairness": 0.9128126796697572,
+            "blocked": 0.12333333333333334,
+            "throughput": 2.3271604938271606,
+            "utilization": 0.48760932944606417,
+            "avg_service_latency": 9.416445623342176,
+            "success_count": 377,
+            "seed": 2026
+          },
+          {
+            "rate": 0.815,
+            "latency": 0.3948195200827073,
+            "cost": 3.955010224948875,
+            "fairness": 0.8788147006502994,
+            "blocked": 0.0,
+            "throughput": 3.0949367088607596,
+            "utilization": 0.5183879093198992,
+            "avg_service_latency": 9.613496932515337,
+            "success_count": 489,
+            "seed": 21
+          },
+          {
+            "rate": 0.705,
+            "latency": 0.4791594014134722,
+            "cost": 4.907801418439717,
+            "fairness": 0.8461679904178793,
+            "blocked": 0.0,
+            "throughput": 2.5950920245398774,
+            "utilization": 0.49077733860342554,
+            "avg_service_latency": 10.108747044917259,
+            "success_count": 423,
+            "seed": 42
+          }
+        ],
+        "round_robin": [
+          {
+            "rate": 0.63,
+            "latency": 0.5235878997941542,
+            "cost": 8.047619047619047,
+            "fairness": 0.9164912024245734,
+            "blocked": 0.12333333333333334,
+            "throughput": 2.3190184049079754,
+            "utilization": 0.48234155781325594,
+            "avg_service_latency": 9.291005291005291,
+            "success_count": 378,
+            "seed": 2026
+          },
+          {
+            "rate": 0.8133333333333334,
+            "latency": 0.3962261207049907,
+            "cost": 3.9241803278688523,
+            "fairness": 0.8582498719431811,
+            "blocked": 0.0,
+            "throughput": 2.9938650306748467,
+            "utilization": 0.5226205191594561,
+            "avg_service_latency": 9.680327868852459,
+            "success_count": 488,
+            "seed": 21
+          },
+          {
+            "rate": 0.7066666666666667,
+            "latency": 0.46414784966081146,
+            "cost": 4.818396226415095,
+            "fairness": 0.8312273075104086,
+            "blocked": 0.0,
+            "throughput": 2.65,
+            "utilization": 0.491,
+            "avg_service_latency": 9.445754716981131,
+            "success_count": 424,
+            "seed": 42
+          }
+        ],
+        "least_load": [
+          {
+            "rate": 0.6333333333333333,
+            "latency": 0.5071060971311071,
+            "cost": 7.7631578947368425,
+            "fairness": 0.9037241847418628,
+            "blocked": 0.12333333333333334,
+            "throughput": 2.331288343558282,
+            "utilization": 0.43492985002418966,
+            "avg_service_latency": 8.639473684210527,
+            "success_count": 380,
+            "seed": 2026
+          },
+          {
+            "rate": 0.8166666666666667,
+            "latency": 0.37798878597005986,
+            "cost": 3.936734693877551,
+            "fairness": 0.873168839199144,
+            "blocked": 0.0,
+            "throughput": 3.0625,
+            "utilization": 0.456,
+            "avg_service_latency": 9.034693877551021,
+            "success_count": 490,
+            "seed": 21
+          },
+          {
+            "rate": 0.7083333333333334,
+            "latency": 0.45598686598539473,
+            "cost": 4.8494117647058825,
+            "fairness": 0.7481229843006438,
+            "blocked": 0.0,
+            "throughput": 2.607361963190184,
+            "utilization": 0.44565217391304346,
+            "avg_service_latency": 9.24,
+            "success_count": 425,
+            "seed": 42
+          }
+        ],
+        "custom": [
+          {
+            "rate": 0.6333333333333333,
+            "latency": 0.5087684665365333,
+            "cost": 7.723684210526316,
+            "fairness": 0.9900099023849268,
+            "blocked": 0.12333333333333334,
+            "throughput": 2.331288343558282,
+            "utilization": 0.42452830188679247,
+            "avg_service_latency": 8.794736842105262,
+            "success_count": 380,
+            "seed": 2026
+          },
+          {
+            "rate": 0.825,
+            "latency": 0.37828501430398775,
+            "cost": 3.901010101010101,
+            "fairness": 0.9096658658301697,
+            "blocked": 0.0,
+            "throughput": 3.09375,
+            "utilization": 0.4655,
+            "avg_service_latency": 9.476767676767677,
+            "success_count": 495,
+            "seed": 21
+          },
+          {
+            "rate": 0.715,
+            "latency": 0.4615690449086039,
+            "cost": 4.717948717948718,
+            "fairness": 0.9173904303024971,
+            "blocked": 0.0,
+            "throughput": 2.68125,
+            "utilization": 0.4563333333333333,
+            "avg_service_latency": 9.841491841491841,
+            "success_count": 429,
+            "seed": 42
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# 修复后复跑（在提交“添加自拟测试并记录两处先失败场景”之后的修复提交）
+$ E:/software/Python312/python.exe -m unittest discover -s student_tests -v
+test_cancel_running_releases_and_dispatches_waiting (test_switch.SwitchHarness.test_cancel_running_releases_and_dispatches_waiting)
+取消运行中任务：先确认取消，再把释放出的并发位交给等待任务。 ... ok
+test_custom_prefers_urgent_waiting_task (test_switch.SwitchHarness.test_custom_prefers_urgent_waiting_task)
+custom 策略在等待队列中温和偏向截止更早的任务，但不打乱快照顺序。 ... ok
+test_custom_skips_dispatch_that_cannot_finish_before_deadline (test_switch.SwitchHarness.test_custom_skips_dispatch_that_cannot_finish_before_deadline)
+custom 策略不把并发位浪费在必然超时的任务上，也不产生无效费用。 ... ok
+test_deadline_tick_precedes_same_time_completion (test_switch.SwitchHarness.test_deadline_tick_precedes_same_time_completion)
+完成时刻等于截止时刻不算按时交付：先过期，随后回执被忽略。 ... ok
+test_offline_requeues_in_order_and_ignores_old_receipt (test_switch.SwitchHarness.test_offline_requeues_in_order_and_ignores_old_receipt)
+节点离线：原执行任务按原入队序回到等待队列，旧回执一律忽略。 ... ok
+test_reregister_preserves_busy_with_new_capacity (test_switch.SwitchHarness.test_reregister_preserves_busy_with_new_capacity)
+重复注册缩减容量：已有占用保留，释放一个并发位后仍按新容量限流。 ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
+exit=0

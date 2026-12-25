@@ -1,12 +1,13 @@
-"""对照实验：按任务书要求生成四张图，并保存原始数据到 results/figures 与 results/data。
+"""对照实验：按任务书要求生成四张图（每个主题再分低负载 / 高负载，共八张），
+并保存原始数据到 results/figures 与 results/data。
 
 运行：
     python results/experiments.py
 
-图 1  到达率 与 按时完成率（缩放到达时间，保持各任务允许时长）
-图 2  节点数 与 平均服务时延（交付时刻 - 到达时刻，同时报告成功率）
-图 3  故障节点比例 与 完成率（固定业务，改变离线节点数量）
-图 4  各策略 单位成功任务成本（总派发费用 / 按时成功数）
+图 1  到达率 与 按时完成率（低负载 / 高负载，缩放到达时间，保持各任务允许时长）
+图 2  节点数 与 平均服务时延（低负载 / 高负载，同时报告成功率与成功数）
+图 3  故障节点比例 与 完成率（低负载 / 高负载，固定业务，改变离线节点数量）
+图 4  各策略 单位成功任务成本（低负载 H1 / 高负载 H8）
 """
 
 import heapq
@@ -180,11 +181,14 @@ def run_modes(events):
     return {mode: simulate_tracked(make_send(), events, mode) for mode in MODES}
 
 
-def exp1_arrival_rate():
+def exp1_arrival_rate(load):
+    suffix = "low" if load == "low" else "high"
+    rates = ([0.5, 0.8, 1.2, 1.6, 2.0, 2.5, 3.0] if load == "low"
+             else [3.0, 4.0, 5.0, 6.0, 8.0, 10.0])
     nodes = [agent(f"A{i}", [f"s{i // 2}"]) for i in range(8)]
     rng = random.Random(2024)
     results = {mode: {"x": [], "y": []} for mode in MODES}
-    for rate in [0.5, 0.8, 1.2, 1.6, 2.0, 2.5, 3.0]:
+    for rate in rates:
         t = 0.0
         requests = []
         for i in range(400):
@@ -195,11 +199,11 @@ def exp1_arrival_rate():
         for mode in MODES:
             results[mode]["x"].append(rate)
             results[mode]["y"].append(metrics[mode]["rate"])
-        rows = [["arrival_rate", "mode", "on_time_rate"]]
-        for mode in MODES:
-            for x, y in zip(results[mode]["x"], results[mode]["y"]):
-                rows.append([x, mode, y])
-    write_csv("exp1_arrival_rate.csv", rows)
+    rows = [["arrival_rate", "mode", "on_time_rate"]]
+    for mode in MODES:
+        for x, y in zip(results[mode]["x"], results[mode]["y"]):
+            rows.append([x, mode, y])
+    write_csv(f"exp1_arrival_rate_{suffix}.csv", rows)
     fig, ax = plt.subplots(figsize=(6.4, 4.4))
     for mode in MODES:
         ax.plot(results[mode]["x"], results[mode]["y"], marker="o",
@@ -210,30 +214,34 @@ def exp1_arrival_rate():
     ax.legend()
     ax.grid(alpha=0.3)
     fig.tight_layout()
-    fig.savefig(FIG_DIR / "fig1_arrival_rate.png", dpi=150)
+    fig.savefig(FIG_DIR / f"fig1_arrival_rate_{suffix}.png", dpi=150)
     plt.close(fig)
 
 
-def exp2_node_count():
+def exp2_node_count(load):
+    suffix = "low" if load == "low" else "high"
+    arrival = 1.0 if load == "low" else 4.0
     rng = random.Random(2025)
-    results = {mode: {"x": [], "y": [], "success_rate": []} for mode in MODES}
+    results = {mode: {"x": [], "y": [], "success_rate": [], "success": []} for mode in MODES}
     for count in [2, 4, 6, 8, 10, 12]:
         nodes = [agent(f"A{i}", ["math"]) for i in range(count)]
         t = 0.0
         requests = []
         for i in range(300):
-            t += rng.expovariate(2.0)
+            t += rng.expovariate(arrival)
             requests.append((t, request(f"T{i}", "math", t + 20)))
         metrics = run_modes(make_events(nodes, requests))
         for mode in MODES:
             results[mode]["x"].append(count)
             results[mode]["y"].append(metrics[mode]["service_latency"])
             results[mode]["success_rate"].append(metrics[mode]["rate"])
-    rows = [["node_count", "mode", "service_latency", "success_rate"]]
+            results[mode]["success"].append(metrics[mode]["success"])
+    rows = [["node_count", "mode", "service_latency", "success_rate", "success", "total"]]
     for mode in MODES:
         for i, x in enumerate(results[mode]["x"]):
-            rows.append([x, mode, results[mode]["y"][i], results[mode]["success_rate"][i]])
-    write_csv("exp2_node_count.csv", rows)
+            rows.append([x, mode, results[mode]["y"][i], results[mode]["success_rate"][i],
+                         results[mode]["success"][i], 300])
+    write_csv(f"exp2_node_count_{suffix}.csv", rows)
     fig, ax = plt.subplots(figsize=(6.4, 4.4))
     for mode in MODES:
         ys = [v if v is not None else 0 for v in results[mode]["y"]]
@@ -243,20 +251,23 @@ def exp2_node_count():
     ax.legend()
     ax.grid(alpha=0.3)
     fig.tight_layout()
-    fig.savefig(FIG_DIR / "fig2_node_count.png", dpi=150)
+    fig.savefig(FIG_DIR / f"fig2_node_count_{suffix}.png", dpi=150)
     plt.close(fig)
 
 
-def exp3_fault_ratio():
+def exp3_fault_ratio(load):
+    suffix = "low" if load == "low" else "high"
+    arrival = 2.0 if load == "low" else 4.0
+    off_counts = [0, 1, 2, 3, 4] if load == "low" else [0, 1, 2, 3, 4, 5, 6, 7, 8]
     rng = random.Random(2026)
     results = {mode: {"x": [], "y": []} for mode in MODES}
     base_nodes = [agent(f"A{i}", ["math"]) for i in range(10)]
     t = 0.0
     requests = []
     for i in range(300):
-        t += rng.expovariate(2.0)
+        t += rng.expovariate(arrival)
         requests.append((t, request(f"T{i}", "math", t + 20)))
-    for off_count in [0, 1, 2, 3, 4]:
+    for off_count in off_counts:
         offline = [(f"A{i}", 6.0) for i in range(off_count)]
         metrics = run_modes(make_events(base_nodes, requests, offline))
         for mode in MODES:
@@ -266,7 +277,7 @@ def exp3_fault_ratio():
     for mode in MODES:
         for i, x in enumerate(results[mode]["x"]):
             rows.append([x, mode, results[mode]["y"][i]])
-    write_csv("exp3_fault_ratio.csv", rows)
+    write_csv(f"exp3_fault_ratio_{suffix}.csv", rows)
     fig, ax = plt.subplots(figsize=(6.4, 4.4))
     for mode in MODES:
         ax.plot([x * 100 for x in results[mode]["x"]], results[mode]["y"],
@@ -277,21 +288,24 @@ def exp3_fault_ratio():
     ax.legend()
     ax.grid(alpha=0.3)
     fig.tight_layout()
-    fig.savefig(FIG_DIR / "fig3_fault_ratio.png", dpi=150)
+    fig.savefig(FIG_DIR / f"fig3_fault_ratio_{suffix}.png", dpi=150)
     plt.close(fig)
 
 
-def exp4_unit_cost():
-    # 使用与教师示例同规模的混合业务：40 节点、600 请求、种子 42。
+def exp4_unit_cost(load):
+    suffix = "low" if load == "low" else "high"
     from simulator import scenario
-    events = scenario(8, 42, 600)
+    if load == "low":
+        events = scenario(1, 42, 100)   # H1 常规：10 节点、100 请求
+    else:
+        events = scenario(8, 42, 600)   # H8 混合：40 节点、600 请求
     metrics = run_modes(events)
     labels = list(MODES)
     values = [metrics[m]["cost"] for m in MODES]
     rows = [["strategy", "unit_cost", "success", "total"]]
     for mode in MODES:
         rows.append([mode, metrics[mode]["cost"], metrics[mode]["success"], metrics[mode]["total"]])
-    write_csv("exp4_unit_cost.csv", rows)
+    write_csv(f"exp4_unit_cost_{suffix}.csv", rows)
     fig, ax = plt.subplots(figsize=(6.4, 4.4))
     bars = ax.bar(labels, [v if v is not None else 0 for v in values],
                   color=[MODE_COLORS[m] for m in MODES])
@@ -303,7 +317,7 @@ def exp4_unit_cost():
     ax.set_ylabel("单位成功任务成本 (仿真单位)")
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
-    fig.savefig(FIG_DIR / "fig4_unit_cost.png", dpi=150)
+    fig.savefig(FIG_DIR / f"fig4_unit_cost_{suffix}.png", dpi=150)
     plt.close(fig)
 
 
@@ -318,11 +332,12 @@ def write_csv(name, rows):
 def main():
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    exp1_arrival_rate()
-    exp2_node_count()
-    exp3_fault_ratio()
-    exp4_unit_cost()
-    print("完成：四张图已保存到 results/figures/，原始数据已保存到 results/data/")
+    for load in ("low", "high"):
+        exp1_arrival_rate(load)
+        exp2_node_count(load)
+        exp3_fault_ratio(load)
+        exp4_unit_cost(load)
+    print("完成：八张图（四主题 × 低/高负载）已保存到 results/figures/，原始数据已保存到 results/data/")
 
 
 if __name__ == "__main__":

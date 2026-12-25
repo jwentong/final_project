@@ -1,0 +1,5 @@
+strategy,unit_cost,success,total
+random,5.33,100,100
+round_robin,5.42,100,100
+least_load,4.78,100,100
+custom,4.76,100,100

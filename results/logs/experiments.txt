@@ -1,0 +1,16 @@
+arrival 0.5 finished
+arrival 1 finished
+arrival 2 finished
+arrival 4 finished
+arrival 8 finished
+nodes 4 finished
+nodes 8 finished
+nodes 12 finished
+nodes 20 finished
+nodes 32 finished
+failure 0 finished
+failure 0.25 finished
+failure 0.5 finished
+failure 0.75 finished
+cost 0 finished
+Saved raw inputs, per-success latency, CSV/JSON and 4 PNG/SVG figures.

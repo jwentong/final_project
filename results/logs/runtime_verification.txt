@@ -1,0 +1,9 @@
+verified group 1
+verified group 2
+verified group 3
+verified group 4
+verified group 5
+verified group 6
+verified group 7
+verified group 8
+{'cpu_count': 1, 'address_space_limit_MiB': 192, 'peak_resident_memory': '9436 kB', 'maximum_channel_response_seconds': 0.10836520099974223, 'response_limit_bytes': 65536, 'scenarios': 24, 'note': 'Local public-generator validation, not teacher private assessment. Linux resource limits, not Docker.'}

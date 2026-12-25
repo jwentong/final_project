@@ -1,0 +1,602 @@
+{
+  "trace": [
+    {
+      "event": {
+        "type": "register",
+        "time": 0,
+        "agent": {
+          "id": "A",
+          "skills": [
+            "math"
+          ],
+          "capacity": 1,
+          "delay": 1,
+          "cost": 4
+        }
+      },
+      "actions": [],
+      "snapshot": {
+        "online": [
+          "A"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    },
+    {
+      "event": {
+        "type": "register",
+        "time": 0,
+        "agent": {
+          "id": "B",
+          "skills": [
+            "math"
+          ],
+          "capacity": 1,
+          "delay": 4,
+          "cost": 4
+        }
+      },
+      "actions": [],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    },
+    {
+      "event": {
+        "type": "request",
+        "time": 0,
+        "task": {
+          "id": "prior_0",
+          "skill": "math",
+          "deadline": 100,
+          "deps": [],
+          "target": "A"
+        }
+      },
+      "actions": [
+        [
+          "start",
+          "prior_0",
+          "A"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {
+          "prior_0": "A"
+        }
+      }
+    },
+    {
+      "event": {
+        "type": "done",
+        "time": 1,
+        "id": "prior_0",
+        "agent": "A"
+      },
+      "actions": [
+        [
+          "result",
+          "prior_0"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    },
+    {
+      "event": {
+        "type": "request",
+        "time": 1,
+        "task": {
+          "id": "prior_1",
+          "skill": "math",
+          "deadline": 101,
+          "deps": [],
+          "target": "A"
+        }
+      },
+      "actions": [
+        [
+          "start",
+          "prior_1",
+          "A"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {
+          "prior_1": "A"
+        }
+      }
+    },
+    {
+      "event": {
+        "type": "done",
+        "time": 2,
+        "id": "prior_1",
+        "agent": "A"
+      },
+      "actions": [
+        [
+          "result",
+          "prior_1"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    },
+    {
+      "event": {
+        "type": "request",
+        "time": 2,
+        "task": {
+          "id": "prior_2",
+          "skill": "math",
+          "deadline": 102,
+          "deps": [],
+          "target": "A"
+        }
+      },
+      "actions": [
+        [
+          "start",
+          "prior_2",
+          "A"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {
+          "prior_2": "A"
+        }
+      }
+    },
+    {
+      "event": {
+        "type": "done",
+        "time": 3,
+        "id": "prior_2",
+        "agent": "A"
+      },
+      "actions": [
+        [
+          "result",
+          "prior_2"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    },
+    {
+      "event": {
+        "type": "request",
+        "time": 3,
+        "task": {
+          "id": "prior_3",
+          "skill": "math",
+          "deadline": 103,
+          "deps": [],
+          "target": "A"
+        }
+      },
+      "actions": [
+        [
+          "start",
+          "prior_3",
+          "A"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {
+          "prior_3": "A"
+        }
+      }
+    },
+    {
+      "event": {
+        "type": "done",
+        "time": 4,
+        "id": "prior_3",
+        "agent": "A"
+      },
+      "actions": [
+        [
+          "result",
+          "prior_3"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    },
+    {
+      "event": {
+        "type": "request",
+        "time": 4,
+        "task": {
+          "id": "prior_4",
+          "skill": "math",
+          "deadline": 104,
+          "deps": [],
+          "target": "A"
+        }
+      },
+      "actions": [
+        [
+          "start",
+          "prior_4",
+          "A"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {
+          "prior_4": "A"
+        }
+      }
+    },
+    {
+      "event": {
+        "type": "done",
+        "time": 5,
+        "id": "prior_4",
+        "agent": "A"
+      },
+      "actions": [
+        [
+          "result",
+          "prior_4"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    },
+    {
+      "event": {
+        "type": "request",
+        "time": 5,
+        "task": {
+          "id": "prior_5",
+          "skill": "math",
+          "deadline": 105,
+          "deps": [],
+          "target": "A"
+        }
+      },
+      "actions": [
+        [
+          "start",
+          "prior_5",
+          "A"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {
+          "prior_5": "A"
+        }
+      }
+    },
+    {
+      "event": {
+        "type": "done",
+        "time": 6,
+        "id": "prior_5",
+        "agent": "A"
+      },
+      "actions": [
+        [
+          "result",
+          "prior_5"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    },
+    {
+      "event": {
+        "type": "request",
+        "time": 6,
+        "task": {
+          "id": "prior_6",
+          "skill": "math",
+          "deadline": 106,
+          "deps": [],
+          "target": "A"
+        }
+      },
+      "actions": [
+        [
+          "start",
+          "prior_6",
+          "A"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {
+          "prior_6": "A"
+        }
+      }
+    },
+    {
+      "event": {
+        "type": "done",
+        "time": 7,
+        "id": "prior_6",
+        "agent": "A"
+      },
+      "actions": [
+        [
+          "result",
+          "prior_6"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    },
+    {
+      "event": {
+        "type": "request",
+        "time": 7,
+        "task": {
+          "id": "prior_7",
+          "skill": "math",
+          "deadline": 107,
+          "deps": [],
+          "target": "A"
+        }
+      },
+      "actions": [
+        [
+          "start",
+          "prior_7",
+          "A"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {
+          "prior_7": "A"
+        }
+      }
+    },
+    {
+      "event": {
+        "type": "done",
+        "time": 8,
+        "id": "prior_7",
+        "agent": "A"
+      },
+      "actions": [
+        [
+          "result",
+          "prior_7"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    },
+    {
+      "event": {
+        "type": "request",
+        "time": 8,
+        "task": {
+          "id": "prior_8",
+          "skill": "math",
+          "deadline": 108,
+          "deps": [],
+          "target": "A"
+        }
+      },
+      "actions": [
+        [
+          "start",
+          "prior_8",
+          "A"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {
+          "prior_8": "A"
+        }
+      }
+    },
+    {
+      "event": {
+        "type": "done",
+        "time": 9,
+        "id": "prior_8",
+        "agent": "A"
+      },
+      "actions": [
+        [
+          "result",
+          "prior_8"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    },
+    {
+      "event": {
+        "type": "request",
+        "time": 9,
+        "task": {
+          "id": "prior_9",
+          "skill": "math",
+          "deadline": 109,
+          "deps": [],
+          "target": "A"
+        }
+      },
+      "actions": [
+        [
+          "start",
+          "prior_9",
+          "A"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {
+          "prior_9": "A"
+        }
+      }
+    },
+    {
+      "event": {
+        "type": "done",
+        "time": 10,
+        "id": "prior_9",
+        "agent": "A"
+      },
+      "actions": [
+        [
+          "result",
+          "prior_9"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    },
+    {
+      "event": {
+        "type": "request",
+        "time": 10,
+        "task": {
+          "id": "counterexample",
+          "skill": "math",
+          "deadline": 110,
+          "deps": [],
+          "target": null
+        }
+      },
+      "actions": [
+        [
+          "start",
+          "counterexample",
+          "B"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {
+          "counterexample": "B"
+        }
+      }
+    }
+  ],
+  "observation": "A is idle and needs 1s; custom chooses historically idle B needing 4s. Fairness is not per-task latency optimal."
+}

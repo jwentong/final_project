@@ -1,0 +1,18 @@
+{
+  "student_sha256": "9874dc04b45e9b5a29b91767dca9d1a394db1fb4ad519d1acae2cc3306568073",
+  "tested_core_commit": "c7429c45694e5584e710296dd5042e78c0dfefe8",
+  "teacher_base_commit": "7bb6e888d0072e0faebaa9e9fa257f0972ebf1b8",
+  "python": "Python 3.12.16",
+  "author_name": "王真珍",
+  "student_id": "2024221047",
+  "validation_seeds": [
+    101,
+    202,
+    303
+  ],
+  "development_seeds": [
+    42,
+    43,
+    44
+  ]
+}

@@ -1,0 +1,19 @@
+test_diamond_demo_joins_only_after_both_branches (test_frontend.ConsoleTests.test_diamond_demo_joins_only_after_both_branches) ... ok
+test_duplicate_submission_does_not_duplicate_tick_or_cost (test_frontend.ConsoleTests.test_duplicate_submission_does_not_duplicate_tick_or_cost) ... ok
+test_failure_demo_ignores_old_receipt_and_counts_both_dispatches (test_frontend.ConsoleTests.test_failure_demo_ignores_old_receipt_and_counts_both_dispatches) ... ok
+test_invalid_node_and_time_are_rejected (test_frontend.ConsoleTests.test_invalid_node_and_time_are_rejected) ... ok
+test_cancel_frees_slot_and_terminal_is_idempotent (test_switch.SwitchTests.test_cancel_frees_slot_and_terminal_is_idempotent) ... ok
+test_custom_waits_for_feasible_fast_slot (test_switch.SwitchTests.test_custom_waits_for_feasible_fast_slot) ... ok
+test_deadline_tie_and_release (test_switch.SwitchTests.test_deadline_tie_and_release) ... ok
+test_dependency_diamond (test_switch.SwitchTests.test_dependency_diamond) ... ok
+test_missing_target_rejected_even_with_matching_other_node (test_switch.SwitchTests.test_missing_target_rejected_even_with_matching_other_node) ... ok
+test_offline_waits_for_recovery (test_switch.SwitchTests.test_offline_waits_for_recovery) ... ok
+test_random_seed_is_per_switch_and_repeatable (test_switch.SwitchTests.test_random_seed_is_per_switch_and_repeatable) ... ok
+test_reregister_preserves_occupancy (test_switch.SwitchTests.test_reregister_preserves_occupancy) ... ok
+test_same_node_recovery_rejects_premature_old_receipt (test_switch.SwitchTests.test_same_node_recovery_rejects_premature_old_receipt) ... ok
+test_snapshot_is_independent_and_busy_nodes_are_discoverable (test_switch.SwitchTests.test_snapshot_is_independent_and_busy_nodes_are_discoverable) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.002s
+
+OK

@@ -1,0 +1,8 @@
+{
+  "engine_tests": 4,
+  "http_status": 200,
+  "failover": true,
+  "diamond": true,
+  "html_served": true,
+  "browser_visual_check": "not completed: browser and execution environment are separate; browser executable unavailable in execution environment"
+}

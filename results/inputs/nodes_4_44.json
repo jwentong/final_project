@@ -1,0 +1,4014 @@
+[
+  {
+    "type": "register",
+    "time": 0,
+    "agent": {
+      "id": "A00",
+      "skills": [
+        "math"
+      ],
+      "capacity": 1,
+      "delay": 7,
+      "cost": 8
+    }
+  },
+  {
+    "type": "register",
+    "time": 0,
+    "agent": {
+      "id": "A01",
+      "skills": [
+        "code"
+      ],
+      "capacity": 1,
+      "delay": 7,
+      "cost": 2
+    }
+  },
+  {
+    "type": "register",
+    "time": 0,
+    "agent": {
+      "id": "A02",
+      "skills": [
+        "text"
+      ],
+      "capacity": 1,
+      "delay": 3,
+      "cost": 9
+    }
+  },
+  {
+    "type": "register",
+    "time": 0,
+    "agent": {
+      "id": "A03",
+      "skills": [
+        "math"
+      ],
+      "capacity": 3,
+      "delay": 7,
+      "cost": 7
+    }
+  },
+  {
+    "type": "request",
+    "time": 0.210061702193506,
+    "task": {
+      "id": "E0",
+      "skill": "text",
+      "deadline": 42.21006170219351,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 1.0023684885292254,
+    "task": {
+      "id": "E1",
+      "skill": "math",
+      "deadline": 33.00236848852923,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 1.1044077300569737,
+    "task": {
+      "id": "E2",
+      "skill": "math",
+      "deadline": 28.104407730056973,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 1.1540214839809007,
+    "task": {
+      "id": "E3",
+      "skill": "math",
+      "deadline": 24.1540214839809,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 1.222189904636405,
+    "task": {
+      "id": "E4",
+      "skill": "text",
+      "deadline": 43.22218990463641,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 3.044471923647234,
+    "task": {
+      "id": "E5",
+      "skill": "text",
+      "deadline": 43.04447192364724,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 3.2346724145191037,
+    "task": {
+      "id": "E6",
+      "skill": "code",
+      "deadline": 47.2346724145191,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 3.704839029780224,
+    "task": {
+      "id": "E7",
+      "skill": "code",
+      "deadline": 34.704839029780224,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 3.7353985914559202,
+    "task": {
+      "id": "E8",
+      "skill": "code",
+      "deadline": 42.73539859145592,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 3.8046870642665973,
+    "task": {
+      "id": "E9",
+      "skill": "text",
+      "deadline": 25.8046870642666,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 4.159981043431737,
+    "task": {
+      "id": "E10",
+      "skill": "code",
+      "deadline": 34.159981043431735,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 4.205569755956673,
+    "task": {
+      "id": "E11",
+      "skill": "text",
+      "deadline": 33.205569755956674,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 4.219822007078637,
+    "task": {
+      "id": "E12",
+      "skill": "code",
+      "deadline": 27.219822007078637,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 4.479306482173265,
+    "task": {
+      "id": "E13",
+      "skill": "math",
+      "deadline": 30.479306482173264,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 4.535030902449742,
+    "task": {
+      "id": "E14",
+      "skill": "text",
+      "deadline": 31.53503090244974,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 5.134476861654779,
+    "task": {
+      "id": "E15",
+      "skill": "math",
+      "deadline": 46.134476861654775,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 6.4277842052617915,
+    "task": {
+      "id": "E16",
+      "skill": "text",
+      "deadline": 39.427784205261794,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 6.922743311239499,
+    "task": {
+      "id": "E17",
+      "skill": "text",
+      "deadline": 48.9227433112395,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 7.397349945583231,
+    "task": {
+      "id": "E18",
+      "skill": "text",
+      "deadline": 52.39734994558323,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 7.556737504569991,
+    "task": {
+      "id": "E19",
+      "skill": "code",
+      "deadline": 47.556737504569995,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 7.798520786142064,
+    "task": {
+      "id": "E20",
+      "skill": "text",
+      "deadline": 31.798520786142063,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 7.904764571746125,
+    "task": {
+      "id": "E21",
+      "skill": "code",
+      "deadline": 52.90476457174613,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 8.43843190726017,
+    "task": {
+      "id": "E22",
+      "skill": "code",
+      "deadline": 47.43843190726017,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 9.123494320937379,
+    "task": {
+      "id": "E23",
+      "skill": "text",
+      "deadline": 30.12349432093738,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 9.253769510424778,
+    "task": {
+      "id": "E24",
+      "skill": "math",
+      "deadline": 36.253769510424775,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 10.1125227606597,
+    "task": {
+      "id": "E25",
+      "skill": "text",
+      "deadline": 54.1125227606597,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 10.482887085774035,
+    "task": {
+      "id": "E26",
+      "skill": "text",
+      "deadline": 47.48288708577404,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 10.61525540525983,
+    "task": {
+      "id": "E27",
+      "skill": "code",
+      "deadline": 48.61525540525983,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 10.704036584443337,
+    "task": {
+      "id": "E28",
+      "skill": "math",
+      "deadline": 41.70403658444334,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 10.870321852532244,
+    "task": {
+      "id": "E29",
+      "skill": "math",
+      "deadline": 49.87032185253224,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 11.37482638146714,
+    "task": {
+      "id": "E30",
+      "skill": "code",
+      "deadline": 55.37482638146714,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 11.394494771097055,
+    "task": {
+      "id": "E31",
+      "skill": "text",
+      "deadline": 46.39449477109706,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 11.446761347367062,
+    "task": {
+      "id": "E32",
+      "skill": "math",
+      "deadline": 51.44676134736706,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 11.97820859761767,
+    "task": {
+      "id": "E33",
+      "skill": "math",
+      "deadline": 50.978208597617666,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 12.397486380386239,
+    "task": {
+      "id": "E34",
+      "skill": "text",
+      "deadline": 34.39748638038624,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 12.52449504740715,
+    "task": {
+      "id": "E35",
+      "skill": "math",
+      "deadline": 45.52449504740715,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 12.65252888404607,
+    "task": {
+      "id": "E36",
+      "skill": "text",
+      "deadline": 48.65252888404607,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 13.046437352293783,
+    "task": {
+      "id": "E37",
+      "skill": "math",
+      "deadline": 34.04643735229378,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 13.1774912859896,
+    "task": {
+      "id": "E38",
+      "skill": "code",
+      "deadline": 35.1774912859896,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 15.448601383523101,
+    "task": {
+      "id": "E39",
+      "skill": "text",
+      "deadline": 45.4486013835231,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 15.764766674115968,
+    "task": {
+      "id": "E40",
+      "skill": "code",
+      "deadline": 37.76476667411597,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 15.89847417807771,
+    "task": {
+      "id": "E41",
+      "skill": "code",
+      "deadline": 47.898474178077706,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 16.104867350464176,
+    "task": {
+      "id": "E42",
+      "skill": "text",
+      "deadline": 50.104867350464176,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 16.135090211859673,
+    "task": {
+      "id": "E43",
+      "skill": "code",
+      "deadline": 40.135090211859676,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 17.284402176278505,
+    "task": {
+      "id": "E44",
+      "skill": "text",
+      "deadline": 41.284402176278505,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 17.315310179045955,
+    "task": {
+      "id": "E45",
+      "skill": "code",
+      "deadline": 49.31531017904595,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 17.73638016937098,
+    "task": {
+      "id": "E46",
+      "skill": "code",
+      "deadline": 39.73638016937098,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 17.86448624663156,
+    "task": {
+      "id": "E47",
+      "skill": "text",
+      "deadline": 61.86448624663156,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 17.92179643151084,
+    "task": {
+      "id": "E48",
+      "skill": "text",
+      "deadline": 54.92179643151084,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 18.201591060934913,
+    "task": {
+      "id": "E49",
+      "skill": "code",
+      "deadline": 45.201591060934916,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 18.21570279392971,
+    "task": {
+      "id": "E50",
+      "skill": "math",
+      "deadline": 55.21570279392971,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 18.483258760829983,
+    "task": {
+      "id": "E51",
+      "skill": "text",
+      "deadline": 46.48325876082998,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 19.281853634998924,
+    "task": {
+      "id": "E52",
+      "skill": "text",
+      "deadline": 43.281853634998924,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 21.092346218680852,
+    "task": {
+      "id": "E53",
+      "skill": "code",
+      "deadline": 49.09234621868085,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 21.148825533747743,
+    "task": {
+      "id": "E54",
+      "skill": "text",
+      "deadline": 52.14882553374774,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 21.448773484140396,
+    "task": {
+      "id": "E55",
+      "skill": "code",
+      "deadline": 51.448773484140396,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 22.42705379373701,
+    "task": {
+      "id": "E56",
+      "skill": "math",
+      "deadline": 42.42705379373701,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 22.45995938247033,
+    "task": {
+      "id": "E57",
+      "skill": "code",
+      "deadline": 62.45995938247033,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 22.919893940235696,
+    "task": {
+      "id": "E58",
+      "skill": "code",
+      "deadline": 54.919893940235696,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 23.26233085734538,
+    "task": {
+      "id": "E59",
+      "skill": "text",
+      "deadline": 66.26233085734538,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 24.478461955379814,
+    "task": {
+      "id": "E60",
+      "skill": "text",
+      "deadline": 58.478461955379814,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 24.577700983486814,
+    "task": {
+      "id": "E61",
+      "skill": "math",
+      "deadline": 66.5777009834868,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 24.641577340402943,
+    "task": {
+      "id": "E62",
+      "skill": "math",
+      "deadline": 54.64157734040295,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 24.79072058827805,
+    "task": {
+      "id": "E63",
+      "skill": "text",
+      "deadline": 66.79072058827805,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 24.885957096000237,
+    "task": {
+      "id": "E64",
+      "skill": "math",
+      "deadline": 49.88595709600024,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 24.969236851356488,
+    "task": {
+      "id": "E65",
+      "skill": "math",
+      "deadline": 46.969236851356484,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 25.02065554290611,
+    "task": {
+      "id": "E66",
+      "skill": "code",
+      "deadline": 62.02065554290611,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 25.29906264665295,
+    "task": {
+      "id": "E67",
+      "skill": "text",
+      "deadline": 54.29906264665295,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 25.50528279237308,
+    "task": {
+      "id": "E68",
+      "skill": "code",
+      "deadline": 65.50528279237308,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 25.575828266611452,
+    "task": {
+      "id": "E69",
+      "skill": "text",
+      "deadline": 67.57582826661145,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 25.60338639029346,
+    "task": {
+      "id": "E70",
+      "skill": "text",
+      "deadline": 63.60338639029346,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 26.70979543852843,
+    "task": {
+      "id": "E71",
+      "skill": "text",
+      "deadline": 65.70979543852843,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 27.390977357463655,
+    "task": {
+      "id": "E72",
+      "skill": "math",
+      "deadline": 48.390977357463655,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 28.026206443209468,
+    "task": {
+      "id": "E73",
+      "skill": "math",
+      "deadline": 54.02620644320947,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 28.032699244480366,
+    "task": {
+      "id": "E74",
+      "skill": "math",
+      "deadline": 53.03269924448037,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 28.36327201547811,
+    "task": {
+      "id": "E75",
+      "skill": "math",
+      "deadline": 61.36327201547811,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 28.84220398917284,
+    "task": {
+      "id": "E76",
+      "skill": "code",
+      "deadline": 60.842203989172845,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 29.542327870322794,
+    "task": {
+      "id": "E77",
+      "skill": "math",
+      "deadline": 67.5423278703228,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 29.67077253604109,
+    "task": {
+      "id": "E78",
+      "skill": "math",
+      "deadline": 58.670772536041085,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 29.79303895849505,
+    "task": {
+      "id": "E79",
+      "skill": "code",
+      "deadline": 73.79303895849505,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 30.43061719030727,
+    "task": {
+      "id": "E80",
+      "skill": "text",
+      "deadline": 55.430617190307274,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 30.692324471430663,
+    "task": {
+      "id": "E81",
+      "skill": "code",
+      "deadline": 64.69232447143067,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 31.672038409135872,
+    "task": {
+      "id": "E82",
+      "skill": "code",
+      "deadline": 66.67203840913587,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 31.805054082600297,
+    "task": {
+      "id": "E83",
+      "skill": "code",
+      "deadline": 73.8050540826003,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 32.14988638990405,
+    "task": {
+      "id": "E84",
+      "skill": "code",
+      "deadline": 67.14988638990405,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 34.21746525272717,
+    "task": {
+      "id": "E85",
+      "skill": "code",
+      "deadline": 68.21746525272718,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 34.26506988090514,
+    "task": {
+      "id": "E86",
+      "skill": "text",
+      "deadline": 62.26506988090514,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 34.61570536617542,
+    "task": {
+      "id": "E87",
+      "skill": "code",
+      "deadline": 61.61570536617542,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 34.87753166113904,
+    "task": {
+      "id": "E88",
+      "skill": "text",
+      "deadline": 78.87753166113905,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 34.95407128067403,
+    "task": {
+      "id": "E89",
+      "skill": "math",
+      "deadline": 65.95407128067403,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 35.05604351122849,
+    "task": {
+      "id": "E90",
+      "skill": "code",
+      "deadline": 64.0560435112285,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 35.069467278581456,
+    "task": {
+      "id": "E91",
+      "skill": "code",
+      "deadline": 72.06946727858146,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 36.215588429376716,
+    "task": {
+      "id": "E92",
+      "skill": "code",
+      "deadline": 59.215588429376716,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 36.21741092858172,
+    "task": {
+      "id": "E93",
+      "skill": "text",
+      "deadline": 65.21741092858173,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 36.2252645798843,
+    "task": {
+      "id": "E94",
+      "skill": "text",
+      "deadline": 62.2252645798843,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 36.662226841415375,
+    "task": {
+      "id": "E95",
+      "skill": "code",
+      "deadline": 77.66222684141538,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 37.15801341895947,
+    "task": {
+      "id": "E96",
+      "skill": "code",
+      "deadline": 71.15801341895947,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 37.43294633747064,
+    "task": {
+      "id": "E97",
+      "skill": "math",
+      "deadline": 75.43294633747064,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 37.79097389798634,
+    "task": {
+      "id": "E98",
+      "skill": "code",
+      "deadline": 62.79097389798634,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 38.213649346226745,
+    "task": {
+      "id": "E99",
+      "skill": "text",
+      "deadline": 68.21364934622675,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 38.9325993057357,
+    "task": {
+      "id": "E100",
+      "skill": "math",
+      "deadline": 69.93259930573569,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 39.00666168598796,
+    "task": {
+      "id": "E101",
+      "skill": "text",
+      "deadline": 74.00666168598795,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 39.026562550677376,
+    "task": {
+      "id": "E102",
+      "skill": "text",
+      "deadline": 61.026562550677376,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 39.174875389351115,
+    "task": {
+      "id": "E103",
+      "skill": "math",
+      "deadline": 64.17487538935112,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 39.40713878973969,
+    "task": {
+      "id": "E104",
+      "skill": "math",
+      "deadline": 66.40713878973969,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 39.70983764537331,
+    "task": {
+      "id": "E105",
+      "skill": "code",
+      "deadline": 61.70983764537331,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 41.02632327356178,
+    "task": {
+      "id": "E106",
+      "skill": "math",
+      "deadline": 62.02632327356178,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 41.03375381449106,
+    "task": {
+      "id": "E107",
+      "skill": "text",
+      "deadline": 78.03375381449106,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 41.19969317109408,
+    "task": {
+      "id": "E108",
+      "skill": "text",
+      "deadline": 76.19969317109408,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 41.24714111101202,
+    "task": {
+      "id": "E109",
+      "skill": "text",
+      "deadline": 71.24714111101201,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 41.48555703549011,
+    "task": {
+      "id": "E110",
+      "skill": "text",
+      "deadline": 78.4855570354901,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 41.75275959248819,
+    "task": {
+      "id": "E111",
+      "skill": "math",
+      "deadline": 61.75275959248819,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 41.95096682153186,
+    "task": {
+      "id": "E112",
+      "skill": "text",
+      "deadline": 78.95096682153186,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 42.3581530638206,
+    "task": {
+      "id": "E113",
+      "skill": "math",
+      "deadline": 87.3581530638206,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 42.72872082268843,
+    "task": {
+      "id": "E114",
+      "skill": "math",
+      "deadline": 82.72872082268843,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 43.10439915518161,
+    "task": {
+      "id": "E115",
+      "skill": "text",
+      "deadline": 76.10439915518161,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 43.431459623243406,
+    "task": {
+      "id": "E116",
+      "skill": "math",
+      "deadline": 75.4314596232434,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 43.6953351100991,
+    "task": {
+      "id": "E117",
+      "skill": "text",
+      "deadline": 79.69533511009911,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 44.14233732426549,
+    "task": {
+      "id": "E118",
+      "skill": "math",
+      "deadline": 66.1423373242655,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 44.44682003522304,
+    "task": {
+      "id": "E119",
+      "skill": "math",
+      "deadline": 84.44682003522304,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 44.744686969911214,
+    "task": {
+      "id": "E120",
+      "skill": "math",
+      "deadline": 70.74468696991121,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 44.784914771064095,
+    "task": {
+      "id": "E121",
+      "skill": "code",
+      "deadline": 72.7849147710641,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 44.89067758738743,
+    "task": {
+      "id": "E122",
+      "skill": "text",
+      "deadline": 74.89067758738743,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 44.92640041245558,
+    "task": {
+      "id": "E123",
+      "skill": "text",
+      "deadline": 76.92640041245558,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 45.4027767799766,
+    "task": {
+      "id": "E124",
+      "skill": "math",
+      "deadline": 75.40277677997659,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 45.490157108509436,
+    "task": {
+      "id": "E125",
+      "skill": "math",
+      "deadline": 87.49015710850944,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 45.96665569951039,
+    "task": {
+      "id": "E126",
+      "skill": "code",
+      "deadline": 69.9666556995104,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 45.97218905351131,
+    "task": {
+      "id": "E127",
+      "skill": "math",
+      "deadline": 71.9721890535113,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 46.0577143051889,
+    "task": {
+      "id": "E128",
+      "skill": "text",
+      "deadline": 76.05771430518891,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 46.28030228781264,
+    "task": {
+      "id": "E129",
+      "skill": "code",
+      "deadline": 76.28030228781265,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 47.121191057625474,
+    "task": {
+      "id": "E130",
+      "skill": "code",
+      "deadline": 77.12119105762548,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 47.37388683559421,
+    "task": {
+      "id": "E131",
+      "skill": "text",
+      "deadline": 84.37388683559422,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 47.49450572538409,
+    "task": {
+      "id": "E132",
+      "skill": "code",
+      "deadline": 72.49450572538409,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 48.2312103790946,
+    "task": {
+      "id": "E133",
+      "skill": "code",
+      "deadline": 92.23121037909459,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 48.49925725650456,
+    "task": {
+      "id": "E134",
+      "skill": "text",
+      "deadline": 89.49925725650456,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 48.54443921278055,
+    "task": {
+      "id": "E135",
+      "skill": "code",
+      "deadline": 77.54443921278056,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 48.65521854989387,
+    "task": {
+      "id": "E136",
+      "skill": "code",
+      "deadline": 86.65521854989387,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 49.02075360415398,
+    "task": {
+      "id": "E137",
+      "skill": "math",
+      "deadline": 83.02075360415398,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 49.025716877847884,
+    "task": {
+      "id": "E138",
+      "skill": "math",
+      "deadline": 75.02571687784788,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 49.29498950510372,
+    "task": {
+      "id": "E139",
+      "skill": "math",
+      "deadline": 85.29498950510373,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 50.52991430321787,
+    "task": {
+      "id": "E140",
+      "skill": "text",
+      "deadline": 77.52991430321788,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 50.68758704170504,
+    "task": {
+      "id": "E141",
+      "skill": "code",
+      "deadline": 70.68758704170503,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 50.69657244225659,
+    "task": {
+      "id": "E142",
+      "skill": "math",
+      "deadline": 83.69657244225658,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 52.24495016886941,
+    "task": {
+      "id": "E143",
+      "skill": "text",
+      "deadline": 96.24495016886941,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 52.62121917669416,
+    "task": {
+      "id": "E144",
+      "skill": "text",
+      "deadline": 79.62121917669415,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 53.11130192602921,
+    "task": {
+      "id": "E145",
+      "skill": "math",
+      "deadline": 88.11130192602921,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 54.73221941222092,
+    "task": {
+      "id": "E146",
+      "skill": "code",
+      "deadline": 92.73221941222093,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 54.88924666514055,
+    "task": {
+      "id": "E147",
+      "skill": "code",
+      "deadline": 83.88924666514055,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 55.291484548555886,
+    "task": {
+      "id": "E148",
+      "skill": "text",
+      "deadline": 94.29148454855589,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 55.49584769705736,
+    "task": {
+      "id": "E149",
+      "skill": "text",
+      "deadline": 76.49584769705736,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 55.682224868879196,
+    "task": {
+      "id": "E150",
+      "skill": "math",
+      "deadline": 76.68222486887919,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 56.28384406442897,
+    "task": {
+      "id": "E151",
+      "skill": "text",
+      "deadline": 87.28384406442896,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 56.57850788022871,
+    "task": {
+      "id": "E152",
+      "skill": "code",
+      "deadline": 93.57850788022871,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 56.981487242287265,
+    "task": {
+      "id": "E153",
+      "skill": "text",
+      "deadline": 91.98148724228727,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 57.15411877320127,
+    "task": {
+      "id": "E154",
+      "skill": "math",
+      "deadline": 77.15411877320128,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 58.05814590989793,
+    "task": {
+      "id": "E155",
+      "skill": "code",
+      "deadline": 93.05814590989793,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 58.58168583674543,
+    "task": {
+      "id": "E156",
+      "skill": "code",
+      "deadline": 79.58168583674544,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 59.19589880762851,
+    "task": {
+      "id": "E157",
+      "skill": "text",
+      "deadline": 81.19589880762851,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 59.19591790336637,
+    "task": {
+      "id": "E158",
+      "skill": "code",
+      "deadline": 99.19591790336636,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 59.679096134497414,
+    "task": {
+      "id": "E159",
+      "skill": "math",
+      "deadline": 84.67909613449741,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 59.72233128027425,
+    "task": {
+      "id": "E160",
+      "skill": "text",
+      "deadline": 93.72233128027425,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 60.11778762902269,
+    "task": {
+      "id": "E161",
+      "skill": "code",
+      "deadline": 86.1177876290227,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 60.26476564350512,
+    "task": {
+      "id": "E162",
+      "skill": "math",
+      "deadline": 85.26476564350511,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 60.43764489339078,
+    "task": {
+      "id": "E163",
+      "skill": "code",
+      "deadline": 89.43764489339078,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 60.66406502429649,
+    "task": {
+      "id": "E164",
+      "skill": "math",
+      "deadline": 89.66406502429649,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 60.670335441250515,
+    "task": {
+      "id": "E165",
+      "skill": "math",
+      "deadline": 83.67033544125051,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 61.99167183794573,
+    "task": {
+      "id": "E166",
+      "skill": "code",
+      "deadline": 93.99167183794573,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 62.229457187638566,
+    "task": {
+      "id": "E167",
+      "skill": "text",
+      "deadline": 103.22945718763856,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 62.340658214754875,
+    "task": {
+      "id": "E168",
+      "skill": "code",
+      "deadline": 104.34065821475488,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 62.973499453293705,
+    "task": {
+      "id": "E169",
+      "skill": "code",
+      "deadline": 106.9734994532937,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 62.98183977449068,
+    "task": {
+      "id": "E170",
+      "skill": "code",
+      "deadline": 105.98183977449068,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 63.27331770461895,
+    "task": {
+      "id": "E171",
+      "skill": "code",
+      "deadline": 99.27331770461895,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 63.470734377091375,
+    "task": {
+      "id": "E172",
+      "skill": "text",
+      "deadline": 108.47073437709138,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 63.57971296617724,
+    "task": {
+      "id": "E173",
+      "skill": "code",
+      "deadline": 92.57971296617724,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 63.58655116681173,
+    "task": {
+      "id": "E174",
+      "skill": "text",
+      "deadline": 96.58655116681173,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 63.628465625216755,
+    "task": {
+      "id": "E175",
+      "skill": "math",
+      "deadline": 102.62846562521676,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 63.870016723147245,
+    "task": {
+      "id": "E176",
+      "skill": "math",
+      "deadline": 104.87001672314724,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 64.92100476861842,
+    "task": {
+      "id": "E177",
+      "skill": "code",
+      "deadline": 87.92100476861842,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 65.20999955653515,
+    "task": {
+      "id": "E178",
+      "skill": "math",
+      "deadline": 89.20999955653515,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 65.58740695434547,
+    "task": {
+      "id": "E179",
+      "skill": "math",
+      "deadline": 107.58740695434547,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 65.62553445667855,
+    "task": {
+      "id": "E180",
+      "skill": "math",
+      "deadline": 89.62553445667855,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 65.68092089415079,
+    "task": {
+      "id": "E181",
+      "skill": "text",
+      "deadline": 85.68092089415079,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 65.87081694781143,
+    "task": {
+      "id": "E182",
+      "skill": "math",
+      "deadline": 107.87081694781143,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 66.94287680514081,
+    "task": {
+      "id": "E183",
+      "skill": "text",
+      "deadline": 105.94287680514081,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 66.95551377444302,
+    "task": {
+      "id": "E184",
+      "skill": "text",
+      "deadline": 103.95551377444302,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 67.06433449750642,
+    "task": {
+      "id": "E185",
+      "skill": "math",
+      "deadline": 88.06433449750642,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 67.13962356937259,
+    "task": {
+      "id": "E186",
+      "skill": "code",
+      "deadline": 98.13962356937259,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 67.39113226134877,
+    "task": {
+      "id": "E187",
+      "skill": "text",
+      "deadline": 110.39113226134877,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 68.73089830970287,
+    "task": {
+      "id": "E188",
+      "skill": "math",
+      "deadline": 99.73089830970287,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 68.91715287447192,
+    "task": {
+      "id": "E189",
+      "skill": "text",
+      "deadline": 113.91715287447192,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 69.83907782249437,
+    "task": {
+      "id": "E190",
+      "skill": "text",
+      "deadline": 91.83907782249437,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 70.1121382782021,
+    "task": {
+      "id": "E191",
+      "skill": "math",
+      "deadline": 102.1121382782021,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 70.22226298261879,
+    "task": {
+      "id": "E192",
+      "skill": "code",
+      "deadline": 112.22226298261879,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 70.40517539634838,
+    "task": {
+      "id": "E193",
+      "skill": "code",
+      "deadline": 111.40517539634838,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 71.01071536390589,
+    "task": {
+      "id": "E194",
+      "skill": "text",
+      "deadline": 108.01071536390589,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 71.14636698228958,
+    "task": {
+      "id": "E195",
+      "skill": "code",
+      "deadline": 95.14636698228958,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 71.32833604844733,
+    "task": {
+      "id": "E196",
+      "skill": "math",
+      "deadline": 101.32833604844733,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 71.39067446379552,
+    "task": {
+      "id": "E197",
+      "skill": "code",
+      "deadline": 114.39067446379552,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 71.4034893888567,
+    "task": {
+      "id": "E198",
+      "skill": "math",
+      "deadline": 108.4034893888567,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 71.8483830998905,
+    "task": {
+      "id": "E199",
+      "skill": "text",
+      "deadline": 91.8483830998905,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 72.27780838555265,
+    "task": {
+      "id": "E200",
+      "skill": "code",
+      "deadline": 101.27780838555265,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 72.63408544383837,
+    "task": {
+      "id": "E201",
+      "skill": "code",
+      "deadline": 93.63408544383837,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 72.83253191481718,
+    "task": {
+      "id": "E202",
+      "skill": "text",
+      "deadline": 94.83253191481718,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 73.49999599632798,
+    "task": {
+      "id": "E203",
+      "skill": "text",
+      "deadline": 113.49999599632798,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 73.60407271510553,
+    "task": {
+      "id": "E204",
+      "skill": "math",
+      "deadline": 110.60407271510553,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 74.94526916903342,
+    "task": {
+      "id": "E205",
+      "skill": "math",
+      "deadline": 117.94526916903342,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 75.01424310470044,
+    "task": {
+      "id": "E206",
+      "skill": "code",
+      "deadline": 97.01424310470044,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 75.38669929981299,
+    "task": {
+      "id": "E207",
+      "skill": "text",
+      "deadline": 95.38669929981299,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 75.5094691899589,
+    "task": {
+      "id": "E208",
+      "skill": "text",
+      "deadline": 108.5094691899589,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 76.89471537390322,
+    "task": {
+      "id": "E209",
+      "skill": "math",
+      "deadline": 115.89471537390322,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 77.36971267631121,
+    "task": {
+      "id": "E210",
+      "skill": "code",
+      "deadline": 117.36971267631121,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 78.28588704663095,
+    "task": {
+      "id": "E211",
+      "skill": "math",
+      "deadline": 102.28588704663095,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 78.34985327979197,
+    "task": {
+      "id": "E212",
+      "skill": "text",
+      "deadline": 111.34985327979197,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 78.73984457016272,
+    "task": {
+      "id": "E213",
+      "skill": "math",
+      "deadline": 103.73984457016272,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 78.7880502125091,
+    "task": {
+      "id": "E214",
+      "skill": "text",
+      "deadline": 106.7880502125091,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 78.93712158310805,
+    "task": {
+      "id": "E215",
+      "skill": "text",
+      "deadline": 100.93712158310805,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 79.60254790151703,
+    "task": {
+      "id": "E216",
+      "skill": "math",
+      "deadline": 102.60254790151703,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 79.89963143074857,
+    "task": {
+      "id": "E217",
+      "skill": "code",
+      "deadline": 100.89963143074857,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 80.09864370742986,
+    "task": {
+      "id": "E218",
+      "skill": "text",
+      "deadline": 109.09864370742986,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 80.86289476059015,
+    "task": {
+      "id": "E219",
+      "skill": "text",
+      "deadline": 101.86289476059015,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 81.26481403502999,
+    "task": {
+      "id": "E220",
+      "skill": "math",
+      "deadline": 102.26481403502999,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 82.41756808163412,
+    "task": {
+      "id": "E221",
+      "skill": "code",
+      "deadline": 124.41756808163412,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 82.76594494165398,
+    "task": {
+      "id": "E222",
+      "skill": "code",
+      "deadline": 127.76594494165398,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 82.84907116383847,
+    "task": {
+      "id": "E223",
+      "skill": "math",
+      "deadline": 112.84907116383847,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 83.23638197245623,
+    "task": {
+      "id": "E224",
+      "skill": "math",
+      "deadline": 126.23638197245623,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 83.35376388049507,
+    "task": {
+      "id": "E225",
+      "skill": "math",
+      "deadline": 116.35376388049507,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 83.45288192954247,
+    "task": {
+      "id": "E226",
+      "skill": "code",
+      "deadline": 104.45288192954247,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 83.83574701205657,
+    "task": {
+      "id": "E227",
+      "skill": "math",
+      "deadline": 105.83574701205657,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 84.53469795025,
+    "task": {
+      "id": "E228",
+      "skill": "math",
+      "deadline": 120.53469795025,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 84.53906417489767,
+    "task": {
+      "id": "E229",
+      "skill": "code",
+      "deadline": 122.53906417489767,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 84.72594117194991,
+    "task": {
+      "id": "E230",
+      "skill": "code",
+      "deadline": 127.72594117194991,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 86.1656551130429,
+    "task": {
+      "id": "E231",
+      "skill": "code",
+      "deadline": 124.1656551130429,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 86.39243983689352,
+    "task": {
+      "id": "E232",
+      "skill": "text",
+      "deadline": 125.39243983689352,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 86.77718373683872,
+    "task": {
+      "id": "E233",
+      "skill": "code",
+      "deadline": 126.77718373683872,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 87.87353124094732,
+    "task": {
+      "id": "E234",
+      "skill": "text",
+      "deadline": 120.87353124094732,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 87.88768512409533,
+    "task": {
+      "id": "E235",
+      "skill": "code",
+      "deadline": 108.88768512409533,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 88.61553439958593,
+    "task": {
+      "id": "E236",
+      "skill": "code",
+      "deadline": 122.61553439958593,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 89.01679710373523,
+    "task": {
+      "id": "E237",
+      "skill": "text",
+      "deadline": 134.01679710373523,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 89.23626807882944,
+    "task": {
+      "id": "E238",
+      "skill": "code",
+      "deadline": 122.23626807882944,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 89.3447868428488,
+    "task": {
+      "id": "E239",
+      "skill": "text",
+      "deadline": 122.3447868428488,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 89.8499158725219,
+    "task": {
+      "id": "E240",
+      "skill": "text",
+      "deadline": 114.8499158725219,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 90.51002374143373,
+    "task": {
+      "id": "E241",
+      "skill": "code",
+      "deadline": 113.51002374143373,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 91.21153160133692,
+    "task": {
+      "id": "E242",
+      "skill": "math",
+      "deadline": 116.21153160133692,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 91.2733124521092,
+    "task": {
+      "id": "E243",
+      "skill": "text",
+      "deadline": 125.2733124521092,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 91.83089612569195,
+    "task": {
+      "id": "E244",
+      "skill": "text",
+      "deadline": 113.83089612569195,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 93.24597910611709,
+    "task": {
+      "id": "E245",
+      "skill": "math",
+      "deadline": 132.2459791061171,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 93.53308114346468,
+    "task": {
+      "id": "E246",
+      "skill": "text",
+      "deadline": 121.53308114346468,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 93.86496515612372,
+    "task": {
+      "id": "E247",
+      "skill": "code",
+      "deadline": 138.86496515612373,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 93.86551715667923,
+    "task": {
+      "id": "E248",
+      "skill": "code",
+      "deadline": 129.86551715667923,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 93.9637383747611,
+    "task": {
+      "id": "E249",
+      "skill": "text",
+      "deadline": 114.9637383747611,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 94.4599538158065,
+    "task": {
+      "id": "E250",
+      "skill": "math",
+      "deadline": 133.4599538158065,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 94.64422519705812,
+    "task": {
+      "id": "E251",
+      "skill": "code",
+      "deadline": 119.64422519705812,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 95.37292651434203,
+    "task": {
+      "id": "E252",
+      "skill": "code",
+      "deadline": 120.37292651434203,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 95.63487681926803,
+    "task": {
+      "id": "E253",
+      "skill": "math",
+      "deadline": 115.63487681926803,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 96.10127195440835,
+    "task": {
+      "id": "E254",
+      "skill": "math",
+      "deadline": 121.10127195440835,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 96.73467284377182,
+    "task": {
+      "id": "E255",
+      "skill": "code",
+      "deadline": 128.73467284377182,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 97.12109901537153,
+    "task": {
+      "id": "E256",
+      "skill": "text",
+      "deadline": 129.12109901537153,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 98.0588851341146,
+    "task": {
+      "id": "E257",
+      "skill": "text",
+      "deadline": 127.0588851341146,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 98.14553237108177,
+    "task": {
+      "id": "E258",
+      "skill": "math",
+      "deadline": 121.14553237108177,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 98.3247530844682,
+    "task": {
+      "id": "E259",
+      "skill": "code",
+      "deadline": 131.3247530844682,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 99.20157186086736,
+    "task": {
+      "id": "E260",
+      "skill": "math",
+      "deadline": 133.20157186086738,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 99.45815254556243,
+    "task": {
+      "id": "E261",
+      "skill": "text",
+      "deadline": 123.45815254556243,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 99.70500247498146,
+    "task": {
+      "id": "E262",
+      "skill": "math",
+      "deadline": 142.70500247498146,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 100.31982871098226,
+    "task": {
+      "id": "E263",
+      "skill": "math",
+      "deadline": 137.31982871098228,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 100.68233244891476,
+    "task": {
+      "id": "E264",
+      "skill": "code",
+      "deadline": 140.68233244891476,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 100.71023884142231,
+    "task": {
+      "id": "E265",
+      "skill": "math",
+      "deadline": 127.71023884142231,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 100.924207704446,
+    "task": {
+      "id": "E266",
+      "skill": "math",
+      "deadline": 134.92420770444602,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 101.33084858777083,
+    "task": {
+      "id": "E267",
+      "skill": "text",
+      "deadline": 144.33084858777084,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 101.88653555731631,
+    "task": {
+      "id": "E268",
+      "skill": "text",
+      "deadline": 141.8865355573163,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 102.69261775747404,
+    "task": {
+      "id": "E269",
+      "skill": "code",
+      "deadline": 136.69261775747404,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 103.06094350563308,
+    "task": {
+      "id": "E270",
+      "skill": "math",
+      "deadline": 144.06094350563308,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 103.15653585089534,
+    "task": {
+      "id": "E271",
+      "skill": "code",
+      "deadline": 133.15653585089535,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 103.25168125662597,
+    "task": {
+      "id": "E272",
+      "skill": "math",
+      "deadline": 137.25168125662597,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 106.40583784002126,
+    "task": {
+      "id": "E273",
+      "skill": "math",
+      "deadline": 135.40583784002126,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 106.52110809714333,
+    "task": {
+      "id": "E274",
+      "skill": "code",
+      "deadline": 150.52110809714333,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 106.7486779562041,
+    "task": {
+      "id": "E275",
+      "skill": "math",
+      "deadline": 128.74867795620412,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 106.99949877129568,
+    "task": {
+      "id": "E276",
+      "skill": "math",
+      "deadline": 148.9994987712957,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 107.16252949598949,
+    "task": {
+      "id": "E277",
+      "skill": "text",
+      "deadline": 143.16252949598947,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 107.4697534352055,
+    "task": {
+      "id": "E278",
+      "skill": "math",
+      "deadline": 134.46975343520552,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 108.31867755291864,
+    "task": {
+      "id": "E279",
+      "skill": "math",
+      "deadline": 133.31867755291864,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 108.35001681112618,
+    "task": {
+      "id": "E280",
+      "skill": "text",
+      "deadline": 136.35001681112618,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 110.02691123609584,
+    "task": {
+      "id": "E281",
+      "skill": "math",
+      "deadline": 147.02691123609583,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 110.24871761030725,
+    "task": {
+      "id": "E282",
+      "skill": "math",
+      "deadline": 140.24871761030727,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 111.8090620380958,
+    "task": {
+      "id": "E283",
+      "skill": "text",
+      "deadline": 151.80906203809582,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 112.24370359039169,
+    "task": {
+      "id": "E284",
+      "skill": "math",
+      "deadline": 133.2437035903917,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 112.33425407896743,
+    "task": {
+      "id": "E285",
+      "skill": "text",
+      "deadline": 136.33425407896743,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 112.70967510748291,
+    "task": {
+      "id": "E286",
+      "skill": "code",
+      "deadline": 149.7096751074829,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 112.89080687675218,
+    "task": {
+      "id": "E287",
+      "skill": "math",
+      "deadline": 152.89080687675218,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 113.07153329716002,
+    "task": {
+      "id": "E288",
+      "skill": "text",
+      "deadline": 139.07153329716002,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 113.08237005574486,
+    "task": {
+      "id": "E289",
+      "skill": "code",
+      "deadline": 133.08237005574486,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 113.51189002136081,
+    "task": {
+      "id": "E290",
+      "skill": "code",
+      "deadline": 137.5118900213608,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 114.44332708525442,
+    "task": {
+      "id": "E291",
+      "skill": "code",
+      "deadline": 136.44332708525442,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 114.95180574691945,
+    "task": {
+      "id": "E292",
+      "skill": "text",
+      "deadline": 150.95180574691943,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 115.07161482296507,
+    "task": {
+      "id": "E293",
+      "skill": "math",
+      "deadline": 138.07161482296507,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 116.6481592876402,
+    "task": {
+      "id": "E294",
+      "skill": "code",
+      "deadline": 136.6481592876402,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 116.9547530812298,
+    "task": {
+      "id": "E295",
+      "skill": "math",
+      "deadline": 161.9547530812298,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 117.56172686698538,
+    "task": {
+      "id": "E296",
+      "skill": "text",
+      "deadline": 137.5617268669854,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 117.82722453839844,
+    "task": {
+      "id": "E297",
+      "skill": "text",
+      "deadline": 141.82722453839844,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 118.00989277994897,
+    "task": {
+      "id": "E298",
+      "skill": "math",
+      "deadline": 163.00989277994898,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 118.25314279486679,
+    "task": {
+      "id": "E299",
+      "skill": "text",
+      "deadline": 140.2531427948668,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 118.55809440942251,
+    "task": {
+      "id": "E300",
+      "skill": "text",
+      "deadline": 147.5580944094225,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 119.65351388139084,
+    "task": {
+      "id": "E301",
+      "skill": "code",
+      "deadline": 154.65351388139084,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 119.73135960769335,
+    "task": {
+      "id": "E302",
+      "skill": "code",
+      "deadline": 151.73135960769335,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 119.86188946691479,
+    "task": {
+      "id": "E303",
+      "skill": "math",
+      "deadline": 147.8618894669148,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 120.47478595292473,
+    "task": {
+      "id": "E304",
+      "skill": "code",
+      "deadline": 140.47478595292472,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 120.72023748750138,
+    "task": {
+      "id": "E305",
+      "skill": "code",
+      "deadline": 160.72023748750138,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 120.75525547528011,
+    "task": {
+      "id": "E306",
+      "skill": "code",
+      "deadline": 150.7552554752801,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 121.22316781873909,
+    "task": {
+      "id": "E307",
+      "skill": "math",
+      "deadline": 160.22316781873909,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 121.65814300982717,
+    "task": {
+      "id": "E308",
+      "skill": "code",
+      "deadline": 150.65814300982717,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 122.24606005562089,
+    "task": {
+      "id": "E309",
+      "skill": "code",
+      "deadline": 157.2460600556209,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 122.79349729447924,
+    "task": {
+      "id": "E310",
+      "skill": "code",
+      "deadline": 162.79349729447924,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 123.2137927088146,
+    "task": {
+      "id": "E311",
+      "skill": "text",
+      "deadline": 145.2137927088146,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 123.83656116751256,
+    "task": {
+      "id": "E312",
+      "skill": "text",
+      "deadline": 168.83656116751257,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 123.91868962518468,
+    "task": {
+      "id": "E313",
+      "skill": "math",
+      "deadline": 165.9186896251847,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 124.26100846794098,
+    "task": {
+      "id": "E314",
+      "skill": "code",
+      "deadline": 163.261008467941,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 124.32217822881769,
+    "task": {
+      "id": "E315",
+      "skill": "math",
+      "deadline": 168.32217822881768,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 124.5524545832787,
+    "task": {
+      "id": "E316",
+      "skill": "math",
+      "deadline": 161.5524545832787,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 125.35155172711421,
+    "task": {
+      "id": "E317",
+      "skill": "text",
+      "deadline": 160.3515517271142,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 125.4952238070828,
+    "task": {
+      "id": "E318",
+      "skill": "math",
+      "deadline": 147.4952238070828,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 126.10658521374833,
+    "task": {
+      "id": "E319",
+      "skill": "text",
+      "deadline": 156.10658521374833,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 126.45904836409304,
+    "task": {
+      "id": "E320",
+      "skill": "text",
+      "deadline": 165.45904836409304,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 127.06477703422154,
+    "task": {
+      "id": "E321",
+      "skill": "math",
+      "deadline": 161.06477703422155,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 127.09942848135832,
+    "task": {
+      "id": "E322",
+      "skill": "math",
+      "deadline": 151.0994284813583,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 127.20943429074872,
+    "task": {
+      "id": "E323",
+      "skill": "math",
+      "deadline": 165.20943429074873,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 127.32957784202188,
+    "task": {
+      "id": "E324",
+      "skill": "code",
+      "deadline": 170.32957784202188,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 127.38814146561735,
+    "task": {
+      "id": "E325",
+      "skill": "code",
+      "deadline": 159.38814146561737,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 128.13825592297246,
+    "task": {
+      "id": "E326",
+      "skill": "text",
+      "deadline": 170.13825592297246,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 128.8708083431964,
+    "task": {
+      "id": "E327",
+      "skill": "math",
+      "deadline": 151.8708083431964,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 129.96292211821773,
+    "task": {
+      "id": "E328",
+      "skill": "code",
+      "deadline": 163.96292211821773,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 131.0165029490667,
+    "task": {
+      "id": "E329",
+      "skill": "text",
+      "deadline": 152.0165029490667,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 131.49565595525303,
+    "task": {
+      "id": "E330",
+      "skill": "code",
+      "deadline": 167.49565595525303,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 132.2923754269461,
+    "task": {
+      "id": "E331",
+      "skill": "text",
+      "deadline": 160.2923754269461,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 132.33753712993453,
+    "task": {
+      "id": "E332",
+      "skill": "text",
+      "deadline": 155.33753712993453,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 132.4343584704983,
+    "task": {
+      "id": "E333",
+      "skill": "text",
+      "deadline": 170.4343584704983,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 132.71002495374225,
+    "task": {
+      "id": "E334",
+      "skill": "text",
+      "deadline": 166.71002495374225,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 133.58892166710442,
+    "task": {
+      "id": "E335",
+      "skill": "code",
+      "deadline": 162.58892166710442,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 133.631852080664,
+    "task": {
+      "id": "E336",
+      "skill": "math",
+      "deadline": 154.631852080664,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 133.83348614411364,
+    "task": {
+      "id": "E337",
+      "skill": "math",
+      "deadline": 166.83348614411364,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 134.88929464697895,
+    "task": {
+      "id": "E338",
+      "skill": "text",
+      "deadline": 156.88929464697895,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 135.06386299344297,
+    "task": {
+      "id": "E339",
+      "skill": "code",
+      "deadline": 178.06386299344297,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 135.08235320117043,
+    "task": {
+      "id": "E340",
+      "skill": "text",
+      "deadline": 169.08235320117043,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 135.49274301175225,
+    "task": {
+      "id": "E341",
+      "skill": "text",
+      "deadline": 176.49274301175225,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 136.1516372917292,
+    "task": {
+      "id": "E342",
+      "skill": "math",
+      "deadline": 164.1516372917292,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 136.61948252036086,
+    "task": {
+      "id": "E343",
+      "skill": "math",
+      "deadline": 175.61948252036086,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 136.6374392914552,
+    "task": {
+      "id": "E344",
+      "skill": "math",
+      "deadline": 164.6374392914552,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 136.66104626305864,
+    "task": {
+      "id": "E345",
+      "skill": "code",
+      "deadline": 165.66104626305864,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 136.8253237455347,
+    "task": {
+      "id": "E346",
+      "skill": "math",
+      "deadline": 169.8253237455347,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 136.92153762458864,
+    "task": {
+      "id": "E347",
+      "skill": "math",
+      "deadline": 159.92153762458864,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 136.9314043699465,
+    "task": {
+      "id": "E348",
+      "skill": "code",
+      "deadline": 179.9314043699465,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 136.96632730061935,
+    "task": {
+      "id": "E349",
+      "skill": "code",
+      "deadline": 174.96632730061935,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 137.16697944099334,
+    "task": {
+      "id": "E350",
+      "skill": "text",
+      "deadline": 179.16697944099334,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 137.50563349307342,
+    "task": {
+      "id": "E351",
+      "skill": "code",
+      "deadline": 162.50563349307342,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 138.37351778536743,
+    "task": {
+      "id": "E352",
+      "skill": "code",
+      "deadline": 163.37351778536743,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 138.38484317193715,
+    "task": {
+      "id": "E353",
+      "skill": "text",
+      "deadline": 177.38484317193715,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 138.63035830205462,
+    "task": {
+      "id": "E354",
+      "skill": "code",
+      "deadline": 159.63035830205462,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 138.95270823431906,
+    "task": {
+      "id": "E355",
+      "skill": "math",
+      "deadline": 160.95270823431906,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 138.99991475682293,
+    "task": {
+      "id": "E356",
+      "skill": "code",
+      "deadline": 170.99991475682293,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 139.32169191424197,
+    "task": {
+      "id": "E357",
+      "skill": "math",
+      "deadline": 170.32169191424197,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 139.41757999988874,
+    "task": {
+      "id": "E358",
+      "skill": "math",
+      "deadline": 184.41757999988874,
+      "deps": [],
+      "target": null
+    }
+  },
+  {
+    "type": "request",
+    "time": 140.12054031688135,
+    "task": {
+      "id": "E359",
+      "skill": "text",
+      "deadline": 176.12054031688135,
+      "deps": [],
+      "target": null
+    }
+  }
+]

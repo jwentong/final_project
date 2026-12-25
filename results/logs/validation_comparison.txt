@@ -1,0 +1,9 @@
+1 {'static': 0.8221, 'random': 0.8602, 'round_robin': 0.8626, 'least_load': 0.8432, 'custom': 0.8855}
+2 {'static': 0.8259, 'random': 0.8676, 'round_robin': 0.8692, 'least_load': 0.8683, 'custom': 0.9086}
+3 {'static': 0.8558, 'random': 0.8648, 'round_robin': 0.8645, 'least_load': 0.8662, 'custom': 0.8989}
+4 {'static': 0.3926, 'random': 0.3994, 'round_robin': 0.3996, 'least_load': 0.4015, 'custom': 0.4253}
+5 {'static': 0.7422, 'random': 0.741, 'round_robin': 0.7408, 'least_load': 0.7413, 'custom': 0.827}
+6 {'static': 0.8173, 'random': 0.864, 'round_robin': 0.8647, 'least_load': 0.8412, 'custom': 0.9116}
+7 {'static': 0.7418, 'random': 0.7984, 'round_robin': 0.7967, 'least_load': 0.7722, 'custom': 0.879}
+8 {'static': 0.7378, 'random': 0.7635, 'round_robin': 0.7537, 'least_load': 0.776, 'custom': 0.8565}
+mean P {'static': 0.74192, 'random': 0.76986, 'round_robin': 0.76897, 'least_load': 0.76374, 'custom': 0.82405}

@@ -1,0 +1,8 @@
+test_already_installed_does_not_backup_itself (test_windows_tools.DesktopInstallTests.test_already_installed_does_not_backup_itself) ... ok
+test_existing_directory_is_backed_up_without_losing_files (test_windows_tools.DesktopInstallTests.test_existing_directory_is_backed_up_without_losing_files) ... ok
+test_source_inside_old_target_is_staged_before_rename (test_windows_tools.DesktopInstallTests.test_source_inside_old_target_is_staged_before_rename) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.010s
+
+OK

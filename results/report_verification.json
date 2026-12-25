@@ -1,0 +1,16 @@
+{
+  "pages": 12,
+  "all_pages_visually_reviewed": true,
+  "template_cover_preserved": true,
+  "student_id_single_line": true,
+  "charts_readable": true,
+  "source": "report/REPORT.docx",
+  "docx_sha256": "5c0f234ad7ee14b70171a9864b9c70cad6d7212115760ce1a64a018e1fa08972",
+  "pdf_sha256": "007699db4fd7fc70683ec11058e9ed83b80de8c83d4dff6b3e7215ad75e6487b",
+  "pending_user_fields": [
+    "actual GitHub PR URL",
+    "confirm course section 03",
+    "personal review and handwritten signature"
+  ],
+  "note": "PDF is preview until actual PR URL is inserted and exported again."
+}

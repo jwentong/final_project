@@ -1,0 +1,97 @@
+test_cancel_frees_slot_and_terminal_is_idempotent (test_switch.SwitchTests.test_cancel_frees_slot_and_terminal_is_idempotent) ... FAIL
+test_custom_waits_for_feasible_fast_slot (test_switch.SwitchTests.test_custom_waits_for_feasible_fast_slot) ... FAIL
+test_deadline_tie_and_release (test_switch.SwitchTests.test_deadline_tie_and_release) ... FAIL
+test_dependency_diamond (test_switch.SwitchTests.test_dependency_diamond) ... FAIL
+test_missing_target_rejected_even_with_matching_other_node (test_switch.SwitchTests.test_missing_target_rejected_even_with_matching_other_node) ... FAIL
+test_offline_waits_for_recovery (test_switch.SwitchTests.test_offline_waits_for_recovery) ... FAIL
+test_random_seed_is_per_switch_and_repeatable (test_switch.SwitchTests.test_random_seed_is_per_switch_and_repeatable) ... FAIL
+test_reregister_preserves_occupancy (test_switch.SwitchTests.test_reregister_preserves_occupancy) ... FAIL
+test_same_node_recovery_rejects_premature_old_receipt (test_switch.SwitchTests.test_same_node_recovery_rejects_premature_old_receipt) ... FAIL
+test_snapshot_is_independent_and_busy_nodes_are_discoverable (test_switch.SwitchTests.test_snapshot_is_independent_and_busy_nodes_are_discoverable) ... FAIL
+
+======================================================================
+FAIL: test_cancel_frees_slot_and_terminal_is_idempotent (test_switch.SwitchTests.test_cancel_frees_slot_and_terminal_is_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30bb4aac6cd6/final_project/student_tests/test_switch.py", line 47, in test_cancel_frees_slot_and_terminal_is_idempotent
+    self.assertEqual(self.send('cancel', 1, id='one'),
+AssertionError: None != [['cancelled', 'one'], ['start', 'two', 'A']]
+
+======================================================================
+FAIL: test_custom_waits_for_feasible_fast_slot (test_switch.SwitchTests.test_custom_waits_for_feasible_fast_slot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30bb4aac6cd6/final_project/student_tests/test_switch.py", line 101, in test_custom_waits_for_feasible_fast_slot
+    self.assertEqual(self.send('request', mode='custom', task=job('urgent', deadline=6)), [])
+AssertionError: None != []
+
+======================================================================
+FAIL: test_deadline_tie_and_release (test_switch.SwitchTests.test_deadline_tie_and_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30bb4aac6cd6/final_project/student_tests/test_switch.py", line 28, in test_deadline_tie_and_release
+    self.assertEqual(self.send('done', 2, id='due', agent='A'),
+AssertionError: None != [['expire', 'due'], ['start', 'next', 'A']]
+
+======================================================================
+FAIL: test_dependency_diamond (test_switch.SwitchTests.test_dependency_diamond)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30bb4aac6cd6/final_project/student_tests/test_switch.py", line 77, in test_dependency_diamond
+    self.assertEqual(self.send('done', 2, id='root', agent='A'),
+AssertionError: None != [['result', 'root'], ['start', 'left', 'A'], ['start', 'right', 'A']]
+
+======================================================================
+FAIL: test_missing_target_rejected_even_with_matching_other_node (test_switch.SwitchTests.test_missing_target_rejected_even_with_matching_other_node)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30bb4aac6cd6/final_project/student_tests/test_switch.py", line 94, in test_missing_target_rejected_even_with_matching_other_node
+    self.assertEqual(self.send('request', task=job('one', target='B')), [['reject', 'one']])
+AssertionError: None != [['reject', 'one']]
+
+======================================================================
+FAIL: test_offline_waits_for_recovery (test_switch.SwitchTests.test_offline_waits_for_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30bb4aac6cd6/final_project/student_tests/test_switch.py", line 56, in test_offline_waits_for_recovery
+    self.assertEqual(self.send('offline', 1, id='A'), [])
+AssertionError: None != []
+
+======================================================================
+FAIL: test_random_seed_is_per_switch_and_repeatable (test_switch.SwitchTests.test_random_seed_is_per_switch_and_repeatable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30bb4aac6cd6/final_project/student_tests/test_switch.py", line 113, in test_random_seed_is_per_switch_and_repeatable
+    self.assertTrue(all(isinstance(actions, list) and len(actions) == 1 for actions in first))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_reregister_preserves_occupancy (test_switch.SwitchTests.test_reregister_preserves_occupancy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30bb4aac6cd6/final_project/student_tests/test_switch.py", line 37, in test_reregister_preserves_occupancy
+    self.assertEqual(self.send('register', 1, agent=node(capacity=1)), [])
+AssertionError: None != []
+
+======================================================================
+FAIL: test_same_node_recovery_rejects_premature_old_receipt (test_switch.SwitchTests.test_same_node_recovery_rejects_premature_old_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30bb4aac6cd6/final_project/student_tests/test_switch.py", line 66, in test_same_node_recovery_rejects_premature_old_receipt
+    self.assertEqual(self.send('register', 2, agent=node(delay=4)), [['start', 'one', 'A']])
+AssertionError: None != [['start', 'one', 'A']]
+
+======================================================================
+FAIL: test_snapshot_is_independent_and_busy_nodes_are_discoverable (test_switch.SwitchTests.test_snapshot_is_independent_and_busy_nodes_are_discoverable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30bb4aac6cd6/final_project/student_tests/test_switch.py", line 86, in test_snapshot_is_independent_and_busy_nodes_are_discoverable
+    self.assertEqual(self.send('discover', skill='math', target=None), [['found', ['A']]])
+AssertionError: None != [['found', ['A']]]
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.004s
+
+FAILED (failures=10)
+
+exit_code=1

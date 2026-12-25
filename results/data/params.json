@@ -1,0 +1,41 @@
+{
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46
+ ],
+ "strategies": [
+  "random",
+  "round_robin",
+  "least_load",
+  "custom"
+ ],
+ "scales": [
+  0.5,
+  1,
+  2,
+  4,
+  8,
+  16
+ ],
+ "node_counts": [
+  2,
+  4,
+  6,
+  10,
+  14,
+  20
+ ],
+ "fault_counts": [
+  0,
+  2,
+  4,
+  6,
+  8
+ ],
+ "fault_at": 30,
+ "business": "scenario(1, seed, 200)",
+ "python": "3.12.15"
+}

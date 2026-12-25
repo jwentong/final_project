@@ -1,0 +1,29 @@
+{'type': 'register', 'time': 0, 'agent': {'id': 'A', 'skills': ['math'], 'capacity': 1, 'delay': 2, 'cost': 2}} [] {'online': ['A'], 'waiting': [], 'active': {}}
+{'type': 'register', 'time': 0, 'agent': {'id': 'B', 'skills': ['math'], 'capacity': 1, 'delay': 2, 'cost': 2}} [] {'online': ['A', 'B'], 'waiting': [], 'active': {}}
+{'type': 'discover', 'time': 0, 'skill': 'math', 'target': None} [['found', ['A', 'B']]] {'online': ['A', 'B'], 'waiting': [], 'active': {}}
+{'type': 'request', 'time': 0, 'task': {'id': 'T1', 'skill': 'math', 'deadline': 20, 'deps': [], 'target': 'B'}} [['start', 'T1', 'B']] {'online': ['A', 'B'], 'waiting': [], 'active': {'T1': 'B'}}
+{'type': 'done', 'time': 2, 'id': 'T1', 'agent': 'B'} [['result', 'T1']] {'online': ['A', 'B'], 'waiting': [], 'active': {}}
+{'type': 'done', 'time': 3, 'id': 'T1', 'agent': 'B'} [] {'online': ['A', 'B'], 'waiting': [], 'active': {}}
+1 {'T1': 'B'} [] 0 8
+2 {'T1': 'B'} [] 0 8
+3 {'T1': 'B'} [] 0 8
+4 {'T1': 'B'} [] 0 8
+5 {'T1': 'B'} [] 0 8
+6 {} [] 1 8
+[[{"type": "register", "time": 0, "agent": {"id": "A", "skills": ["math"], "capacity": 1, "delay": 3, "cost": 3}}, []], [{"type": "register", "time": 0, "agent": {"id": "B", "skills": ["math"], "capacity": 1, "delay": 5, "cost": 5}}, []], [{"type": "register", "time": 0, "agent": {"id": "C", "skills": ["log"], "capacity": 2, "delay": 4, "cost": 2}}, []], [{"type": "request", "time": 0, "task": {"id": "T1", "skill": "math", "deadline": 12, "deps": [], "target": null}}, [["start", "T1", "A"]]], [{"type": "tick", "time": 1}, []], [{"type": "offline", "time": 1, "id": "A"}, [["start", "T1", "B"]]], [{"type": "tick", "time": 2}, []], [{"type": "tick", "time": 3}, []], [{"type": "done", "time": 3, "id": "T1", "agent": "A"}, []], [{"type": "tick", "time": 4}, []], [{"type": "tick", "time": 5}, []], [{"type": "tick", "time": 6}, []], [{"type": "done", "time": 6, "id": "T1", "agent": "B"}, [["result", "T1"]]]]
+custom 0 []
+custom 0 []
+custom 0 [['start', 'loose', 'B']]
+custom 1 []
+custom 3 [['result', 'loose']]
+custom 4 []
+custom 5 [['expire', 'urgent']]
+custom 6 []
+static 0 []
+static 0 []
+static 0 [['start', 'loose', 'A']]
+static 1 [['start', 'urgent', 'B']]
+static 3 []
+static 4 [['result', 'urgent']]
+static 5 []
+static 6 [['result', 'loose']]

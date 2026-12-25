@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>AgentSwitch · 交换实验台</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1220px;padding:28px;background:#eff4f7;color:#173149;font:15px/1.6 "Microsoft YaHei",sans-serif}
+header,section,.row{display:flex;align-items:center;gap:15px;flex-wrap:wrap}header{justify-content:space-between}
+h1{font:700 32px Arial;margin:0}small{color:#536d82;font-size:14px}button,select,input{font:inherit;border:1px solid #cad8df;border-radius:7px;padding:7px 13px;background:white;color:inherit}
+button{cursor:pointer}button:hover{border-color:#039981;color:#007567}.primary{background:#076e65;color:white}.primary:hover{background:#09544c;color:white}
+section,article{background:white;padding:20px 24px;border-radius:13px;margin-top:18px;border:1px solid #dbe5ea}section{justify-content:space-between}
+#metrics{background:#12324a;color:white}#metrics b{font: bold 25px Consolas;margin-left:13px;color:#78e4ce}
+main{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}h2{font-size:18px;margin:0 0 15px}
+#map{display:grid;grid-template-columns:25% 25% 50%;align-items:center;min-height:314px}
+.hub{background:#143950;color:white;padding:20px 5px;text-align:center;border-radius:9px}
+.node{border:1px solid #bfdad9;background:#f1faf9;border-radius:9px;padding:10px 14px;margin:6px 0}
+.off{background:#f2f4f6;color:#778897}.node button{float:right;font-size:13px;padding:4px 8px}
+.path{text-align:center;color:#788fa2;border-bottom:2px dashed #c0d0dc;margin:6px 0;position:relative}
+.path.live{color:#007969;border-bottom:4px solid #009a85;font-weight:bold}.path:after{content:"▶";position:absolute;right:0;bottom:-13px}
+#events{height:380px;overflow:auto}p{padding:9px 0;margin:0;border-bottom:1px solid #e4eaee;overflow-wrap:anywhere}p b{color:#007466}time{display:inline-block;width:50px;color:#657a90;font-family:Consolas}
+@media(max-width:900px){main{display:block}body{padding:12px}article{padding:14px}.node button{float:none;display:block}}
+</style>
+<header><div><h1>AgentSwitch</h1><small>现代交换原理　/　任务交换实验台</small></div><div class="row"><button onclick="act('demo')">故障改派示例</button><button onclick="act('reset')">重置</button><button class="primary" onclick="act('next')">推进 1 秒 →</button></div></header>
+<section id="metrics"></section>
+<section><label>路由　<select id="mode" onchange="act('mode')"><option value="custom">自定义</option><option value="static">静态</option><option value="least_load">最小负载</option><option value="round_robin">轮询</option><option value="random">随机</option></select></label>
+<label>服务　<select id="skill"><option value="math">数学计算</option><option value="log">日志分析</option><option value="audio">语音转写</option></select></label>
+<label>允许时长　<input type="number" id="ttl" min="1" max="999" value="12" style="width:86px"> 秒</label><button class="primary" onclick="act('send')">＋ 发起任务</button></section>
+<main><article><h2>转发路径与节点负载</h2><div id="map"></div><p id="queue"></p><small>青色实线表示正在执行。点击节点上下线可观察改派。</small></article>
+<article><h2>事件与执行结果</h2><div id="events"></div><small>最近 80 条事件，时间为仿真秒</small></article></main>
+<script>
+const el=id=>document.getElementById(id)
+const words={start:'派发',result:'已交付',reject:'无匹配，拒绝',expire:'已超时',cancelled:'已取消'}
+async function act(cmd,id){
+const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd,id,mode:el('mode').value,skill:el('skill').value,ttl:el('ttl').value})})
+if(!res.ok)return alert('请填写 1 至 999 秒的整数时长')
+const s=await res.json();el('mode').value=s.mode
+el('metrics').innerHTML=['仿真时间|'+s.t+' s','在线节点|'+s.online.length+'/3','成功 / 提交|'+s.success+'/'+s.n,'累计费用|'+s.cost].map(v=>'<div>'+v.replace('|','<b>')+'</b></div>').join('')
+el('map').innerHTML='<div class="hub" style="grid-row:1/4">请求方<br>↓<br>Switch</div>'+Object.values(s.nodes).map(a=>{
+let on=s.online.includes(a.id),jobs=Object.keys(s.active).filter(k=>s.active[k]==a.id)
+return '<div class="path '+(jobs.length?'live':'')+'">'+(jobs.join(' · ')||'')+'</div><div class="node '+(on?'':'off')+'"><button onclick="act(\'toggle\',\''+a.id+'\')">'+(on?'下线':'上线')+'</button><b>'+a.id+'　'+a.skills+'</b><br>占用 '+jobs.length+' / '+a.capacity+'<br><small>耗时 '+a.delay+' s　费用 '+a.cost+'</small></div>'}).join('')
+el('queue').textContent='等待队列　'+(s.waiting.join(' → ')||'空')
+el('events').innerHTML=s.log.reverse().map(([e,a])=>{
+let text={tick:'时钟推进',register:e.agent?.id+' 上线',offline:e.id+' 离线',request:e.task?.id+' 请求 '+e.task?.skill,done:e.agent+' 返回 '+e.id}[e.type]
+let result=a.map(([op,k,n])=>words[op]+' '+k+(n?' → '+n:'')).join('，')
+if(!result&&e.type=='done')result='忽略失效回执'
+if(!result&&e.type=='request')result='进入队列'
+return '<p><time>'+e.time+' s</time>'+text+' <b>'+result+'</b></p>'}).join('')
+}
+act('state')
+</script></html>

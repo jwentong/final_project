@@ -1,0 +1,12 @@
+﻿[test_priority_expire]
+test_expire_priority: PASS
+[test_join_deps]
+test_join_deps: PASS
+[test_agent_capacity_queue]
+test_capacity_queue: PASS
+[test_cancel_waiting]
+test_cancel_waiting: FAIL - 排队任务取消必须回 cancelled，实际 []
+[test_reregister_wakes_queue]
+test_reregister_wakes_queue: FAIL - 节点恢复后未唤醒等待任务，实际 []
+
+自拟测试 3/5 通过

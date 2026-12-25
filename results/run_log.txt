@@ -1,0 +1,21 @@
+﻿实验1 到达率 -> 按时完成率
+  写出 results\arrival_rate.csv（32 行）
+实验2 节点数 -> 平均服务时延
+  写出 results\node_count.csv（28 行）
+实验3 故障比例 -> 完成率
+  写出 results\offline_ratio.csv（20 行）
+实验4 策略 -> 单位成功成本
+  写出 results\strategy_cost.csv（4 行）
+  写出 results\fig1_arrival_rate.png
+  写出 results\fig2_node_count.png
+  写出 results\fig3_offline_ratio.png
+  写出 results\fig4_strategy_cost.png
+
+关键结论
+  到达率: 最优 custom = 100.000
+  节点数: 最优 custom = 3.128
+  故障比例: 最优 random = 100.000
+  random       单位成功成本 4.634  完成率 87.3%
+  round_robin  单位成功成本 4.658  完成率 87.3%
+  least_load   单位成功成本 3.972  完成率 89.5%
+  custom       单位成功成本 2.739  完成率 93.8%

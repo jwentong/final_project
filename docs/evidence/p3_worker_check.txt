@@ -1,0 +1,9 @@
+$ python results/p3_worker_check.py --linux-limits
+local limit: CPUs=1, RLIMIT_AS=201326592 bytes
+原版 Channel 强制单次响应 4 秒 / 64 KiB；本地约束不是教师 Docker 容器。
+H2, size=2000, seed=404: {'rate': 1.0, 'latency': 0.13036688192786733, 'cost': 4.815, 'fairness': 0.8192176973648201, 'blocked': 0.0, 'throughput': 11.428571428571429, 'utilization': 0.18265934065934067}
+formula score=3.539486/3.75, elapsed=0.7262s, max round-trip=37.439ms, worker exit=0
+H8, size=600, seed=606: {'rate': 0.9733333333333334, 'latency': 0.273298842118139, 'cost': 4.876712328767123, 'fairness': 0.8473763110086622, 'blocked': 0.0, 'throughput': 2.584070796460177, 'utilization': 0.11194171082513248}
+formula score=3.422391/3.75, elapsed=0.1759s, max round-trip=26.332ms, worker exit=0
+child max RSS=14080 KiB
+exit=0

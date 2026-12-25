@@ -1,0 +1,62 @@
+$ python -m unittest student_tests.test_p3_custom_policy -v
+test_custom_avoids_infeasible_cheap_node (student_tests.test_p3_custom_policy.CustomPolicyTest.test_custom_avoids_infeasible_cheap_node) ... FAIL
+test_custom_repeatable_under_ties (student_tests.test_p3_custom_policy.CustomPolicyTest.test_custom_repeatable_under_ties) ... ok
+test_custom_waits_for_fast_node_instead_of_wasting_cost (student_tests.test_p3_custom_policy.CustomPolicyTest.test_custom_waits_for_fast_node_instead_of_wasting_cost) ... FAIL
+test_deadline_equality_not_feasible_but_static_unchanged (student_tests.test_p3_custom_policy.CustomPolicyTest.test_deadline_equality_not_feasible_but_static_unchanged) ... FAIL
+test_target_restriction_preserved (student_tests.test_p3_custom_policy.CustomPolicyTest.test_target_restriction_preserved) ... ok
+
+======================================================================
+FAIL: test_custom_avoids_infeasible_cheap_node (student_tests.test_p3_custom_policy.CustomPolicyTest.test_custom_avoids_infeasible_cheap_node)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9bab74b4b455/final_project/student_tests/test_p3_custom_policy.py", line 13, in test_custom_avoids_infeasible_cheap_node
+    self.assertEqual(send(sw, "request", 1, mode="custom",
+AssertionError: Lists differ: [['start', 'urgent', 'a-slow']] != [['start', 'urgent', 'z-fast']]
+
+First differing element 0:
+['start', 'urgent', 'a-slow']
+['start', 'urgent', 'z-fast']
+
+- [['start', 'urgent', 'a-slow']]
+?                        - ^^^
+
++ [['start', 'urgent', 'z-fast']]
+?                       +++  ^
+
+
+======================================================================
+FAIL: test_custom_waits_for_fast_node_instead_of_wasting_cost (student_tests.test_p3_custom_policy.CustomPolicyTest.test_custom_waits_for_fast_node_instead_of_wasting_cost)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9bab74b4b455/final_project/student_tests/test_p3_custom_policy.py", line 22, in test_custom_waits_for_fast_node_instead_of_wasting_cost
+    self.assertEqual(send(sw, "request", 1, mode="custom",
+AssertionError: Lists differ: [['start', 'second', 'z-slow']] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+['start', 'second', 'z-slow']
+
+- [['start', 'second', 'z-slow']]
++ []
+
+======================================================================
+FAIL: test_deadline_equality_not_feasible_but_static_unchanged (student_tests.test_p3_custom_policy.CustomPolicyTest.test_deadline_equality_not_feasible_but_static_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9bab74b4b455/final_project/student_tests/test_p3_custom_policy.py", line 35, in test_deadline_equality_not_feasible_but_static_unchanged
+    self.assertEqual(send(sw, "request", 1, mode=mode,
+AssertionError: Lists differ: [['start', 'equal', 'worker']] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+['start', 'equal', 'worker']
+
+- [['start', 'equal', 'worker']]
++ []
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=3)
+exit=1
+8241ea29669f9d2504e94178ff6968eaa117e6593c84a0c6ccd4b44850c63601  student.py

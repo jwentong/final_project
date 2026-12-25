@@ -1,0 +1,24 @@
+{
+  "selected": "fair_a",
+  "weights": [
+    1.5,
+    0.14,
+    0.1,
+    0.45
+  ],
+  "selection_rule": "开发集按 SCORING.md 公式的八类模拟得分之和最大，固定后验证",
+  "development_seeds": [
+    101,
+    202,
+    303
+  ],
+  "validation_seeds": [
+    404,
+    505,
+    606,
+    707
+  ],
+  "development_score30": 26.643745764717387,
+  "baseline_score30": 25.747395853922292,
+  "student_sha256": "21ff821152d3caa9522e5671268782d1f9048962d37289c20715f2e47b1f8e3d"
+}

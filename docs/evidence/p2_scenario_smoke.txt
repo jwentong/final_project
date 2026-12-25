@@ -1,0 +1,50 @@
+$ python demo.py --group 1 --size 100 --seed 42
+random {'rate': 1.0, 'latency': 0.14451202024921614, 'cost': 5.33, 'fairness': 0.8060621129679779, 'blocked': 0.0, 'throughput': 0.31746031746031744, 'utilization': 0.06634920634920635}
+round_robin {'rate': 1.0, 'latency': 0.1657482970244432, 'cost': 5.42, 'fairness': 0.7460916813098848, 'blocked': 0.0, 'throughput': 0.31746031746031744, 'utilization': 0.07222222222222222}
+least_load {'rate': 1.0, 'latency': 0.15183748820319565, 'cost': 4.78, 'fairness': 0.6539667117793455, 'blocked': 0.0, 'throughput': 0.3225806451612903, 'utilization': 0.06596774193548387}
+custom {'rate': 1.0, 'latency': 0.15183748820319565, 'cost': 4.78, 'fairness': 0.6539667117793455, 'blocked': 0.0, 'throughput': 0.3225806451612903, 'utilization': 0.06596774193548387}
+exit=0
+$ python demo.py --group 2 --size 2000 --seed 42
+random {'rate': 0.9995, 'latency': 0.1947662824091856, 'cost': 5.9654827413706855, 'fairness': 0.802399923125727, 'blocked': 0.0, 'throughput': 10.465968586387435, 'utilization': 0.26287752349162075}
+round_robin {'rate': 0.9995, 'latency': 0.19458055578738548, 'cost': 5.908454227113557, 'fairness': 0.8027547239443228, 'blocked': 0.0, 'throughput': 10.576719576719576, 'utilization': 0.2636029666597352}
+least_load {'rate': 1.0, 'latency': 0.16763259789232188, 'cost': 5.7235, 'fairness': 0.7457157869335203, 'blocked': 0.0, 'throughput': 10.582010582010582, 'utilization': 0.22880709780273098}
+custom {'rate': 1.0, 'latency': 0.16763259789232188, 'cost': 5.7235, 'fairness': 0.7457157869335203, 'blocked': 0.0, 'throughput': 10.582010582010582, 'utilization': 0.22880709780273098}
+exit=0
+$ python demo.py --group 3 --size 400 --seed 42
+random {'rate': 1.0, 'latency': 0.16518058244334555, 'cost': 5.885, 'fairness': 0.8292171963641642, 'blocked': 0.0, 'throughput': 2.73972602739726, 'utilization': 0.3020723568668774}
+round_robin {'rate': 1.0, 'latency': 0.17038125927042316, 'cost': 5.875, 'fairness': 0.8006637277089259, 'blocked': 0.0, 'throughput': 2.73972602739726, 'utilization': 0.31348788198103267}
+least_load {'rate': 1.0, 'latency': 0.1662788676067254, 'cost': 5.885, 'fairness': 0.807959136210827, 'blocked': 0.0, 'throughput': 2.73972602739726, 'utilization': 0.3085704250087812}
+custom {'rate': 1.0, 'latency': 0.1662788676067254, 'cost': 5.885, 'fairness': 0.807959136210827, 'blocked': 0.0, 'throughput': 2.73972602739726, 'utilization': 0.3085704250087812}
+exit=0
+$ python demo.py --group 4 --size 400 --seed 42
+random {'rate': 0.475, 'latency': 0.7472883389874851, 'cost': 6.594736842105263, 'fairness': 0.8890464185741258, 'blocked': 0.0, 'throughput': 2.923076923076923, 'utilization': 0.24023668639053256}
+round_robin {'rate': 0.475, 'latency': 0.7486021827414109, 'cost': 6.610526315789474, 'fairness': 0.8808876922105913, 'blocked': 0.0, 'throughput': 2.923076923076923, 'utilization': 0.2445759368836292}
+least_load {'rate': 0.4725, 'latency': 0.7473132478066828, 'cost': 6.645502645502646, 'fairness': 0.8860047730688365, 'blocked': 0.0, 'throughput': 2.8636363636363638, 'utilization': 0.23931623931623933}
+custom {'rate': 0.4725, 'latency': 0.7473132478066828, 'cost': 6.645502645502646, 'fairness': 0.8860047730688365, 'blocked': 0.0, 'throughput': 2.8636363636363638, 'utilization': 0.23931623931623933}
+exit=0
+$ python demo.py --group 5 --size 500 --seed 42
+random {'rate': 0.782, 'latency': 0.5426938860280802, 'cost': 6.4961636828644505, 'fairness': 0.984002564180115, 'blocked': 0.0, 'throughput': 7.2407407407407405, 'utilization': 0.5282331511839709}
+round_robin {'rate': 0.782, 'latency': 0.5418927224673549, 'cost': 6.491048593350383, 'fairness': 0.9853321099648673, 'blocked': 0.0, 'throughput': 7.2407407407407405, 'utilization': 0.5282331511839709}
+least_load {'rate': 0.782, 'latency': 0.542652743936693, 'cost': 6.483375959079284, 'fairness': 0.9854658457173276, 'blocked': 0.0, 'throughput': 7.2407407407407405, 'utilization': 0.5282331511839709}
+custom {'rate': 0.782, 'latency': 0.542652743936693, 'cost': 6.483375959079284, 'fairness': 0.9854658457173276, 'blocked': 0.0, 'throughput': 7.2407407407407405, 'utilization': 0.5282331511839709}
+exit=0
+$ python demo.py --group 6 --size 300 --seed 42
+random {'rate': 1.0, 'latency': 0.1433056258884511, 'cost': 5.623333333333333, 'fairness': 0.7186102948082124, 'blocked': 0.0, 'throughput': 0.6302521008403361, 'utilization': 0.074983699195827}
+round_robin {'rate': 1.0, 'latency': 0.1447832729680145, 'cost': 5.59, 'fairness': 0.6992945271281001, 'blocked': 0.0, 'throughput': 0.6302521008403361, 'utilization': 0.07449467507063681}
+least_load {'rate': 1.0, 'latency': 0.12637178761372125, 'cost': 5.8133333333333335, 'fairness': 0.6533540632567508, 'blocked': 0.0, 'throughput': 0.6302521008403361, 'utilization': 0.06438817648337318}
+custom {'rate': 1.0, 'latency': 0.12637178761372125, 'cost': 5.8133333333333335, 'fairness': 0.6533540632567508, 'blocked': 0.0, 'throughput': 0.6302521008403361, 'utilization': 0.06438817648337318}
+exit=0
+$ python demo.py --group 7 --size 400 --seed 42
+random {'rate': 0.9475, 'latency': 0.34732777909277246, 'cost': 6.002638522427441, 'fairness': 0.7264610804798518, 'blocked': 0.0, 'throughput': 0.9266503667481663, 'utilization': 0.08721792456611488}
+round_robin {'rate': 0.96, 'latency': 0.32115762977831736, 'cost': 5.9765625, 'fairness': 0.7490977658601901, 'blocked': 0.0, 'throughput': 0.9504950495049505, 'utilization': 0.08789157604285018}
+least_load {'rate': 0.9675, 'latency': 0.28647148867376715, 'cost': 5.9328165374677, 'fairness': 0.5997555041053475, 'blocked': 0.0, 'throughput': 0.9347826086956522, 'utilization': 0.07258256117842718}
+custom {'rate': 0.9675, 'latency': 0.28647148867376715, 'cost': 5.9328165374677, 'fairness': 0.5997555041053475, 'blocked': 0.0, 'throughput': 0.9347826086956522, 'utilization': 0.07258256117842718}
+exit=0
+$ python demo.py --group 8 --size 600 --seed 42
+random {'rate': 0.935, 'latency': 0.3871185784006271, 'cost': 5.932263814616756, 'fairness': 0.7606163528366549, 'blocked': 0.0, 'throughput': 2.116981132075472, 'utilization': 0.1402827600759654}
+round_robin {'rate': 0.9066666666666666, 'latency': 0.376907931147908, 'cost': 5.944852941176471, 'fairness': 0.7683342782305371, 'blocked': 0.0, 'throughput': 2.0528301886792453, 'utilization': 0.1378771892804389}
+least_load {'rate': 0.935, 'latency': 0.3316046953064377, 'cost': 5.4866310160427805, 'fairness': 0.6881143103497244, 'blocked': 0.0, 'throughput': 2.308641975308642, 'utilization': 0.12547826487807126}
+custom {'rate': 0.935, 'latency': 0.3316046953064377, 'cost': 5.4866310160427805, 'fairness': 0.6881143103497244, 'blocked': 0.0, 'throughput': 2.308641975308642, 'utilization': 0.12547826487807126}
+exit=0
+$ sha256sum student.py
+8241ea29669f9d2504e94178ff6968eaa117e6593c84a0c6ccd4b44850c63601  student.py

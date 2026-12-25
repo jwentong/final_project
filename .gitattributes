@@ -1,0 +1,6 @@
+student.py text eol=lf
+simulator.py text eol=lf
+results/p5/*.gz binary
+frontend/* text eol=lf
+student_tests/* text eol=lf
+results/*.py text eol=lf

@@ -1,0 +1,2 @@
+Independent log verification PASS: 85 input sets, 340 runs, 163200 tasks, 331009 event records, 68 summary rows.
+External event sequence, input SHA, actual task endpoints, latency, starts, cost and aggregate metrics cross-checked.

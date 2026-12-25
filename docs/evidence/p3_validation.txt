@@ -1,0 +1,20 @@
+$ python results/p3_policy_study.py --phase validation --selected fair_a
+validation: H1 complete (16 runs)
+validation: H2 complete (32 runs)
+validation: H3 complete (48 runs)
+validation: H4 complete (64 runs)
+validation: H5 complete (80 runs)
+validation: H6 complete (96 runs)
+validation: H7 complete (112 runs)
+validation: H8 complete (128 runs)
+         custom: R=89.837% L=0.3019 C=5.644 J=0.8759 simulated=26.0666/30
+         random: R=87.704% L=0.3652 C=6.197 J=0.8235 simulated=25.1963/30
+     least_load: R=87.814% L=0.3499 C=6.158 J=0.7743 simulated=25.1764/30
+    round_robin: R=87.465% L=0.3668 C=6.167 J=0.8246 simulated=25.1749/30
+
+real	0m16.637s
+user	0m16.569s
+sys	0m0.062s
+exit=0
+$ sha256sum student.py
+21ff821152d3caa9522e5671268782d1f9048962d37289c20715f2e47b1f8e3d  student.py

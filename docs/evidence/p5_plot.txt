@@ -1,0 +1,2 @@
+Font: Noto Sans CJK JP
+Generated four PNG and four SVG figures: /workspace/scratch/9bab74b4b455/final_project/results/p5/figures

@@ -1,0 +1,28 @@
+F.F
+======================================================================
+FAIL: test_capacity_decrease_preserves_sessions (test_review.ReviewTests.test_capacity_decrease_preserves_sessions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests/test_review.py", line 28, in test_capacity_decrease_preserves_sessions
+    self.assertEqual(c.state()["metrics"]["utilization"], 1)
+AssertionError: 2.0 != 1
+
+======================================================================
+FAIL: test_same_node_restart (test_review.ReviewTests.test_same_node_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests/test_review.py", line 16, in test_same_node_restart
+    self.assertEqual(send("done", 5, id="x", agent="A"), [])
+AssertionError: Lists differ: [['result', 'x']] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+['result', 'x']
+
+- [['result', 'x']]
++ []
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+FAILED (failures=2)

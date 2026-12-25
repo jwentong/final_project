@@ -1,0 +1,182 @@
+{
+  "seeds": [
+    811,
+    822,
+    833,
+    844,
+    855
+  ],
+  "policies": [
+    "random",
+    "round_robin",
+    "least_load",
+    "custom"
+  ],
+  "skills": [
+    "math",
+    "search",
+    "code"
+  ],
+  "profiles": [
+    [
+      2,
+      3,
+      7
+    ],
+    [
+      2,
+      6,
+      4
+    ],
+    [
+      2,
+      9,
+      2
+    ]
+  ],
+  "requests_per_run": 480,
+  "batch_size": 8,
+  "first_arrival_s": 1,
+  "offline_time_s": 41,
+  "plan": {
+    "E1": [
+      [
+        "rate_0.5",
+        18,
+        16,
+        0,
+        0.5
+      ],
+      [
+        "rate_1",
+        18,
+        8,
+        0,
+        1.0
+      ],
+      [
+        "rate_2",
+        18,
+        4,
+        0,
+        2.0
+      ],
+      [
+        "rate_4",
+        18,
+        2,
+        0,
+        4.0
+      ],
+      [
+        "rate_8",
+        18,
+        1,
+        0,
+        8.0
+      ]
+    ],
+    "E2": [
+      [
+        "nodes_9",
+        9,
+        2,
+        0,
+        9
+      ],
+      [
+        "nodes_18",
+        18,
+        2,
+        0,
+        18
+      ],
+      [
+        "nodes_27",
+        27,
+        2,
+        0,
+        27
+      ],
+      [
+        "nodes_36",
+        36,
+        2,
+        0,
+        36
+      ],
+      [
+        "nodes_45",
+        45,
+        2,
+        0,
+        45
+      ]
+    ],
+    "E3": [
+      [
+        "offline_0",
+        18,
+        2,
+        0,
+        0.0
+      ],
+      [
+        "offline_3",
+        18,
+        2,
+        3,
+        16.666666666666668
+      ],
+      [
+        "offline_6",
+        18,
+        2,
+        6,
+        33.333333333333336
+      ],
+      [
+        "offline_9",
+        18,
+        2,
+        9,
+        50.0
+      ],
+      [
+        "offline_12",
+        18,
+        2,
+        12,
+        66.66666666666667
+      ],
+      [
+        "offline_15",
+        18,
+        2,
+        15,
+        83.33333333333333
+      ]
+    ],
+    "E4": [
+      [
+        "reference",
+        18,
+        2,
+        0,
+        0
+      ]
+    ]
+  },
+  "core_sha256": "1150b31463475409ce611ee541d8d3c0b0a2003545798302a8e583d3e098a027",
+  "simulator_sha256": "29a24e015bb5ce5a5922323a17d737c891205116b1126e2737cc234f5beb18ac",
+  "runs": 340,
+  "unique_input_policy": 280,
+  "python": "3.12.14",
+  "definitions": {
+    "latency": "teacher normalized penalty",
+    "mean_success_latency_s": "actual result minus request; successful only",
+    "cost": "all start cost / successes; None if no success",
+    "nominal_arrival_rate": "batch size / batch interval",
+    "seed_range": "min to max, not CI"
+  }
+}

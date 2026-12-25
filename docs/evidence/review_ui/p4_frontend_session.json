@@ -1,0 +1,754 @@
+{
+  "time": 22,
+  "mode": "least_load",
+  "snapshot": {
+    "online": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05"
+    ],
+    "waiting": [],
+    "active": {}
+  },
+  "nodes": [
+    {
+      "id": "A01",
+      "skills": [
+        "math",
+        "code"
+      ],
+      "capacity": 2,
+      "delay": 5,
+      "cost": 3,
+      "online": true,
+      "busy": 0
+    },
+    {
+      "id": "A02",
+      "skills": [
+        "math",
+        "search"
+      ],
+      "capacity": 3,
+      "delay": 3,
+      "cost": 4,
+      "online": true,
+      "busy": 0
+    },
+    {
+      "id": "A03",
+      "skills": [
+        "search",
+        "text"
+      ],
+      "capacity": 2,
+      "delay": 6,
+      "cost": 2,
+      "online": true,
+      "busy": 0
+    },
+    {
+      "id": "A04",
+      "skills": [
+        "code",
+        "text"
+      ],
+      "capacity": 1,
+      "delay": 4,
+      "cost": 5,
+      "online": true,
+      "busy": 0
+    },
+    {
+      "id": "A05",
+      "skills": [
+        "diagram"
+      ],
+      "capacity": 1,
+      "delay": 2,
+      "cost": 1,
+      "online": true,
+      "busy": 0
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T001",
+      "skill": "math",
+      "deadline": 24,
+      "target": null,
+      "deps": [],
+      "arrival": 0,
+      "terminal": "success",
+      "end": 6,
+      "attempts": [
+        {
+          "agent": "A02",
+          "start": 0,
+          "finish": 3,
+          "cost": 4,
+          "status": "interrupted",
+          "end": 1
+        },
+        {
+          "agent": "A01",
+          "start": 1,
+          "finish": 6,
+          "cost": 3,
+          "status": "success",
+          "end": 6
+        }
+      ],
+      "status": "success",
+      "current_agent": null,
+      "total_cost": 7
+    },
+    {
+      "id": "T002",
+      "skill": "diagram",
+      "deadline": 30,
+      "target": "A05",
+      "deps": [],
+      "arrival": 6,
+      "terminal": "cancelled",
+      "end": 6,
+      "attempts": [
+        {
+          "agent": "A05",
+          "start": 6,
+          "finish": 8,
+          "cost": 1,
+          "status": "cancelled",
+          "end": 6
+        }
+      ],
+      "status": "cancelled",
+      "current_agent": null,
+      "total_cost": 1
+    },
+    {
+      "id": "T003",
+      "skill": "math",
+      "deadline": 41,
+      "target": null,
+      "deps": [],
+      "arrival": 6,
+      "terminal": "success",
+      "end": 11,
+      "attempts": [
+        {
+          "agent": "A01",
+          "start": 6,
+          "finish": 11,
+          "cost": 3,
+          "status": "success",
+          "end": 11
+        }
+      ],
+      "status": "success",
+      "current_agent": null,
+      "total_cost": 3
+    },
+    {
+      "id": "T004",
+      "skill": "code",
+      "deadline": 41,
+      "target": null,
+      "deps": [
+        "T003"
+      ],
+      "arrival": 6,
+      "terminal": "success",
+      "end": 16,
+      "attempts": [
+        {
+          "agent": "A01",
+          "start": 11,
+          "finish": 16,
+          "cost": 3,
+          "status": "success",
+          "end": 16
+        }
+      ],
+      "status": "success",
+      "current_agent": null,
+      "total_cost": 3
+    },
+    {
+      "id": "T005",
+      "skill": "search",
+      "deadline": 41,
+      "target": null,
+      "deps": [
+        "T003"
+      ],
+      "arrival": 6,
+      "terminal": "success",
+      "end": 14,
+      "attempts": [
+        {
+          "agent": "A02",
+          "start": 11,
+          "finish": 14,
+          "cost": 4,
+          "status": "success",
+          "end": 14
+        }
+      ],
+      "status": "success",
+      "current_agent": null,
+      "total_cost": 4
+    },
+    {
+      "id": "T006",
+      "skill": "text",
+      "deadline": 41,
+      "target": null,
+      "deps": [
+        "T004",
+        "T005"
+      ],
+      "arrival": 6,
+      "terminal": "success",
+      "end": 22,
+      "attempts": [
+        {
+          "agent": "A03",
+          "start": 16,
+          "finish": 22,
+          "cost": 2,
+          "status": "success",
+          "end": 22
+        }
+      ],
+      "status": "success",
+      "current_agent": null,
+      "total_cost": 2
+    }
+  ],
+  "metrics": {
+    "submitted": 6,
+    "success": 5,
+    "running": 0,
+    "waiting": 0,
+    "terminal": 6,
+    "cost": 20,
+    "completion_rate": 0.8333333333333334,
+    "cost_per_success": 4,
+    "mean_delay": 9,
+    "utilization": 0.14285714285714285
+  },
+  "logs": [
+    {
+      "seq": 1,
+      "time": 0,
+      "source": "switch",
+      "event": {
+        "type": "register",
+        "time": 0,
+        "mode": "custom",
+        "agent": {
+          "id": "A01",
+          "skills": [
+            "math",
+            "code"
+          ],
+          "capacity": 2,
+          "delay": 5,
+          "cost": 3
+        }
+      },
+      "actions": []
+    },
+    {
+      "seq": 2,
+      "time": 0,
+      "source": "switch",
+      "event": {
+        "type": "register",
+        "time": 0,
+        "mode": "custom",
+        "agent": {
+          "id": "A02",
+          "skills": [
+            "math",
+            "search"
+          ],
+          "capacity": 1,
+          "delay": 3,
+          "cost": 4
+        }
+      },
+      "actions": []
+    },
+    {
+      "seq": 3,
+      "time": 0,
+      "source": "switch",
+      "event": {
+        "type": "register",
+        "time": 0,
+        "mode": "custom",
+        "agent": {
+          "id": "A03",
+          "skills": [
+            "search",
+            "text"
+          ],
+          "capacity": 2,
+          "delay": 6,
+          "cost": 2
+        }
+      },
+      "actions": []
+    },
+    {
+      "seq": 4,
+      "time": 0,
+      "source": "switch",
+      "event": {
+        "type": "register",
+        "time": 0,
+        "mode": "custom",
+        "agent": {
+          "id": "A04",
+          "skills": [
+            "code",
+            "text"
+          ],
+          "capacity": 1,
+          "delay": 4,
+          "cost": 5
+        }
+      },
+      "actions": []
+    },
+    {
+      "seq": 5,
+      "time": 0,
+      "source": "switch",
+      "event": {
+        "type": "request",
+        "time": 0,
+        "mode": "custom",
+        "task": {
+          "id": "T001",
+          "skill": "math",
+          "deadline": 24,
+          "target": null,
+          "deps": []
+        }
+      },
+      "actions": [
+        [
+          "start",
+          "T001",
+          "A02"
+        ]
+      ]
+    },
+    {
+      "seq": 6,
+      "time": 0,
+      "source": "switch",
+      "event": {
+        "type": "discover",
+        "time": 0,
+        "mode": "custom",
+        "skill": "math",
+        "target": null
+      },
+      "actions": [
+        [
+          "found",
+          [
+            "A01",
+            "A02"
+          ]
+        ]
+      ]
+    },
+    {
+      "seq": 7,
+      "time": 1,
+      "source": "switch",
+      "event": {
+        "type": "offline",
+        "time": 1,
+        "mode": "custom",
+        "id": "A02"
+      },
+      "actions": [
+        [
+          "start",
+          "T001",
+          "A01"
+        ]
+      ]
+    },
+    {
+      "seq": 8,
+      "time": 3,
+      "source": "driver",
+      "event": {
+        "type": "discarded_done",
+        "id": "T001",
+        "agent": "A02",
+        "time": 3,
+        "mode": "custom"
+      },
+      "actions": [],
+      "reason": "会话已失效，未传入 Switch"
+    },
+    {
+      "seq": 9,
+      "time": 6,
+      "source": "switch",
+      "event": {
+        "type": "done",
+        "time": 6,
+        "mode": "custom",
+        "id": "T001",
+        "agent": "A01"
+      },
+      "actions": [
+        [
+          "result",
+          "T001"
+        ]
+      ]
+    },
+    {
+      "seq": 10,
+      "time": 6,
+      "source": "switch",
+      "event": {
+        "type": "register",
+        "time": 6,
+        "mode": "custom",
+        "agent": {
+          "id": "A02",
+          "skills": [
+            "math",
+            "search"
+          ],
+          "capacity": 1,
+          "delay": 3,
+          "cost": 4
+        }
+      },
+      "actions": []
+    },
+    {
+      "seq": 11,
+      "time": 6,
+      "source": "switch",
+      "event": {
+        "type": "register",
+        "time": 6,
+        "mode": "custom",
+        "agent": {
+          "id": "A02",
+          "skills": [
+            "math",
+            "search"
+          ],
+          "capacity": 3,
+          "delay": 3,
+          "cost": 4
+        }
+      },
+      "actions": []
+    },
+    {
+      "seq": 12,
+      "time": 6,
+      "source": "switch",
+      "event": {
+        "type": "register",
+        "time": 6,
+        "mode": "custom",
+        "agent": {
+          "id": "A05",
+          "skills": [
+            "diagram"
+          ],
+          "capacity": 1,
+          "delay": 2,
+          "cost": 1
+        }
+      },
+      "actions": []
+    },
+    {
+      "seq": 13,
+      "time": 6,
+      "source": "switch",
+      "event": {
+        "type": "discover",
+        "time": 6,
+        "mode": "custom",
+        "skill": "diagram",
+        "target": "A05"
+      },
+      "actions": [
+        [
+          "found",
+          [
+            "A05"
+          ]
+        ]
+      ]
+    },
+    {
+      "seq": 14,
+      "time": 6,
+      "source": "switch",
+      "event": {
+        "type": "request",
+        "time": 6,
+        "mode": "custom",
+        "task": {
+          "id": "T002",
+          "skill": "diagram",
+          "deadline": 30,
+          "target": "A05",
+          "deps": []
+        }
+      },
+      "actions": [
+        [
+          "start",
+          "T002",
+          "A05"
+        ]
+      ]
+    },
+    {
+      "seq": 15,
+      "time": 6,
+      "source": "switch",
+      "event": {
+        "type": "cancel",
+        "time": 6,
+        "mode": "custom",
+        "id": "T002"
+      },
+      "actions": [
+        [
+          "cancelled",
+          "T002"
+        ]
+      ]
+    },
+    {
+      "seq": 16,
+      "time": 6,
+      "source": "driver",
+      "event": {
+        "type": "mode",
+        "mode": "least_load",
+        "time": 6
+      },
+      "actions": []
+    },
+    {
+      "seq": 17,
+      "time": 6,
+      "source": "switch",
+      "event": {
+        "type": "request",
+        "time": 6,
+        "mode": "least_load",
+        "task": {
+          "id": "T003",
+          "skill": "math",
+          "deadline": 41,
+          "target": null,
+          "deps": []
+        }
+      },
+      "actions": [
+        [
+          "start",
+          "T003",
+          "A01"
+        ]
+      ]
+    },
+    {
+      "seq": 18,
+      "time": 6,
+      "source": "switch",
+      "event": {
+        "type": "request",
+        "time": 6,
+        "mode": "least_load",
+        "task": {
+          "id": "T004",
+          "skill": "code",
+          "deadline": 41,
+          "target": null,
+          "deps": [
+            "T003"
+          ]
+        }
+      },
+      "actions": []
+    },
+    {
+      "seq": 19,
+      "time": 6,
+      "source": "switch",
+      "event": {
+        "type": "request",
+        "time": 6,
+        "mode": "least_load",
+        "task": {
+          "id": "T005",
+          "skill": "search",
+          "deadline": 41,
+          "target": null,
+          "deps": [
+            "T003"
+          ]
+        }
+      },
+      "actions": []
+    },
+    {
+      "seq": 20,
+      "time": 6,
+      "source": "switch",
+      "event": {
+        "type": "request",
+        "time": 6,
+        "mode": "least_load",
+        "task": {
+          "id": "T006",
+          "skill": "text",
+          "deadline": 41,
+          "target": null,
+          "deps": [
+            "T004",
+            "T005"
+          ]
+        }
+      },
+      "actions": []
+    },
+    {
+      "seq": 21,
+      "time": 8,
+      "source": "driver",
+      "event": {
+        "type": "discarded_done",
+        "id": "T002",
+        "agent": "A05",
+        "time": 8,
+        "mode": "least_load"
+      },
+      "actions": [],
+      "reason": "会话已失效，未传入 Switch"
+    },
+    {
+      "seq": 22,
+      "time": 11,
+      "source": "switch",
+      "event": {
+        "type": "done",
+        "time": 11,
+        "mode": "least_load",
+        "id": "T003",
+        "agent": "A01"
+      },
+      "actions": [
+        [
+          "result",
+          "T003"
+        ],
+        [
+          "start",
+          "T004",
+          "A01"
+        ],
+        [
+          "start",
+          "T005",
+          "A02"
+        ]
+      ]
+    },
+    {
+      "seq": 23,
+      "time": 14,
+      "source": "switch",
+      "event": {
+        "type": "done",
+        "time": 14,
+        "mode": "least_load",
+        "id": "T005",
+        "agent": "A02"
+      },
+      "actions": [
+        [
+          "result",
+          "T005"
+        ]
+      ]
+    },
+    {
+      "seq": 24,
+      "time": 16,
+      "source": "switch",
+      "event": {
+        "type": "done",
+        "time": 16,
+        "mode": "least_load",
+        "id": "T004",
+        "agent": "A01"
+      },
+      "actions": [
+        [
+          "result",
+          "T004"
+        ],
+        [
+          "start",
+          "T006",
+          "A03"
+        ]
+      ]
+    },
+    {
+      "seq": 25,
+      "time": 22,
+      "source": "switch",
+      "event": {
+        "type": "done",
+        "time": 22,
+        "mode": "least_load",
+        "id": "T006",
+        "agent": "A03"
+      },
+      "actions": [
+        [
+          "result",
+          "T006"
+        ]
+      ]
+    }
+  ],
+  "log_count": 25,
+  "latest_discovery": {
+    "skill": "diagram",
+    "target": "A05",
+    "nodes": [
+      "A05"
+    ],
+    "time": 6
+  },
+  "next_event_time": 24
+}

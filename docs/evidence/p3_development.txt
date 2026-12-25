@@ -1,0 +1,25 @@
+$ python results/p3_policy_study.py --phase development
+/bin/bash: line 141: /usr/bin/time: No such file or directory
+exit=127
+$ python results/p3_policy_study.py --phase development (retry with shell time)
+development: H1 complete (24 runs)
+development: H2 complete (48 runs)
+development: H3 complete (72 runs)
+development: H4 complete (96 runs)
+development: H5 complete (120 runs)
+development: H6 complete (144 runs)
+development: H7 complete (168 runs)
+development: H8 complete (192 runs)
+         fair_a: R=92.642% L=0.2737 C=5.467 J=0.8874 simulated=26.6437/30
+     balanced_b: R=92.729% L=0.2701 C=5.237 J=0.7903 simulated=26.5451/30
+     balanced_a: R=92.781% L=0.2674 C=5.279 J=0.7688 simulated=26.4803/30
+     speed_cost: R=92.774% L=0.2700 C=5.032 J=0.7005 simulated=26.4354/30
+ deadline_cheap: R=92.315% L=0.3282 C=4.441 J=0.5965 simulated=26.0601/30
+  deadline_load: R=92.405% L=0.3163 C=5.660 J=0.7501 simulated=25.9637/30
+  deadline_fast: R=92.856% L=0.2567 C=5.749 J=0.6052 simulated=25.8780/30
+     least_load: R=91.098% L=0.3187 C=5.823 J=0.7484 simulated=25.7474/30
+
+real	0m23.732s
+user	0m23.630s
+sys	0m0.079s
+exit=0

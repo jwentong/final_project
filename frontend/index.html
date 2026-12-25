@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AgentSwitch · 交换网络操作台</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="31" height="31" fill="none">
+          <path d="M6 8v16M26 8v16M6 8l20 16M26 8 6 24" stroke="currentColor" stroke-width="1.8" opacity=".85"/>
+          <rect x="2" y="4" width="8" height="8" rx="2" fill="currentColor"/>
+          <rect x="22" y="4" width="8" height="8" rx="2" fill="currentColor"/>
+          <rect x="2" y="20" width="8" height="8" rx="2" fill="currentColor"/>
+          <rect x="22" y="20" width="8" height="8" rx="2" fill="currentColor"/>
+        </svg>
+      </div>
+      <div><span class="brand-name">AgentSwitch</span><span class="brand-subtitle">应用层任务交换</span></div>
+    </div>
+    <span class="header-status"><span class="dot online"></span>本地仿真引擎 <span class="header-divider"></span> Python · Switch</span>
+  </header>
+
+  <main class="workspace">
+    <div class="page-heading">
+      <div><div class="eyebrow">交换网络 / 调度控制台</div><h1>交换网络操作台</h1></div>
+      <div class="button-group"><button class="button secondary" id="demo-button">载入演示</button><button class="button secondary danger-outline" id="reset-button">重置会话</button></div>
+    </div>
+    <section class="toolbar" aria-label="仿真控制">
+      <div class="clock-block">
+        <span class="toolbar-label">仿真时钟</span>
+        <strong class="clock" id="clock">— <span>s</span></strong>
+      </div>
+      <div class="toolbar-controls">
+        <button id="play-button" class="button primary">▶ 自动推进</button>
+        <button id="step-button" class="button secondary">+1 秒</button>
+        <button id="next-button" class="button secondary">下一事件</button>
+      </div>
+      <div class="mode-block">
+        <label for="mode">调度策略</label><select id="mode">
+          <option value="custom">Custom · 多指标自适应</option>
+          <option value="static">Static · 静态排序</option>
+          <option value="random">Random · 随机</option>
+          <option value="round_robin">Round Robin · 轮询</option>
+          <option value="least_load">Least Load · 最低负载</option>
+        </select>
+      </div>
+    </section>
+    <div class="policy-strip">
+      <span id="policy-note" role="status"></span>
+      <button id="compare-button" class="button secondary" type="button">对比五种策略</button>
+    </div>
+    <section class="panel compare-panel" id="comparison" hidden>
+      <div class="panel-heading"><h2>同批请求 · 策略对照</h2><button class="button secondary" id="close-comparison">收起</button></div>
+      <div id="compare-results" aria-live="polite"></div>
+    </section>
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <section class="metrics" aria-label="会话指标">
+      <article class="metric"><span>已提交任务</span><strong id="m-submitted">—</strong><small>当前会话</small></article>
+      <article class="metric running-stat"><span>正在执行</span><strong id="m-running">—</strong><small id="m-utilization">容量利用率 —</small></article>
+      <article class="metric waiting-stat"><span>等待队列</span><strong id="m-waiting">—</strong><small>未分配任务</small></article>
+      <article class="metric success-stat"><span>成功交付</span><strong id="m-success">—</strong><small id="m-rate">按时完成率 —</small></article>
+      <article class="metric"><span>累计派发费用</span><strong id="m-cost">—</strong><small id="m-cost-success">单位成功成本 —</small></article>
+      <article class="metric"><span>平均成功时延</span><strong id="m-delay">—</strong><small>仿真秒 · 仅成功任务</small></article>
+    </section>
+
+    <div class="overview-grid">
+      <section class="panel topology-panel">
+        <div class="panel-heading">
+          <div><h2>实时网络拓扑</h2><span class="muted" id="topology-summary">正在连接仿真引擎…</span></div>
+          <div class="legend"><span><i class="line-key active-key"></i>执行链路</span><span><i class="line-key idle-key"></i>空闲</span><span><i class="line-key offline-key"></i>离线</span></div>
+        </div>
+        <div class="topology-canvas" id="topology" aria-label="实时节点与任务转发路径"></div>
+        <div class="topology-footer"><span class="dot online"></span><span id="topology-footer">由 Switch.snapshot() 驱动</span><span class="spacer"></span><span id="next-event-text" class="small-mono">下一事件 —</span></div>
+      </section>
+
+      <section class="panel request-panel">
+        <div class="panel-heading"><div><h2>发起任务</h2><span class="muted">按能力寻找智能体</span></div></div>
+        <form id="task-form" class="form-stack">
+          <label for="skill">任务能力</label>
+          <input id="skill" name="skill" list="skill-options" value="math" maxlength="24" required>
+          <datalist id="skill-options"></datalist>
+          <div class="two-cols">
+            <div><label for="duration">允许时长（秒）</label><input id="duration" type="number" value="24" min="1" max="3600" required></div>
+            <div><label for="target">指定节点</label><select id="target"><option value="">自动选路</option></select></div>
+          </div>
+          <label for="deps">前驱任务（可选）</label><input id="deps" placeholder="例如 T001, T002" maxlength="200">
+          <div class="button-row"><button type="submit" class="button primary grow" id="submit-task">提交任务</button><button type="button" class="button secondary" id="discover-button">服务发现</button></div>
+          <div class="discovery" id="discovery-result"><span class="dot muted-dot"></span>查询匹配能力的在线节点（包括忙节点）。</div>
+        </form>
+        <div class="workflow-card">
+          <div><strong>协作任务</strong><span>根任务 → 两个并行分支 → 汇合</span></div>
+          <button class="button secondary" id="workflow-button">添加示例</button>
+        </div>
+      </section>
+    </div>
+
+    <section id="dag-panel" class="panel dag-panel" hidden>
+      <div class="panel-heading"><div><h2>协作任务依赖图</h2><span class="muted">箭头指向后继，同列任务可并行。点击节点查看任务详情。</span></div>
+        <select id="dag-choice" aria-label="选择协作任务组"></select></div>
+      <div id="dag-scroll"><div id="dag-view"></div></div>
+      <div id="dag-note" role="status"></div>
+    </section>
+    <section class="panel nodes-panel">
+      <div class="panel-heading">
+        <div><h2>节点管理</h2><span class="muted">调整容量，观察交换机选路与故障改路</span></div>
+        <button class="button secondary" id="toggle-node-form" aria-expanded="false">+ 注册节点</button>
+      </div>
+      <form class="node-form" id="node-form" hidden>
+        <div><label for="node-id">节点 ID</label><input id="node-id" placeholder="A05" required pattern="[A-Za-z0-9_-]{1,24}"></div>
+        <div><label for="node-skills">能力（逗号分隔）</label><input id="node-skills" placeholder="math, code" required></div>
+        <div><label for="node-capacity">容量</label><input id="node-capacity" type="number" value="2" min="1" max="16" required></div>
+        <div><label for="node-delay">时延（秒）</label><input id="node-delay" type="number" value="4" min="1" max="3600" required></div>
+        <div><label for="node-cost">派发费用</label><input id="node-cost" type="number" value="3" min="0" max="1000" required></div>
+        <button class="button primary" type="submit">注册 / 更新</button>
+      </form>
+      <div class="table-scroll"><table><thead><tr><th>节点</th><th>状态</th><th>能力</th><th>实时占用</th><th>服务时延</th><th>单次费用</th><th>并发容量</th><th>操作</th></tr></thead><tbody id="nodes-body"></tbody></table></div>
+    </section>
+
+    <div class="detail-grid">
+      <section class="panel task-panel">
+        <div class="panel-heading"><div><h2>任务队列及结果</h2><span id="queue-summary" class="muted">从实际交换机快照读取</span></div><select id="task-filter" aria-label="任务状态筛选"><option value="all">全部任务</option><option value="running">执行中</option><option value="waiting">等待中</option><option value="terminal">已结束</option></select></div>
+        <div class="table-scroll"><table class="tasks-table"><thead><tr><th>任务 ID</th><th>能力</th><th>状态</th><th>执行节点</th><th>截止时间</th><th>派发次数</th><th>操作</th></tr></thead><tbody id="tasks-body"></tbody></table></div>
+        <div class="task-detail" id="task-detail"><span class="muted">选择任务，查看实际派发路径与回执。</span></div>
+      </section>
+      <section class="panel event-panel">
+        <div class="panel-heading"><div><h2>事件日志</h2><span id="log-count" class="muted">真实事件与动作</span></div><a href="/api/export" class="button secondary" download>导出 JSON</a></div>
+        <div class="event-list" id="events" aria-label="事件日志"></div>
+      </section>
+    </div>
+    <footer>AgentSwitch · 所有选路及终态均来自真实的 Switch 实例。时间、计费为本地离散事件仿真；并非真实模型调用。</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

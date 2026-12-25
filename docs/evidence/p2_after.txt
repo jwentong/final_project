@@ -1,0 +1,49 @@
+$ python -m unittest discover -s student_tests -v
+test_targeted_exchange_and_result_ownership (test_p1_single_exchange.SingleExchangeTest.test_targeted_exchange_and_result_ownership) ... ok
+test_update_preserves_existing_occupancy (test_p1_single_exchange.SingleExchangeTest.test_update_preserves_existing_occupancy) ... ok
+test_cancel_releases_and_skips_blocked_predecessor (test_p2_boundaries.BoundaryTest.test_cancel_releases_and_skips_blocked_predecessor) ... ok
+test_deadline_priority_expire_all_and_redispatch (test_p2_boundaries.BoundaryTest.test_deadline_priority_expire_all_and_redispatch) ... ok
+test_offline_waits_until_new_route_then_ignores_old_result (test_p2_boundaries.BoundaryTest.test_offline_waits_until_new_route_then_ignores_old_result) ... ok
+test_parallel_dependency_join (test_p2_boundaries.BoundaryTest.test_parallel_dependency_join) ... ok
+test_register_increases_capacity_and_wakes_waiter (test_p2_boundaries.BoundaryTest.test_register_increases_capacity_and_wakes_waiter) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+exit=0
+$ python run_public_tests.py
+01 注册  PASS
+02 重复注册  PASS
+03 下线  PASS
+04 恢复  PASS
+05 按ID  PASS
+06 按能力  PASS
+07 能力缺失  PASS
+08 能力变化  PASS
+09 转发  PASS
+10 关联结果  PASS
+11 指定接收端  PASS
+12 无路由  PASS
+13 并发关联  PASS
+14 静态排序  PASS
+15 最小负载  PASS
+16 轮询  PASS
+17 自主策略唯一可用  PASS
+18 满载排队  PASS
+19 释放再调度  PASS
+20 容量为二  PASS
+21 释放归属  PASS
+22 等待前驱  PASS
+23 串行唤醒  PASS
+24 并行汇合  PASS
+25 超时  PASS
+26 取消  PASS
+27 故障改路  PASS
+28 重复请求  PASS
+29 运行快照  PASS
+30 过期回执  PASS
+通过 30/30，基础功能 50.00/50
+exit=0
+$ sha256sum student.py
+8241ea29669f9d2504e94178ff6968eaa117e6593c84a0c6ccd4b44850c63601  student.py

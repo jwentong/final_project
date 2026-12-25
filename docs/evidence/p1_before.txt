@@ -1,0 +1,25 @@
+$ python -m unittest student_tests.test_p1_single_exchange -v
+test_targeted_exchange_and_result_ownership (student_tests.test_p1_single_exchange.SingleExchangeTest.test_targeted_exchange_and_result_ownership) ... FAIL
+test_update_preserves_existing_occupancy (student_tests.test_p1_single_exchange.SingleExchangeTest.test_update_preserves_existing_occupancy) ... FAIL
+
+======================================================================
+FAIL: test_targeted_exchange_and_result_ownership (student_tests.test_p1_single_exchange.SingleExchangeTest.test_targeted_exchange_and_result_ownership)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9bab74b4b455/final_project/student_tests/test_p1_single_exchange.py", line 25, in test_targeted_exchange_and_result_ownership
+    self.assertEqual(send(sw, "register", agent=node("west", ["calc"])), [])
+AssertionError: None != []
+
+======================================================================
+FAIL: test_update_preserves_existing_occupancy (student_tests.test_p1_single_exchange.SingleExchangeTest.test_update_preserves_existing_occupancy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9bab74b4b455/final_project/student_tests/test_p1_single_exchange.py", line 48, in test_update_preserves_existing_occupancy
+    self.assertEqual(send(sw, "request", 1, task=job("p", "calc")),
+AssertionError: None != [['start', 'p', 'one']]
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=2)
+exit=1

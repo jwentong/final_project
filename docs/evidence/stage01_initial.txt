@@ -1,0 +1,152 @@
+Python 3.12.16
+git version 2.56.1
+$ python demo.py --baseline --trace
+基准演示：2 个节点，8 个请求。测试自己的实现请运行 python demo.py --group 1。
+{'type': 'register', 'time': 0, 'agent': {'id': 'A', 'skills': ['math'], 'capacity': 1, 'delay': 2, 'cost': 6}} []
+{'type': 'register', 'time': 0, 'agent': {'id': 'B', 'skills': ['math'], 'capacity': 1, 'delay': 5, 'cost': 2}} []
+{'type': 'request', 'time': 0, 'task': {'id': 'T0', 'skill': 'math', 'deadline': 20, 'deps': [], 'target': None}} [['start', 'T0', 'A']]
+{'type': 'done', 'time': 2, 'id': 'T0', 'agent': 'A'} [['result', 'T0']]
+{'type': 'request', 'time': 5, 'task': {'id': 'T1', 'skill': 'math', 'deadline': 25, 'deps': [], 'target': None}} [['start', 'T1', 'A']]
+{'type': 'done', 'time': 7, 'id': 'T1', 'agent': 'A'} [['result', 'T1']]
+{'type': 'request', 'time': 10, 'task': {'id': 'T2', 'skill': 'math', 'deadline': 30, 'deps': [], 'target': None}} [['start', 'T2', 'B']]
+{'type': 'done', 'time': 15, 'id': 'T2', 'agent': 'B'} [['result', 'T2']]
+{'type': 'request', 'time': 15, 'task': {'id': 'T3', 'skill': 'math', 'deadline': 35, 'deps': [], 'target': None}} [['start', 'T3', 'A']]
+{'type': 'done', 'time': 17, 'id': 'T3', 'agent': 'A'} [['result', 'T3']]
+{'type': 'request', 'time': 20, 'task': {'id': 'T4', 'skill': 'math', 'deadline': 40, 'deps': [], 'target': None}} [['start', 'T4', 'A']]
+{'type': 'done', 'time': 22, 'id': 'T4', 'agent': 'A'} [['result', 'T4']]
+{'type': 'request', 'time': 25, 'task': {'id': 'T5', 'skill': 'math', 'deadline': 45, 'deps': [], 'target': None}} [['start', 'T5', 'A']]
+{'type': 'request', 'time': 26, 'task': {'id': 'T6', 'skill': 'math', 'deadline': 46, 'deps': [], 'target': None}} [['start', 'T6', 'B']]
+{'type': 'request', 'time': 26, 'task': {'id': 'T7', 'skill': 'math', 'deadline': 46, 'deps': [], 'target': None}} [['reject', 'T7']]
+{'type': 'done', 'time': 27, 'id': 'T5', 'agent': 'A'} [['result', 'T5']]
+{'type': 'done', 'time': 31, 'id': 'T6', 'agent': 'B'} [['result', 'T6']]
+random: 按时完成率 87.5%，单位成功成本 4.86
+{'type': 'register', 'time': 0, 'agent': {'id': 'A', 'skills': ['math'], 'capacity': 1, 'delay': 2, 'cost': 6}} []
+{'type': 'register', 'time': 0, 'agent': {'id': 'B', 'skills': ['math'], 'capacity': 1, 'delay': 5, 'cost': 2}} []
+{'type': 'request', 'time': 0, 'task': {'id': 'T0', 'skill': 'math', 'deadline': 20, 'deps': [], 'target': None}} [['start', 'T0', 'A']]
+{'type': 'done', 'time': 2, 'id': 'T0', 'agent': 'A'} [['result', 'T0']]
+{'type': 'request', 'time': 5, 'task': {'id': 'T1', 'skill': 'math', 'deadline': 25, 'deps': [], 'target': None}} [['start', 'T1', 'B']]
+{'type': 'done', 'time': 10, 'id': 'T1', 'agent': 'B'} [['result', 'T1']]
+{'type': 'request', 'time': 10, 'task': {'id': 'T2', 'skill': 'math', 'deadline': 30, 'deps': [], 'target': None}} [['start', 'T2', 'A']]
+{'type': 'done', 'time': 12, 'id': 'T2', 'agent': 'A'} [['result', 'T2']]
+{'type': 'request', 'time': 15, 'task': {'id': 'T3', 'skill': 'math', 'deadline': 35, 'deps': [], 'target': None}} [['start', 'T3', 'B']]
+{'type': 'done', 'time': 20, 'id': 'T3', 'agent': 'B'} [['result', 'T3']]
+{'type': 'request', 'time': 20, 'task': {'id': 'T4', 'skill': 'math', 'deadline': 40, 'deps': [], 'target': None}} [['start', 'T4', 'A']]
+{'type': 'done', 'time': 22, 'id': 'T4', 'agent': 'A'} [['result', 'T4']]
+{'type': 'request', 'time': 25, 'task': {'id': 'T5', 'skill': 'math', 'deadline': 45, 'deps': [], 'target': None}} [['start', 'T5', 'B']]
+{'type': 'request', 'time': 26, 'task': {'id': 'T6', 'skill': 'math', 'deadline': 46, 'deps': [], 'target': None}} [['start', 'T6', 'A']]
+{'type': 'request', 'time': 26, 'task': {'id': 'T7', 'skill': 'math', 'deadline': 46, 'deps': [], 'target': None}} [['reject', 'T7']]
+{'type': 'done', 'time': 28, 'id': 'T6', 'agent': 'A'} [['result', 'T6']]
+{'type': 'done', 'time': 30, 'id': 'T5', 'agent': 'B'} [['result', 'T5']]
+round_robin: 按时完成率 87.5%，单位成功成本 4.29
+{'type': 'register', 'time': 0, 'agent': {'id': 'A', 'skills': ['math'], 'capacity': 1, 'delay': 2, 'cost': 6}} []
+{'type': 'register', 'time': 0, 'agent': {'id': 'B', 'skills': ['math'], 'capacity': 1, 'delay': 5, 'cost': 2}} []
+{'type': 'request', 'time': 0, 'task': {'id': 'T0', 'skill': 'math', 'deadline': 20, 'deps': [], 'target': None}} [['start', 'T0', 'A']]
+{'type': 'done', 'time': 2, 'id': 'T0', 'agent': 'A'} [['result', 'T0']]
+{'type': 'request', 'time': 5, 'task': {'id': 'T1', 'skill': 'math', 'deadline': 25, 'deps': [], 'target': None}} [['start', 'T1', 'A']]
+{'type': 'done', 'time': 7, 'id': 'T1', 'agent': 'A'} [['result', 'T1']]
+{'type': 'request', 'time': 10, 'task': {'id': 'T2', 'skill': 'math', 'deadline': 30, 'deps': [], 'target': None}} [['start', 'T2', 'A']]
+{'type': 'done', 'time': 12, 'id': 'T2', 'agent': 'A'} [['result', 'T2']]
+{'type': 'request', 'time': 15, 'task': {'id': 'T3', 'skill': 'math', 'deadline': 35, 'deps': [], 'target': None}} [['start', 'T3', 'A']]
+{'type': 'done', 'time': 17, 'id': 'T3', 'agent': 'A'} [['result', 'T3']]
+{'type': 'request', 'time': 20, 'task': {'id': 'T4', 'skill': 'math', 'deadline': 40, 'deps': [], 'target': None}} [['start', 'T4', 'A']]
+{'type': 'done', 'time': 22, 'id': 'T4', 'agent': 'A'} [['result', 'T4']]
+{'type': 'request', 'time': 25, 'task': {'id': 'T5', 'skill': 'math', 'deadline': 45, 'deps': [], 'target': None}} [['start', 'T5', 'A']]
+{'type': 'request', 'time': 26, 'task': {'id': 'T6', 'skill': 'math', 'deadline': 46, 'deps': [], 'target': None}} [['start', 'T6', 'B']]
+{'type': 'request', 'time': 26, 'task': {'id': 'T7', 'skill': 'math', 'deadline': 46, 'deps': [], 'target': None}} [['reject', 'T7']]
+{'type': 'done', 'time': 27, 'id': 'T5', 'agent': 'A'} [['result', 'T5']]
+{'type': 'done', 'time': 31, 'id': 'T6', 'agent': 'B'} [['result', 'T6']]
+least_load: 按时完成率 87.5%，单位成功成本 5.43
+exit=0
+$ python run_public_tests.py
+01 注册  FAIL
+  第 1 步 register，预期 []
+  实际 None
+02 重复注册  FAIL
+  第 1 步 register，预期 []
+  实际 None
+03 下线  FAIL
+  第 1 步 register，预期 []
+  实际 None
+04 恢复  FAIL
+  第 1 步 register，预期 []
+  实际 None
+05 按ID  FAIL
+  第 1 步 register，预期 []
+  实际 None
+06 按能力  FAIL
+  第 1 步 register，预期 []
+  实际 None
+07 能力缺失  FAIL
+  第 1 步 register，预期 []
+  实际 None
+08 能力变化  FAIL
+  第 1 步 register，预期 []
+  实际 None
+09 转发  FAIL
+  第 1 步 register，预期 []
+  实际 None
+10 关联结果  FAIL
+  第 1 步 register，预期 []
+  实际 None
+11 指定接收端  FAIL
+  第 1 步 register，预期 []
+  实际 None
+12 无路由  FAIL
+  第 1 步 register，预期 []
+  实际 None
+13 并发关联  FAIL
+  第 1 步 register，预期 []
+  实际 None
+14 静态排序  FAIL
+  第 1 步 register，预期 []
+  实际 None
+15 最小负载  FAIL
+  第 1 步 register，预期 []
+  实际 None
+16 轮询  FAIL
+  第 1 步 register，预期 []
+  实际 None
+17 自主策略唯一可用  FAIL
+  第 1 步 register，预期 []
+  实际 None
+18 满载排队  FAIL
+  第 1 步 register，预期 []
+  实际 None
+19 释放再调度  FAIL
+  第 1 步 register，预期 []
+  实际 None
+20 容量为二  FAIL
+  第 1 步 register，预期 []
+  实际 None
+21 释放归属  FAIL
+  第 1 步 register，预期 []
+  实际 None
+22 等待前驱  FAIL
+  第 1 步 register，预期 []
+  实际 None
+23 串行唤醒  FAIL
+  第 1 步 register，预期 []
+  实际 None
+24 并行汇合  FAIL
+  第 1 步 register，预期 []
+  实际 None
+25 超时  FAIL
+  第 1 步 register，预期 []
+  实际 None
+26 取消  FAIL
+  第 1 步 register，预期 []
+  实际 None
+27 故障改路  FAIL
+  第 1 步 register，预期 []
+  实际 None
+28 重复请求  FAIL
+  第 1 步 register，预期 []
+  实际 None
+29 运行快照  FAIL
+  第 1 步 register，预期 []
+  实际 None
+30 过期回执  FAIL
+  第 1 步 register，预期 []
+  实际 None
+通过 0/30，基础功能 0.00/50
+exit=0

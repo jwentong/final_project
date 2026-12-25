@@ -1,0 +1,95 @@
+$ python -m unittest student_tests.test_p2_boundaries -v
+test_cancel_releases_and_skips_blocked_predecessor (student_tests.test_p2_boundaries.BoundaryTest.test_cancel_releases_and_skips_blocked_predecessor) ... FAIL
+test_deadline_priority_expire_all_and_redispatch (student_tests.test_p2_boundaries.BoundaryTest.test_deadline_priority_expire_all_and_redispatch) ... FAIL
+test_offline_waits_until_new_route_then_ignores_old_result (student_tests.test_p2_boundaries.BoundaryTest.test_offline_waits_until_new_route_then_ignores_old_result) ... FAIL
+test_parallel_dependency_join (student_tests.test_p2_boundaries.BoundaryTest.test_parallel_dependency_join) ... FAIL
+test_register_increases_capacity_and_wakes_waiter (student_tests.test_p2_boundaries.BoundaryTest.test_register_increases_capacity_and_wakes_waiter) ... FAIL
+
+======================================================================
+FAIL: test_cancel_releases_and_skips_blocked_predecessor (student_tests.test_p2_boundaries.BoundaryTest.test_cancel_releases_and_skips_blocked_predecessor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9bab74b4b455/final_project/student_tests/test_p2_boundaries.py", line 18, in test_cancel_releases_and_skips_blocked_predecessor
+    self.assertEqual(send(sw, "cancel", 4, id="running"),
+AssertionError: Lists differ: [] != [['cancelled', 'running'], ['start', 'ready', 'relay']]
+
+Second list contains 2 additional elements.
+First extra element 0:
+['cancelled', 'running']
+
+- []
++ [['cancelled', 'running'], ['start', 'ready', 'relay']]
+
+======================================================================
+FAIL: test_deadline_priority_expire_all_and_redispatch (student_tests.test_p2_boundaries.BoundaryTest.test_deadline_priority_expire_all_and_redispatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9bab74b4b455/final_project/student_tests/test_p2_boundaries.py", line 35, in test_deadline_priority_expire_all_and_redispatch
+    self.assertEqual(send(sw, "done", 6, id="first", agent="n"),
+AssertionError: Lists differ: [['expire', 'first']] != [['expire', 'first'], ['expire', 'also-expired'], ['start', 'newer', 'n']]
+
+Second list contains 2 additional elements.
+First extra element 1:
+['expire', 'also-expired']
+
+- [['expire', 'first']]
++ [['expire', 'first'], ['expire', 'also-expired'], ['start', 'newer', 'n']]
+
+======================================================================
+FAIL: test_offline_waits_until_new_route_then_ignores_old_result (student_tests.test_p2_boundaries.BoundaryTest.test_offline_waits_until_new_route_then_ignores_old_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9bab74b4b455/final_project/student_tests/test_p2_boundaries.py", line 50, in test_offline_waits_until_new_route_then_ignores_old_result
+    self.assertEqual(send(sw, "register", 3, agent=node("replacement", ["search"], delay=5)),
+AssertionError: Lists differ: [] != [['start', 'lookup', 'replacement']]
+
+Second list contains 1 additional elements.
+First extra element 0:
+['start', 'lookup', 'replacement']
+
+- []
++ [['start', 'lookup', 'replacement']]
+
+======================================================================
+FAIL: test_parallel_dependency_join (student_tests.test_p2_boundaries.BoundaryTest.test_parallel_dependency_join)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9bab74b4b455/final_project/student_tests/test_p2_boundaries.py", line 75, in test_parallel_dependency_join
+    self.assertEqual(send(sw, "done", 2, id="root-flow", agent="worker"),
+AssertionError: Lists differ: [['re[14 chars]low']] != [['re[14 chars]low'], ['start', 'split-a', 'worker'], ['start[19 chars]er']]
+
+Second list contains 2 additional elements.
+First extra element 1:
+['start', 'split-a', 'worker']
+
+- [['result', 'root-flow']]
+?                         ^
+
++ [['result', 'root-flow'],
+?                         ^
+
++  ['start', 'split-a', 'worker'],
++  ['start', 'split-b', 'worker']]
+
+======================================================================
+FAIL: test_register_increases_capacity_and_wakes_waiter (student_tests.test_p2_boundaries.BoundaryTest.test_register_increases_capacity_and_wakes_waiter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9bab74b4b455/final_project/student_tests/test_p2_boundaries.py", line 63, in test_register_increases_capacity_and_wakes_waiter
+    self.assertEqual(send(sw, "register", 3, agent=node("shared", ["parse"], capacity=2)),
+AssertionError: Lists differ: [] != [['start', 'right', 'shared']]
+
+Second list contains 1 additional elements.
+First extra element 0:
+['start', 'right', 'shared']
+
+- []
++ [['start', 'right', 'shared']]
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=5)
+exit=1
+$ sha256sum student.py
+abffec7e5cd9913f1cbc58b0d80abd39946828bcfb6003dc0e83643f9176d956  student.py

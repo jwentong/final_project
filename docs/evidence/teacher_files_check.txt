@@ -1,0 +1,10 @@
+$ git hash-object baselines.py channel.py demo.py public_cases.py run_public_tests.py simulator.py worker.py
+baselines.py f62cb0d366bed5a0d2811d173e048a8145229445
+channel.py 22c623b497ca81c61d7f229ce1a91791806478ea
+demo.py f874edb7d08fc0892981616352bc26a7ca5f635e
+public_cases.py c8f923954999bf4d4297a3073e865c88047709c7
+run_public_tests.py 8bc02c78461ab7e85bae31fb1b557e33e00f2a86
+simulator.py b60474bdf504b3204de09404ca92bcb31af4d299
+worker.py 800fef69e15c0ae6c4cdc40069a2ebcd4c5e55d7
+$ sha256sum student.py
+8241ea29669f9d2504e94178ff6968eaa117e6593c84a0c6ccd4b44850c63601  student.py

@@ -1,0 +1,68 @@
+test_busy_update (test_switch.Exchange.test_busy_update) ... FAIL
+test_cancel_skip_dependency (test_switch.Exchange.test_cancel_skip_dependency) ... FAIL
+test_custom_strict_deadline (test_switch.Exchange.test_custom_strict_deadline) ... FAIL
+test_diamond (test_switch.Exchange.test_diamond) ... FAIL
+test_expire_batch_before_refill (test_switch.Exchange.test_expire_batch_before_refill) ... FAIL
+test_recover_same_id (test_switch.Exchange.test_recover_same_id) ... FAIL
+test_target_once (test_switch.Exchange.test_target_once) ... FAIL
+
+======================================================================
+FAIL: test_busy_update (test_switch.Exchange.test_busy_update)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Prd\期末报告\final-project\final_project\student_tests\test_switch.py", line 59, in test_busy_update
+    self.assertEqual(self.send("discover", skill="code", target=None), [["found", ["A"]]])
+AssertionError: None != [['found', ['A']]]
+
+======================================================================
+FAIL: test_cancel_skip_dependency (test_switch.Exchange.test_cancel_skip_dependency)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Prd\期末报告\final-project\final_project\student_tests\test_switch.py", line 49, in test_cancel_skip_dependency
+    self.assertEqual(self.send("cancel", 1, id="root"),
+AssertionError: None != [['cancelled', 'root'], ['start', 'other', 'A']]
+
+======================================================================
+FAIL: test_custom_strict_deadline (test_switch.Exchange.test_custom_strict_deadline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Prd\期末报告\final-project\final_project\student_tests\test_switch.py", line 90, in test_custom_strict_deadline
+    self.assertEqual(self.request("urgent", deadline=5), [["start", "urgent", "B"]])
+AssertionError: None != [['start', 'urgent', 'B']]
+
+======================================================================
+FAIL: test_diamond (test_switch.Exchange.test_diamond)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Prd\期末报告\final-project\final_project\student_tests\test_switch.py", line 80, in test_diamond
+    self.assertEqual(self.send("done", 4, id="r", agent="A"),
+AssertionError: None != [['result', 'r'], ['start', 'l', 'A'], ['start', 'h', 'A']]
+
+======================================================================
+FAIL: test_expire_batch_before_refill (test_switch.Exchange.test_expire_batch_before_refill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Prd\期末报告\final-project\final_project\student_tests\test_switch.py", line 40, in test_expire_batch_before_refill
+    self.assertEqual(self.send("done", 4, id="a", agent="A"),
+AssertionError: None != [['expire', 'a'], ['expire', 'b'], ['start', 'c', 'A']]
+
+======================================================================
+FAIL: test_recover_same_id (test_switch.Exchange.test_recover_same_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Prd\期末报告\final-project\final_project\student_tests\test_switch.py", line 69, in test_recover_same_id
+    self.assertEqual(self.send("offline", 1, id="A"), [])
+AssertionError: None != []
+
+======================================================================
+FAIL: test_target_once (test_switch.Exchange.test_target_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Prd\期末报告\final-project\final_project\student_tests\test_switch.py", line 26, in test_target_once
+    self.assertEqual(self.send("discover", skill="math", target=None), [["found", ["A", "B"]]])
+AssertionError: None != [['found', ['A', 'B']]]
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+FAILED (failures=7)

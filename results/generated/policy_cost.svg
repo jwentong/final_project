@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#222}</style>
+<text x="480.0" y="34" font-size="21" font-weight="bold">不同场景下各策略单位成功成本</text>
+<line x1="88" y1="498.0" x2="708" y2="498.0" stroke="#ddd"/>
+<text x="78" y="502.0" text-anchor="end" font-size="12">0.00</text>
+<line x1="88" y1="414.0" x2="708" y2="414.0" stroke="#ddd"/>
+<text x="78" y="418.0" text-anchor="end" font-size="12">1.44</text>
+<line x1="88" y1="330.0" x2="708" y2="330.0" stroke="#ddd"/>
+<text x="78" y="334.0" text-anchor="end" font-size="12">2.87</text>
+<line x1="88" y1="246.0" x2="708" y2="246.0" stroke="#ddd"/>
+<text x="78" y="250.0" text-anchor="end" font-size="12">4.31</text>
+<line x1="88" y1="162.0" x2="708" y2="162.0" stroke="#ddd"/>
+<text x="78" y="166.0" text-anchor="end" font-size="12">5.74</text>
+<line x1="88" y1="78.0" x2="708" y2="78.0" stroke="#ddd"/>
+<text x="78" y="82.0" text-anchor="end" font-size="12">7.18</text>
+<line x1="88.0" y1="78" x2="88.0" y2="498" stroke="#eee"/>
+<text x="88.0" y="520" text-anchor="middle" font-size="12">1</text>
+<line x1="176.6" y1="78" x2="176.6" y2="498" stroke="#eee"/>
+<text x="176.6" y="520" text-anchor="middle" font-size="12">2</text>
+<line x1="265.1" y1="78" x2="265.1" y2="498" stroke="#eee"/>
+<text x="265.1" y="520" text-anchor="middle" font-size="12">3</text>
+<line x1="353.7" y1="78" x2="353.7" y2="498" stroke="#eee"/>
+<text x="353.7" y="520" text-anchor="middle" font-size="12">4</text>
+<line x1="442.3" y1="78" x2="442.3" y2="498" stroke="#eee"/>
+<text x="442.3" y="520" text-anchor="middle" font-size="12">5</text>
+<line x1="530.9" y1="78" x2="530.9" y2="498" stroke="#eee"/>
+<text x="530.9" y="520" text-anchor="middle" font-size="12">6</text>
+<line x1="619.4" y1="78" x2="619.4" y2="498" stroke="#eee"/>
+<text x="619.4" y="520" text-anchor="middle" font-size="12">7</text>
+<line x1="708.0" y1="78" x2="708.0" y2="498" stroke="#eee"/>
+<text x="708.0" y="520" text-anchor="middle" font-size="12">8</text>
+<line x1="88" y1="78" x2="88" y2="498" stroke="#333"/>
+<line x1="88" y1="498" x2="708" y2="498" stroke="#333"/>
+<text x="398.0" y="566" text-anchor="middle" font-size="14">仿真类别（H1–H8）</text>
+<text x="22" y="288.0" text-anchor="middle" font-size="14" transform="rotate(-90 22 288.0)">成本单位/成功任务</text>
+<line x1="748" y1="98" x2="772" y2="98" stroke="#2864a5" stroke-width="3"/>
+<text x="780" y="102" font-size="13">random</text>
+<polyline points="88.0,186.1 176.6,148.9 265.1,153.6 353.7,110.0 442.3,117.9 530.9,168.9 619.4,146.7 708.0,150.8" fill="none" stroke="#2864a5" stroke-width="2.5"/>
+<circle cx="88.0" cy="186.1" r="4" fill="#2864a5"/>
+<circle cx="176.6" cy="148.9" r="4" fill="#2864a5"/>
+<circle cx="265.1" cy="153.6" r="4" fill="#2864a5"/>
+<circle cx="353.7" cy="110.0" r="4" fill="#2864a5"/>
+<circle cx="442.3" cy="117.9" r="4" fill="#2864a5"/>
+<circle cx="530.9" cy="168.9" r="4" fill="#2864a5"/>
+<circle cx="619.4" cy="146.7" r="4" fill="#2864a5"/>
+<circle cx="708.0" cy="150.8" r="4" fill="#2864a5"/>
+<line x1="748" y1="128" x2="772" y2="128" stroke="#e07b24" stroke-width="3"/>
+<text x="780" y="132" font-size="13">round_robin</text>
+<polyline points="88.0,180.8 176.6,152.2 265.1,154.2 353.7,109.1 442.3,118.1 530.9,170.9 619.4,148.3 708.0,150.1" fill="none" stroke="#e07b24" stroke-width="2.5"/>
+<circle cx="88.0" cy="180.8" r="4" fill="#e07b24"/>
+<circle cx="176.6" cy="152.2" r="4" fill="#e07b24"/>
+<circle cx="265.1" cy="154.2" r="4" fill="#e07b24"/>
+<circle cx="353.7" cy="109.1" r="4" fill="#e07b24"/>
+<circle cx="442.3" cy="118.1" r="4" fill="#e07b24"/>
+<circle cx="530.9" cy="170.9" r="4" fill="#e07b24"/>
+<circle cx="619.4" cy="148.3" r="4" fill="#e07b24"/>
+<circle cx="708.0" cy="150.1" r="4" fill="#e07b24"/>
+<line x1="748" y1="158" x2="772" y2="158" stroke="#3c9148" stroke-width="3"/>
+<text x="780" y="162" font-size="13">least_load</text>
+<polyline points="88.0,218.3 176.6,163.1 265.1,153.6 353.7,109.1 442.3,118.6 530.9,157.8 619.4,150.8 708.0,176.9" fill="none" stroke="#3c9148" stroke-width="2.5"/>
+<circle cx="88.0" cy="218.3" r="4" fill="#3c9148"/>
+<circle cx="176.6" cy="163.1" r="4" fill="#3c9148"/>
+<circle cx="265.1" cy="153.6" r="4" fill="#3c9148"/>
+<circle cx="353.7" cy="109.1" r="4" fill="#3c9148"/>
+<circle cx="442.3" cy="118.6" r="4" fill="#3c9148"/>
+<circle cx="530.9" cy="157.8" r="4" fill="#3c9148"/>
+<circle cx="619.4" cy="150.8" r="4" fill="#3c9148"/>
+<circle cx="708.0" cy="176.9" r="4" fill="#3c9148"/>
+<line x1="748" y1="188" x2="772" y2="188" stroke="#a33f8f" stroke-width="3"/>
+<text x="780" y="192" font-size="13">custom</text>
+<polyline points="88.0,252.2 176.6,207.4 265.1,163.9 353.7,119.0 442.3,118.6 530.9,198.4 619.4,190.4 708.0,256.1" fill="none" stroke="#a33f8f" stroke-width="2.5"/>
+<circle cx="88.0" cy="252.2" r="4" fill="#a33f8f"/>
+<circle cx="176.6" cy="207.4" r="4" fill="#a33f8f"/>
+<circle cx="265.1" cy="163.9" r="4" fill="#a33f8f"/>
+<circle cx="353.7" cy="119.0" r="4" fill="#a33f8f"/>
+<circle cx="442.3" cy="118.6" r="4" fill="#a33f8f"/>
+<circle cx="530.9" cy="198.4" r="4" fill="#a33f8f"/>
+<circle cx="619.4" cy="190.4" r="4" fill="#a33f8f"/>
+<circle cx="708.0" cy="256.1" r="4" fill="#a33f8f"/>
+</svg>

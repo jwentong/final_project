@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentSwitch 操作台</title>
+<style>
+  :root {
+    --bg: #0f172a; --panel: #16213e; --panel2: #1b2a4a; --line: #2a3b5c;
+    --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --ok: #34d399;
+    --warn: #fbbf24; --bad: #f87171; --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; font-size: 13px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+           padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  header h1 { margin: 0; font-size: 16px; letter-spacing: .5px; }
+  header .sub { color: var(--muted); font-size: 12px; }
+  .grow { flex: 1; }
+  .pill { padding: 4px 10px; border-radius: 999px; background: var(--panel2);
+          border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  button, select, input { background: var(--panel2); color: var(--text);
+          border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; font-size: 13px; }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: #0369a1; border-color: #0ea5e9; }
+  button.danger { background: #7f1d1d; border-color: #b91c1c; }
+  button.small { padding: 2px 7px; font-size: 12px; }
+  main { display: grid; grid-template-columns: 340px 1fr 360px; gap: 12px; padding: 12px; }
+  @media (max-width: 1200px) { main { grid-template-columns: 1fr; } }
+  .col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .panel h2 { margin: 0 0 8px; font-size: 13px; color: var(--accent); font-weight: 600;
+              letter-spacing: .5px; text-transform: uppercase; }
+  .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+  label { color: var(--muted); font-size: 12px; }
+  input[type=number] { width: 72px; }
+  input.w80 { width: 80px; }
+  input.w110 { width: 110px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  tr:last-child td { border-bottom: none; }
+  .mono { font-family: Consolas, "Cascadia Mono", monospace; font-variant-numeric: tabular-nums; }
+  .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11px; margin: 1px 2px 1px 0; }
+  .skill { background: #1e3a5f; color: #7dd3fc; }
+  .status-done { color: var(--ok); }
+  .status-running { color: var(--accent); }
+  .status-expired { color: var(--warn); }
+  .status-rejected, .status-cancelled { color: var(--bad); }
+  .status-waiting { color: var(--purple); }
+  .bar { height: 8px; border-radius: 4px; background: #0b1222; overflow: hidden; min-width: 60px; }
+  .bar > i { display: block; height: 100%; background: linear-gradient(90deg, #0ea5e9, #34d399); }
+  .bar.warn > i { background: linear-gradient(90deg, #f59e0b, #f87171); }
+  svg { width: 100%; height: 330px; display: block; background: #0b1222; border-radius: 8px; }
+  .logline { padding: 4px 0; border-bottom: 1px dashed var(--line); font-size: 12px; }
+  .logline .t { color: var(--muted); margin-right: 6px; }
+  .logline .a { color: var(--accent); }
+  .logline .e { color: #cbd5e1; }
+  .actions { color: var(--warn); word-break: break-all; }
+  #log { max-height: 520px; overflow: auto; }
+  .empty { color: var(--muted); font-style: italic; padding: 6px 0; }
+  .toast { position: fixed; right: 16px; bottom: 16px; background: #7f1d1d; color: #fff;
+           padding: 8px 14px; border-radius: 8px; display: none; z-index: 9; }
+  .hint { color: var(--muted); font-size: 11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AgentSwitch 操作台</h1>
+  <span class="sub">同一真实 Switch 实例 · step(event) / snapshot()</span>
+  <span class="pill">仿真时刻 <b id="clock">0</b> s</span>
+  <label>策略
+    <select id="mode">
+      <option value="static">static</option>
+      <option value="random">random</option>
+      <option value="round_robin">round_robin</option>
+      <option value="least_load">least_load</option>
+      <option value="custom" selected>custom</option>
+    </select>
+  </label>
+  <button id="advance1">推进 1s</button>
+  <button id="advance5">推进 5s</button>
+  <button id="discoverBtn">发现</button>
+  <span class="grow"></span>
+  <button id="reset" class="danger">重置</button>
+</header>
+
+<main>
+  <!-- 左列：节点与请求 -->
+  <div class="col">
+    <div class="panel">
+      <h2>节点上下线</h2>
+      <div class="row">
+        <input id="nId" class="w80" placeholder="节点 ID" value="F">
+        <input id="nSkills" class="w110" placeholder="能力,逗号分隔" value="math">
+        <input id="nCap" type="number" min="1" value="2" title="容量">
+        <input id="nDelay" type="number" min="0" value="3" title="时延">
+        <input id="nCost" type="number" min="0" value="3" title="费用">
+        <button id="regBtn" class="primary">注册/更新</button>
+      </div>
+      <div class="row">
+        <input id="offId" class="w80" placeholder="下线节点">
+        <button id="offBtn" class="danger">下线</button>
+        <span class="hint">重复注册会保留占用；下线会把执行中任务退回队列并改路。</span>
+      </div>
+      <div id="nodes"></div>
+    </div>
+
+    <div class="panel">
+      <h2>发起请求 / 取消 / 发现</h2>
+      <div class="row">
+        <input id="tId" class="w80" placeholder="任务 ID" value="T1">
+        <input id="tSkill" class="w80" placeholder="能力" value="math">
+        <input id="tDeadline" type="number" class="w80" value="60" title="绝对截止时刻">
+        <input id="tDeps" class="w110" placeholder="前驱,逗号分隔">
+        <input id="tTarget" class="w80" placeholder="指定节点">
+        <button id="reqBtn" class="primary">请求</button>
+      </div>
+      <div class="row">
+        <input id="cId" class="w110" placeholder="取消任务 ID">
+        <button id="cancelBtn">取消</button>
+        <input id="dSkill" class="w80" placeholder="能力">
+        <input id="dTarget" class="w80" placeholder="指定节点">
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>拓扑 / 负载</h2>
+      <svg id="topo" viewBox="0 0 520 330" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="hint">圆点=在线节点；内环长度=占用比例；连线=当前活动任务（任务→节点）。</div>
+    </div>
+  </div>
+
+  <!-- 中列：队列、活动、结果 -->
+  <div class="col">
+    <div class="panel">
+      <h2>等待队列（FIFO，跳过前驱未完成）</h2>
+      <div id="waiting"></div>
+    </div>
+    <div class="panel">
+      <h2>活动会话（话路）</h2>
+      <div id="active"></div>
+    </div>
+    <div class="panel">
+      <h2>任务结果与路径</h2>
+      <div id="tasks"></div>
+    </div>
+    <div class="panel">
+      <h2>路由选择历史（每次 start 的节点与费用）</h2>
+      <div id="routes"></div>
+    </div>
+  </div>
+
+  <!-- 右列：事件日志 -->
+  <div class="col">
+    <div class="panel">
+      <h2>事件日志与动作（真实 step 输出）</h2>
+      <div id="log"></div>
+    </div>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let state = null;
+
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.style.display = 'block';
+  clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 3500);
+}
+
+async function post(body) {
+  const r = await fetch('/api/action', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(body)
+  });
+  const data = await r.json();
+  if (!r.ok) { toast(data.error || '操作失败'); return null; }
+  state = data; render(); return data;
+}
+
+async function load() {
+  const r = await fetch('/api/state');
+  state = await r.json(); render();
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function render() {
+  if (!state) return;
+  $('clock').textContent = state.time;
+  $('mode').value = state.mode;
+  renderNodes(); renderWaiting(); renderActive(); renderTasks(); renderRoutes(); renderLog(); renderTopo();
+}
+
+function renderNodes() {
+  if (!state.nodes.length) { $('nodes').innerHTML = '<div class="empty">无在线节点</div>'; return; }
+  let h = '<table><tr><th>ID</th><th>能力</th><th>占用</th><th>时延</th><th>费用</th><th></th></tr>';
+  for (const n of state.nodes) {
+    const pct = Math.round(n.load * 100);
+    h += `<tr><td class="mono"><b>${esc(n.id)}</b></td>
+      <td>${n.skills.map(s => `<span class="tag skill">${esc(s)}</span>`).join('')}</td>
+      <td><div class="row" style="margin:0;gap:4px"><div class="bar ${pct>=100?'warn':''}" style="flex:1"><i style="width:${pct}%"></i></div><span class="mono">${n.busy}/${n.capacity}</span></div></td>
+      <td class="mono">${n.delay}s</td><td class="mono">${n.cost}</td>
+      <td><button class="small danger" onclick="post({action:'offline',id:'${esc(n.id)}'})">下线</button></td></tr>`;
+  }
+  $('nodes').innerHTML = h + '</table>';
+}
+
+function renderWaiting() {
+  const w = state.snapshot.waiting;
+  if (!w.length) { $('waiting').innerHTML = '<div class="empty">队列为空</div>'; return; }
+  let h = '<table><tr><th>#</th><th>任务</th><th>能力</th><th>截止</th><th>前驱</th><th></th></tr>';
+  w.forEach((tid, i) => {
+    const t = state.tasks[tid] || {};
+    h += `<tr><td class="mono">${i+1}</td><td class="mono"><b>${esc(tid)}</b></td>
+      <td><span class="tag skill">${esc(t.skill)}</span></td><td class="mono">${t.deadline ?? ''}</td>
+      <td class="mono">${(t.deps||[]).map(esc).join(',') || '-'}</td>
+      <td><button class="small" onclick="post({action:'cancel',id:'${esc(tid)}'})">取消</button></td></tr>`;
+  });
+  $('waiting').innerHTML = h + '</table>';
+}
+
+function renderActive() {
+  const a = state.snapshot.active;
+  const ids = Object.keys(a);
+  if (!ids.length) { $('active').innerHTML = '<div class="empty">无活动任务</div>'; return; }
+  let h = '<table><tr><th>任务</th><th>执行节点</th><th>能力</th><th>截止</th><th>路径</th></tr>';
+  for (const tid of ids) {
+    const t = state.tasks[tid] || {};
+    const r = state.results[tid] || {trace: []};
+    h += `<tr><td class="mono"><b>${esc(tid)}</b></td><td class="mono">${esc(a[tid])}</td>
+      <td><span class="tag skill">${esc(t.skill)}</span></td><td class="mono">${t.deadline ?? ''}</td>
+      <td class="mono">${(r.trace||[]).map(x => `${x.time}s→${esc(x.node)}`).join(' → ')}</td></tr>`;
+  }
+  $('active').innerHTML = h + '</table>';
+}
+
+function renderTasks() {
+  const entries = Object.entries(state.results);
+  if (!entries.length) { $('tasks').innerHTML = '<div class="empty">尚无任务</div>'; return; }
+  entries.sort((a, b) => (a[1].trace?.[0]?.time ?? 0) - (b[1].trace?.[0]?.time ?? 0) || a[0].localeCompare(b[0]));
+  let h = '<table><tr><th>任务</th><th>状态</th><th>能力</th><th>执行路径</th><th>结束</th></tr>';
+  for (const [tid, r] of entries.slice(-40).reverse()) {
+    const t = state.tasks[tid] || {};
+    const trace = (r.trace || []).map(x => `${x.time}s→${esc(x.node)}`).join(' → ') || '-';
+    h += `<tr><td class="mono"><b>${esc(tid)}</b></td>
+      <td class="status-${esc(r.status)}">${esc(r.status)}</td>
+      <td><span class="tag skill">${esc(t.skill||'')}</span></td>
+      <td class="mono">${trace}</td><td class="mono">${r.finished ?? '-'}</td></tr>`;
+  }
+  $('tasks').innerHTML = h + '</table>';
+}
+
+function renderRoutes() {
+  const rows = [];
+  for (const entry of state.log) {
+    for (const a of entry.actions) {
+      if (a[0] === 'start') rows.push({time: entry.time, tid: a[1], node: a[2]});
+    }
+  }
+  if (!rows.length) { $('routes').innerHTML = '<div class="empty">尚无派发</div>'; return; }
+  let h = '<table><tr><th>时刻</th><th>任务</th><th>选择节点</th><th>费用</th><th>时延</th></tr>';
+  for (const r of rows.slice(-30).reverse()) {
+    const n = state.nodes.find(x => x.id === r.node);
+    h += `<tr><td class="mono">${r.time}s</td><td class="mono">${esc(r.tid)}</td>
+      <td class="mono"><b>${esc(r.node)}</b></td><td class="mono">${n ? n.cost : '-'}</td>
+      <td class="mono">${n ? n.delay + 's' : '-'}</td></tr>`;
+  }
+  $('routes').innerHTML = h + '</table>';
+}
+
+function renderLog() {
+  const log = state.log.slice(-120).reverse();
+  if (!log.length) { $('log').innerHTML = '<div class="empty">暂无事件</div>'; return; }
+  let h = '';
+  for (const entry of log) {
+    const e = entry.event;
+    let desc = e.type;
+    if (e.type === 'request') desc = `request ${e.task.id} skill=${e.task.skill} dl=${e.task.deadline}`;
+    if (e.type === 'register') desc = `register ${e.agent.id} cap=${e.agent.capacity}`;
+    if (e.type === 'offline') desc = `offline ${e.id}`;
+    if (e.type === 'done') desc = `done ${e.id} @${e.agent}`;
+    if (e.type === 'cancel') desc = `cancel ${e.id}`;
+    if (e.type === 'discover') desc = `discover ${e.skill||''} ${e.target||''}`;
+    const acts = entry.actions.length ? JSON.stringify(entry.actions) : '[]';
+    h += `<div class="logline"><span class="t mono">${entry.time}s</span><span class="e">${esc(desc)}</span>
+          <div class="actions mono">→ ${esc(acts)}</div></div>`;
+  }
+  $('log').innerHTML = h;
+}
+
+function renderTopo() {
+  const svg = $('topo');
+  const W = 520, H = 330, cx = W/2, cy = H/2, R = 115;
+  const nodes = state.nodes;
+  let h = `<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/></marker></defs>`;
+  h += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#1e293b" stroke-dasharray="4 6"/>`;
+  const pos = {};
+  nodes.forEach((n, i) => {
+    const ang = -Math.PI/2 + 2*Math.PI*i/Math.max(1,nodes.length);
+    pos[n.id] = {x: cx + R*Math.cos(ang), y: cy + R*Math.sin(ang)};
+  });
+  // 活动任务连线：任务文字放在中心，连到执行节点
+  const active = state.snapshot.active;
+  const tids = Object.keys(active);
+  tids.forEach((tid, i) => {
+    const p = pos[active[tid]];
+    if (!p) return;
+    const tx = cx - 60 + (tids.length > 1 ? (i*120/(tids.length-1)) : 60);
+    const ty = cy + (i%2 ? 26 : -26);
+    h += `<line x1="${tx}" y1="${ty}" x2="${p.x}" y2="${p.y}" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow)" opacity=".8"/>`;
+    h += `<text x="${tx}" y="${ty-4}" fill="#7dd3fc" font-size="10" text-anchor="middle">${esc(tid)}</text>`;
+  });
+  if (!tids.length) {
+    h += `<text x="${cx}" y="${cy}" fill="#475569" font-size="12" text-anchor="middle">无活动会话</text>`;
+  }
+  nodes.forEach(n => {
+    const p = pos[n.id];
+    const r = 18 + n.capacity*2;
+    const frac = Math.min(1, n.load);
+    const circ = 2*Math.PI*(r+5);
+    const col = frac >= 1 ? '#f87171' : frac > 0 ? '#38bdf8' : '#34d399';
+    h += `<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="#16213e" stroke="${col}" stroke-width="2"/>`;
+    h += `<circle cx="${p.x}" cy="${p.y}" r="${r+5}" fill="none" stroke="${col}" stroke-width="3"
+          stroke-dasharray="${circ*frac} ${circ}" transform="rotate(-90 ${p.x} ${p.y})" opacity=".85"/>`;
+    h += `<text x="${p.x}" y="${p.y+4}" fill="#e2e8f0" font-size="13" text-anchor="middle" font-weight="600">${esc(n.id)}</text>`;
+    h += `<text x="${p.x}" y="${p.y+r+18}" fill="#94a3b8" font-size="10" text-anchor="middle">${n.busy}/${n.capacity} · ${Math.round(n.load*100)}%</text>`;
+    h += `<text x="${p.x}" y="${p.y-r-8}" fill="#64748b" font-size="9" text-anchor="middle">${n.skills.map(esc).join('/')}</text>`;
+  });
+  svg.innerHTML = h;
+}
+
+// ---- 事件绑定 ----
+$('mode').addEventListener('change', e => post({action:'mode', mode:e.target.value}));
+$('advance1').onclick = () => post({action:'advance', dt:1});
+$('advance5').onclick = () => post({action:'advance', dt:5});
+$('reset').onclick = () => post({action:'reset'});
+$('discoverBtn').onclick = () => post({action:'discover', skill:$('dSkill').value, target:$('dTarget').value});
+$('regBtn').onclick = () => post({action:'register', id:$('nId').value, skills:$('nSkills').value,
+  capacity:$('nCap').value, delay:$('nDelay').value, cost:$('nCost').value});
+$('offBtn').onclick = () => post({action:'offline', id:$('offId').value});
+$('reqBtn').onclick = () => post({action:'request', id:$('tId').value, skill:$('tSkill').value,
+  deadline:$('tDeadline').value, deps:$('tDeps').value, target:$('tTarget').value});
+$('cancelBtn').onclick = () => post({action:'cancel', id:$('cId').value});
+
+load();
+setInterval(() => { if (!document.hidden) load(); }, 4000);
+</script>
+</body>
+</html>

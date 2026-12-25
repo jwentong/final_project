@@ -1,0 +1,294 @@
+{
+  "normal": [
+    {
+      "event": {
+        "type": "register",
+        "time": 0,
+        "agent": {
+          "id": "A",
+          "skills": [
+            "math"
+          ],
+          "capacity": 1,
+          "delay": 4,
+          "cost": 2
+        }
+      },
+      "actions": [],
+      "snapshot": {
+        "online": [
+          "A"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    },
+    {
+      "event": {
+        "type": "register",
+        "time": 0,
+        "agent": {
+          "id": "B",
+          "skills": [
+            "math"
+          ],
+          "capacity": 1,
+          "delay": 4,
+          "cost": 4
+        }
+      },
+      "actions": [],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    },
+    {
+      "event": {
+        "type": "discover",
+        "time": 0,
+        "skill": "math",
+        "target": null
+      },
+      "actions": [
+        [
+          "found",
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    },
+    {
+      "event": {
+        "type": "request",
+        "time": 1,
+        "task": {
+          "id": "T1",
+          "skill": "math",
+          "target": null,
+          "deadline": 10,
+          "deps": []
+        }
+      },
+      "actions": [
+        [
+          "start",
+          "T1",
+          "A"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {
+          "T1": "A"
+        }
+      }
+    },
+    {
+      "event": {
+        "type": "done",
+        "time": 5,
+        "id": "T1",
+        "agent": "A"
+      },
+      "actions": [
+        [
+          "result",
+          "T1"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    }
+  ],
+  "recovery": [
+    {
+      "event": {
+        "type": "register",
+        "time": 0,
+        "agent": {
+          "id": "A",
+          "skills": [
+            "math"
+          ],
+          "capacity": 1,
+          "delay": 4,
+          "cost": 2
+        }
+      },
+      "actions": [],
+      "snapshot": {
+        "online": [
+          "A"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    },
+    {
+      "event": {
+        "type": "register",
+        "time": 0,
+        "agent": {
+          "id": "B",
+          "skills": [
+            "math"
+          ],
+          "capacity": 1,
+          "delay": 4,
+          "cost": 4
+        }
+      },
+      "actions": [],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    },
+    {
+      "event": {
+        "type": "discover",
+        "time": 0,
+        "skill": "math",
+        "target": null
+      },
+      "actions": [
+        [
+          "found",
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    },
+    {
+      "event": {
+        "type": "request",
+        "time": 1,
+        "task": {
+          "id": "T1",
+          "skill": "math",
+          "target": null,
+          "deadline": 10,
+          "deps": []
+        }
+      },
+      "actions": [
+        [
+          "start",
+          "T1",
+          "A"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "A",
+          "B"
+        ],
+        "waiting": [],
+        "active": {
+          "T1": "A"
+        }
+      }
+    },
+    {
+      "event": {
+        "type": "offline",
+        "time": 3,
+        "id": "A"
+      },
+      "actions": [
+        [
+          "start",
+          "T1",
+          "B"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "B"
+        ],
+        "waiting": [],
+        "active": {
+          "T1": "B"
+        }
+      }
+    },
+    {
+      "event": {
+        "type": "done",
+        "time": 5,
+        "id": "T1",
+        "agent": "A"
+      },
+      "actions": [],
+      "snapshot": {
+        "online": [
+          "B"
+        ],
+        "waiting": [],
+        "active": {
+          "T1": "B"
+        }
+      }
+    },
+    {
+      "event": {
+        "type": "done",
+        "time": 7,
+        "id": "T1",
+        "agent": "B"
+      },
+      "actions": [
+        [
+          "result",
+          "T1"
+        ]
+      ],
+      "snapshot": {
+        "online": [
+          "B"
+        ],
+        "waiting": [],
+        "active": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+PASS: 19 inputs, 45600 records, per-start charges, finish times, retries, successful retries, wasted fees, rate, mean seconds, cost

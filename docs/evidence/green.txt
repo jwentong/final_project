@@ -1,0 +1,12 @@
+test_busy_discovery_and_update (test_switch.Protocol.test_busy_discovery_and_update) ... ok
+test_cancel_refill (test_switch.Protocol.test_cancel_refill) ... ok
+test_custom_strict_finish (test_switch.Protocol.test_custom_strict_finish) ... ok
+test_deadline_tie (test_switch.Protocol.test_deadline_tie) ... ok
+test_restore_target (test_switch.Protocol.test_restore_target) ... ok
+test_skip_and_join (test_switch.Protocol.test_skip_and_join) ... ok
+test_snapshots_are_copies (test_switch.Protocol.test_snapshots_are_copies) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK

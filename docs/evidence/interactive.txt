@@ -1,0 +1,102 @@
+
+  up A math,code 1 4 2   注册/更新：ID 能力 容量 耗时 费用
+  off A                  下线节点           find math [A]    发现
+  req T1 math 10 [A] [x,y]  任务 能力 允许秒数 目标或 - 前驱列表
+  cancel T1              取消               go 3             推进 3 秒
+  mode custom            切换策略（static/random/round_robin/least_load/custom）
+  show                   当前快照           log              完整事件记录
+  help                   命令说明           quit             退出
+
+     0s   register    →  []
+
+━━ AgentSwitch   0 s   /   custom   /   总费用 0 ━━
+请求端 ⇄ Switch       节点 [能力]    占用/容量    耗时    费用    执行中
+          └───────── A [math]     0/1        4 s     2       空闲
+等待队列   空
+终态记录   无
+按时交付   0/0
+
+     0s   register    →  []
+
+━━ AgentSwitch   0 s   /   custom   /   总费用 0 ━━
+请求端 ⇄ Switch       节点 [能力]    占用/容量    耗时    费用    执行中
+          └───────── A [math]     0/1        4 s     2       空闲
+          └───────── B [math]     0/1        4 s     4       空闲
+等待队列   空
+终态记录   无
+按时交付   0/0
+
+switch › 
+━━ AgentSwitch   0 s   /   static   /   总费用 0 ━━
+请求端 ⇄ Switch       节点 [能力]    占用/容量    耗时    费用    执行中
+          └───────── A [math]     0/1        4 s     2       空闲
+          └───────── B [math]     0/1        4 s     4       空闲
+等待队列   空
+终态记录   无
+按时交付   0/0
+
+switch ›      0s   request     →  [['start', 'x', 'A']]
+          x  →  Switch  →  A   本次 +2
+
+━━ AgentSwitch   0 s   /   static   /   总费用 2 ━━
+请求端 ⇄ Switch       节点 [能力]    占用/容量    耗时    费用    执行中
+          └───────── A [math]     1/1        4 s     2       x
+          └───────── B [math]     0/1        4 s     4       空闲
+等待队列   空
+终态记录   无
+按时交付   0/1
+
+switch ›      0s   request     →  []
+
+━━ AgentSwitch   0 s   /   static   /   总费用 2 ━━
+请求端 ⇄ Switch       节点 [能力]    占用/容量    耗时    费用    执行中
+          └───────── A [math]     1/1        4 s     2       x
+          └───────── B [math]     0/1        4 s     4       空闲
+等待队列   y
+终态记录   无
+按时交付   0/2
+
+switch ›      0s   request     →  []
+
+━━ AgentSwitch   0 s   /   static   /   总费用 2 ━━
+请求端 ⇄ Switch       节点 [能力]    占用/容量    耗时    费用    执行中
+          └───────── A [math]     1/1        4 s     2       x
+          └───────── B [math]     0/1        4 s     4       空闲
+等待队列   y → z
+终态记录   无
+按时交付   0/3
+
+switch ›      0s   cancel    x  →  [['cancelled', 'x'], ['start', 'y', 'A']]
+          y  →  Switch  →  A   本次 +2
+
+━━ AgentSwitch   0 s   /   static   /   总费用 4 ━━
+请求端 ⇄ Switch       节点 [能力]    占用/容量    耗时    费用    执行中
+          └───────── A [math]     1/1        4 s     2       y
+          └───────── B [math]     0/1        4 s     4       空闲
+等待队列   z
+终态记录   x=cancelled
+按时交付   0/3
+
+switch ›      4s   done      x  →  []
+     4s   done      y  →  [['result', 'y'], ['start', 'z', 'A']]
+          z  →  Switch  →  A   本次 +2
+
+━━ AgentSwitch   4 s   /   static   /   总费用 6 ━━
+请求端 ⇄ Switch       节点 [能力]    占用/容量    耗时    费用    执行中
+          └───────── A [math]     1/1        4 s     2       z
+          └───────── B [math]     0/1        4 s     4       空闲
+等待队列   空
+终态记录   x=cancelled  y=result
+按时交付   1/3
+
+switch ›      8s   done      z  →  [['result', 'z']]
+
+━━ AgentSwitch   8 s   /   static   /   总费用 6 ━━
+请求端 ⇄ Switch       节点 [能力]    占用/容量    耗时    费用    执行中
+          └───────── A [math]     0/1        4 s     2       空闲
+          └───────── B [math]     0/1        4 s     4       空闲
+等待队列   空
+终态记录   x=cancelled  y=result  z=result
+按时交付   2/3
+
+switch › 

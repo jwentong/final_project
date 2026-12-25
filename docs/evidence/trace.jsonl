@@ -1,0 +1,12 @@
+{"event": {"type": "register", "time": 0, "mode": "static", "agent": {"id": "B", "skills": ["math"], "capacity": 1, "delay": 4, "cost": 2}}, "actions": [], "state": {"online": ["B"], "waiting": [], "active": {}}}
+{"event": {"type": "register", "time": 0, "mode": "static", "agent": {"id": "A", "skills": ["math"], "capacity": 1, "delay": 4, "cost": 2}}, "actions": [], "state": {"online": ["A", "B"], "waiting": [], "active": {}}}
+{"event": {"type": "discover", "time": 0, "mode": "static", "skill": "math", "target": null}, "actions": [["found", ["A", "B"]]], "state": {"online": ["A", "B"], "waiting": [], "active": {}}}
+{"event": {"type": "request", "time": 1, "mode": "static", "task": {"id": "T1", "skill": "math", "deadline": 10, "target": "B", "deps": []}}, "actions": [["start", "T1", "B"]], "state": {"online": ["A", "B"], "waiting": [], "active": {"T1": "B"}}}
+{"event": {"type": "done", "time": 5, "mode": "static", "agent": "B", "id": "T1"}, "actions": [["result", "T1"]], "state": {"online": ["A", "B"], "waiting": [], "active": {}}}
+{"event": {"type": "done", "time": 5, "mode": "static", "agent": "B", "id": "T1"}, "actions": [], "state": {"online": ["A", "B"], "waiting": [], "active": {}}}
+{"event": {"type": "register", "time": 0, "mode": "static", "agent": {"id": "A", "skills": ["math"], "capacity": 1, "delay": 4, "cost": 2}}, "actions": [], "state": {"online": ["A"], "waiting": [], "active": {}}}
+{"event": {"type": "request", "time": 1, "mode": "static", "task": {"id": "T1", "skill": "math", "deadline": 10, "target": "A", "deps": []}}, "actions": [["start", "T1", "A"]], "state": {"online": ["A"], "waiting": [], "active": {"T1": "A"}}}
+{"event": {"type": "offline", "time": 2, "mode": "static", "id": "A"}, "actions": [], "state": {"online": [], "waiting": ["T1"], "active": {}}}
+{"event": {"type": "register", "time": 3, "mode": "static", "agent": {"id": "A", "skills": ["math"], "capacity": 1, "delay": 4, "cost": 2}}, "actions": [["start", "T1", "A"]], "state": {"online": ["A"], "waiting": [], "active": {"T1": "A"}}}
+{"event": {"type": "done", "time": 5, "mode": "static", "agent": "A", "id": "T1"}, "actions": [], "state": {"online": ["A"], "waiting": [], "active": {"T1": "A"}}}
+{"event": {"type": "done", "time": 7, "mode": "static", "agent": "A", "id": "T1"}, "actions": [["result", "T1"]], "state": {"online": ["A"], "waiting": [], "active": {}}}

@@ -1,0 +1,69 @@
+test_busy_discovery_and_update (test_switch.Protocol.test_busy_discovery_and_update) ... FAIL
+test_cancel_refill (test_switch.Protocol.test_cancel_refill) ... FAIL
+test_custom_strict_finish (test_switch.Protocol.test_custom_strict_finish) ... FAIL
+test_deadline_tie (test_switch.Protocol.test_deadline_tie) ... FAIL
+test_restore_target (test_switch.Protocol.test_restore_target) ... FAIL
+test_skip_and_join (test_switch.Protocol.test_skip_and_join) ... FAIL
+test_snapshots_are_copies (test_switch.Protocol.test_snapshots_are_copies) ... ERROR
+
+======================================================================
+ERROR: test_snapshots_are_copies (test_switch.Protocol.test_snapshots_are_copies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_switch.py", line 72, in test_snapshots_are_copies
+    self.s.snapshot()["active"].clear()
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+FAIL: test_busy_discovery_and_update (test_switch.Protocol.test_busy_discovery_and_update)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_switch.py", line 50, in test_busy_discovery_and_update
+    self.assertEqual(self.send("discover", skill="code", target=None), [["found", ["A"]]])
+AssertionError: None != [['found', ['A']]]
+
+======================================================================
+FAIL: test_cancel_refill (test_switch.Protocol.test_cancel_refill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_switch.py", line 25, in test_cancel_refill
+    self.assertEqual(self.send("cancel", 1, id="x"),
+AssertionError: None != [['cancelled', 'x'], ['start', 'y', 'A']]
+
+======================================================================
+FAIL: test_custom_strict_finish (test_switch.Protocol.test_custom_strict_finish)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_switch.py", line 66, in test_custom_strict_finish
+    self.assertEqual(self.ask("x", deadline=2), [["start", "x", "B"]])
+AssertionError: None != [['start', 'x', 'B']]
+
+======================================================================
+FAIL: test_deadline_tie (test_switch.Protocol.test_deadline_tie)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_switch.py", line 34, in test_deadline_tie
+    self.assertEqual(self.send("done", 2, id="x", agent="A"),
+AssertionError: None != [['expire', 'x'], ['expire', 'y'], ['start', 'z', 'A']]
+
+======================================================================
+FAIL: test_restore_target (test_switch.Protocol.test_restore_target)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_switch.py", line 41, in test_restore_target
+    self.assertEqual(self.send("offline", 1, id="A"), [])
+AssertionError: None != []
+
+======================================================================
+FAIL: test_skip_and_join (test_switch.Protocol.test_skip_and_join)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "student_tests\test_switch.py", line 57, in test_skip_and_join
+    self.assertEqual(self.ask("x"), [["start", "x", "A"]])
+AssertionError: None != [['start', 'x', 'A']]
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.006s
+
+FAILED (failures=6, errors=1)

@@ -1,3 +1,7 @@
 # 操作台
 
-在此添加界面代码并记录启动方法。
+启动命令：
+
+```powershell
+cd C:\Users\53490\final_project
+python -X utf8 frontend\app.py

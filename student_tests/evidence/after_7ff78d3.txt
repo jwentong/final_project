@@ -1,0 +1,18 @@
+AgentSwitch 自拟测试：实现后通过记录
+Code version: 7ff78d3 (student.py implementation)
+Python: 3.12.10
+Date: 2026-12-21
+Command: py -3.12 -B -m unittest discover -s student_tests -v
+Result: exit=OK (returncode=0)
+----------------------------------------------------------------------
+test_basic_exchange_and_duplicate_receipt (test_switch.SwitchTests.test_basic_exchange_and_duplicate_receipt) ... ok
+test_capacity_queue_release_and_cancel (test_switch.SwitchTests.test_capacity_queue_release_and_cancel) ... ok
+test_deadline_duplicate_request_and_late_receipt (test_switch.SwitchTests.test_deadline_duplicate_request_and_late_receipt) ... ok
+test_offline_reroute_and_stale_receipt_ignored (test_switch.SwitchTests.test_offline_reroute_and_stale_receipt_ignored) ... ok
+test_parallel_dependencies_join_after_both_complete (test_switch.SwitchTests.test_parallel_dependencies_join_after_both_complete) ... ok
+test_register_preserves_busy_and_queries_include_busy (test_switch.SwitchTests.test_register_preserves_busy_and_queries_include_busy) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK

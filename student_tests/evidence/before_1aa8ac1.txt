@@ -1,0 +1,66 @@
+AgentSwitch 自拟测试：实现前失败记录
+Code version: 1aa8ac1 (student.py before implementation)
+Python: 3.12.10
+Date: 2026-12-21
+Command: load student.py from git commit 1aa8ac1, then run unittest discover -s student_tests -v
+Result: testsRun=6, failures=6, errors=0, successful=False
+----------------------------------------------------------------------
+test_basic_exchange_and_duplicate_receipt (test_switch.SwitchTests.test_basic_exchange_and_duplicate_receipt) ... FAIL
+test_capacity_queue_release_and_cancel (test_switch.SwitchTests.test_capacity_queue_release_and_cancel) ... FAIL
+test_deadline_duplicate_request_and_late_receipt (test_switch.SwitchTests.test_deadline_duplicate_request_and_late_receipt) ... FAIL
+test_offline_reroute_and_stale_receipt_ignored (test_switch.SwitchTests.test_offline_reroute_and_stale_receipt_ignored) ... FAIL
+test_parallel_dependencies_join_after_both_complete (test_switch.SwitchTests.test_parallel_dependencies_join_after_both_complete) ... FAIL
+test_register_preserves_busy_and_queries_include_busy (test_switch.SwitchTests.test_register_preserves_busy_and_queries_include_busy) ... FAIL
+
+======================================================================
+FAIL: test_basic_exchange_and_duplicate_receipt (test_switch.SwitchTests.test_basic_exchange_and_duplicate_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\MECHEVO\Desktop\现代交换原理\final_project\student_tests\test_switch.py", line 39, in test_basic_exchange_and_duplicate_receipt
+    self.assertEqual(switch.step(event("register", agent=agent("A"))), [])
+AssertionError: None != []
+
+======================================================================
+FAIL: test_capacity_queue_release_and_cancel (test_switch.SwitchTests.test_capacity_queue_release_and_cancel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\MECHEVO\Desktop\现代交换原理\final_project\student_tests\test_switch.py", line 79, in test_capacity_queue_release_and_cancel
+    self.assertEqual(
+AssertionError: None != [['start', 'x', 'A']]
+
+======================================================================
+FAIL: test_deadline_duplicate_request_and_late_receipt (test_switch.SwitchTests.test_deadline_duplicate_request_and_late_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\MECHEVO\Desktop\现代交换原理\final_project\student_tests\test_switch.py", line 181, in test_deadline_duplicate_request_and_late_receipt
+    self.assertEqual(
+AssertionError: None != [['start', 'x', 'A']]
+
+======================================================================
+FAIL: test_offline_reroute_and_stale_receipt_ignored (test_switch.SwitchTests.test_offline_reroute_and_stale_receipt_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\MECHEVO\Desktop\现代交换原理\final_project\student_tests\test_switch.py", line 108, in test_offline_reroute_and_stale_receipt_ignored
+    self.assertEqual(
+AssertionError: None != [['start', 'x', 'A']]
+
+======================================================================
+FAIL: test_parallel_dependencies_join_after_both_complete (test_switch.SwitchTests.test_parallel_dependencies_join_after_both_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\MECHEVO\Desktop\现代交换原理\final_project\student_tests\test_switch.py", line 137, in test_parallel_dependencies_join_after_both_complete
+    self.assertEqual(
+AssertionError: None != [['start', 'x', 'A']]
+
+======================================================================
+FAIL: test_register_preserves_busy_and_queries_include_busy (test_switch.SwitchTests.test_register_preserves_busy_and_queries_include_busy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\MECHEVO\Desktop\现代交换原理\final_project\student_tests\test_switch.py", line 216, in test_register_preserves_busy_and_queries_include_busy
+    self.assertEqual(
+AssertionError: None != [['start', 'x', 'A']]
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=6)

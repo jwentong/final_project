@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentSwitch 操作台</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">AS</div>
+    <div class="brand-text">
+      <h1>AgentSwitch 操作台</h1>
+      <p>应用层任务交换与调度观察</p>
+    </div>
+  </div>
+  <div class="clock-box">
+    <div class="clock-label">仿真时间</div>
+    <div class="clock-value"><span id="clock">0.0</span><span class="clock-unit">s</span></div>
+    <div class="clock-detail" id="clockDetail">等待事件</div>
+  </div>
+  <div class="top-actions">
+    <button id="advanceBtn" class="btn btn-primary" type="button">推进 1 秒</button>
+    <button id="nextBtn" class="btn" type="button">下一事件</button>
+    <button id="autoBtn" class="btn" type="button">自动运行</button>
+    <button id="resetBtn" class="btn btn-ghost-danger" type="button">重置</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="card span-6 topology-card">
+    <div class="card-head">
+      <div>
+        <h2>网络拓扑与动态路径</h2>
+        <p class="card-hint">在线节点、容量占用和最近派发路径</p>
+      </div>
+      <span class="live-dot">实时</span>
+    </div>
+    <div id="topology" class="topology-wrap"></div>
+    <div class="legend">
+      <span><i class="dot dot-online"></i>在线</span>
+      <span><i class="dot dot-busy"></i>有活动任务</span>
+      <span><i class="dot dot-route"></i>最近派发</span>
+      <span><i class="dot dot-offline"></i>离线</span>
+    </div>
+    <div id="routeInfo" class="route-info">尚未派发任务。</div>
+  </section>
+
+  <section class="card span-6 request-card">
+    <div class="card-head">
+      <div>
+        <h2>发起任务请求</h2>
+        <p class="card-hint">deadline = 当前仿真时间 + 允许完成时间</p>
+      </div>
+    </div>
+    <form id="requestForm" class="form-grid">
+      <label class="field">
+        <span>技能</span>
+        <select id="reqSkill"></select>
+      </label>
+      <label class="field">
+        <span>选路策略</span>
+        <select id="reqMode">
+          <option value="custom">custom（自定义）</option>
+          <option value="static">static</option>
+          <option value="random">random</option>
+          <option value="round_robin">round_robin</option>
+          <option value="least_load">least_load</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>允许完成时间（秒）</span>
+        <input id="reqAllowance" type="number" min="1" step="1" value="20">
+      </label>
+      <label class="field">
+        <span>目标节点</span>
+        <select id="reqTarget"><option value="">任意节点</option></select>
+      </label>
+      <label class="field field-wide">
+        <span>前驱任务（可选，逗号分隔）</span>
+        <input id="reqDeps" type="text" placeholder="例如 T1, T2">
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">发起请求</button>
+        <button type="button" id="discoverBtn" class="btn">查询可用节点</button>
+      </div>
+    </form>
+    <div class="discover-line"><span class="muted">发现结果：</span><span id="discoverInfo">尚未查询</span></div>
+    <div class="last-request" id="lastRequest"></div>
+    <div class="hint-box">先发起请求，再点击“推进 1 秒”或“自动运行”，观察排队、选路、完成与超时。</div>
+  </section>
+
+  <section class="card span-6 nodes-card">
+    <div class="card-head">
+      <div>
+        <h2>节点状态</h2>
+        <p class="card-hint">可切换上下线、调整容量；状态来自 snapshot()</p>
+      </div>
+      <span id="nodeSummary" class="card-badge"></span>
+    </div>
+    <div id="nodes" class="node-grid"></div>
+  </section>
+
+  <section class="card span-6 tasks-card">
+    <div class="card-head">
+      <div>
+        <h2>队列与活动任务</h2>
+        <p class="card-hint">等待队列保持先到先服务顺序</p>
+      </div>
+      <span id="taskSummary" class="card-badge"></span>
+    </div>
+    <div class="task-section">
+      <div class="section-title">等待队列 <span id="waitingCount" class="count-pill">0</span></div>
+      <div id="waitingList" class="task-list"></div>
+    </div>
+    <div class="task-section">
+      <div class="section-title">活动会话 <span id="activeCount" class="count-pill">0</span></div>
+      <div id="activeList" class="task-list"></div>
+    </div>
+  </section>
+
+  <section class="card span-12 results-card">
+    <div class="card-head">
+      <div>
+        <h2>近期结果</h2>
+        <p class="card-hint">按时完成、拒绝、超时与取消</p>
+      </div>
+      <span id="resultSummary" class="card-badge"></span>
+    </div>
+    <div class="table-scroll results-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>任务</th>
+            <th>技能</th>
+            <th>结果</th>
+            <th>执行节点</th>
+            <th>策略</th>
+            <th>完成时间</th>
+            <th>截止时间</th>
+          </tr>
+        </thead>
+        <tbody id="resultRows"></tbody>
+      </table>
+      <div id="resultEmpty" class="empty">暂无结果</div>
+    </div>
+  </section>
+
+  <section class="card span-12 events-card">
+    <div class="card-head">
+      <div>
+        <h2>真实事件日志</h2>
+        <p class="card-hint">Switch.step(event) 的输入与返回动作（最近 80 条，最新在前）</p>
+      </div>
+      <span id="eventSummary" class="card-badge"></span>
+    </div>
+    <div class="table-scroll events-scroll">
+      <table class="data-table events-table">
+        <thead>
+          <tr>
+            <th>时间</th>
+            <th>事件</th>
+            <th>动作（JSON）</th>
+          </tr>
+        </thead>
+        <tbody id="eventRows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>核心交换机：student.py（Python 3.12 标准库 + baselines.py）</span>
+  <span>界面状态来自同一 Switch 的 snapshot() 与真实事件日志</span>
+</footer>
+
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

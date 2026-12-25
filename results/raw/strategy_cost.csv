@@ -1,0 +1,5 @@
+experiment,scenario,strategy,nodes,requests,successes,completion_rate,avg_service_latency_s,normalized_latency,unit_cost,fairness,blocked,throughput,utilization
+E4-strategy-cost,group8-mixed,random,40,600,561,0.935,11.745098,0.387119,5.932264,0.760616,0.0,2.116981,0.140283
+E4-strategy-cost,group8-mixed,round_robin,40,600,544,0.906667,11.005515,0.376908,5.944853,0.768334,0.0,2.05283,0.137877
+E4-strategy-cost,group8-mixed,least_load,40,600,561,0.935,9.786096,0.331605,5.486631,0.688114,0.0,2.308642,0.125478
+E4-strategy-cost,group8-mixed,custom,40,600,593,0.988333,7.637437,0.246176,4.777403,0.774599,0.0,2.612335,0.107427

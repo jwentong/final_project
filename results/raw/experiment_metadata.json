@@ -1,0 +1,86 @@
+{
+  "generated_at": "2026-12-23T17:03:53",
+  "python": "3.12.10",
+  "student_code_commit": "7ff78d3",
+  "repository_head": "6d7ce69",
+  "seed": 42,
+  "modes": [
+    "random",
+    "round_robin",
+    "least_load",
+    "custom"
+  ],
+  "row_counts": {
+    "arrival_rate.csv": 28,
+    "node_count.csv": 20,
+    "failure_ratio.csv": 24,
+    "strategy_cost.csv": 4,
+    "strategy_summary.csv": 32
+  },
+  "experiments": {
+    "E1": {
+      "base_scenario": "scenario(group=1, seed=42, size=400)",
+      "factors": [
+        0.25,
+        0.125,
+        0.0625,
+        0.03125,
+        0.015625,
+        0.0078125,
+        0.00390625
+      ],
+      "arrival_rate_formula": "(requests - 1) / (last_arrival - first_arrival)",
+      "deadline_rule": "deadline = new_arrival + (old_deadline - old_arrival)",
+      "requests": 400,
+      "nodes": 10
+    },
+    "E2": {
+      "base_scenario": "scenario(group=5, seed=42, size=500)",
+      "node_counts": [
+        10,
+        15,
+        20,
+        25,
+        30
+      ],
+      "node_selection": "first N node IDs from the 30-node base; all skills covered",
+      "service_latency_rule": "mean(delivery_time - request_arrival) over on-time successful tasks",
+      "requests": 500
+    },
+    "E3": {
+      "base_scenario": "scenario(group=5, seed=42, size=500)",
+      "failure_pcts": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "offline_time_s": 10,
+      "node_selection": "first k node IDs; nodes stay offline (no recovery)",
+      "nodes": 30,
+      "requests": 500
+    },
+    "E4": {
+      "base_scenario": "scenario(group=8, seed=42, size=600)",
+      "scenario_name": "H8-mixed",
+      "unit_cost_rule": "total dispatch cost / on-time successful tasks",
+      "requests": 600,
+      "nodes": 40
+    },
+    "E5": {
+      "scenarios": "scenario(group=1..8, seed=42) with default sizes",
+      "group_sizes": {
+        "1": 100,
+        "2": 2000,
+        "3": 400,
+        "4": 400,
+        "5": 500,
+        "6": 300,
+        "7": 400,
+        "8": 600
+      }
+    }
+  }
+}

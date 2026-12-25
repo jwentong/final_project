@@ -1,0 +1,7 @@
+{"event": {"time": 0, "type": "register", "mode": "static", "agent": {"id": "B", "skills": ["math"], "capacity": 1, "delay": 4, "cost": 2}}, "actions": [], "snapshot": {"online": ["B"], "waiting": [], "active": {}}, "cost": 0}
+{"event": {"time": 0, "type": "register", "mode": "static", "agent": {"id": "A", "skills": ["math"], "capacity": 1, "delay": 4, "cost": 6}}, "actions": [], "snapshot": {"online": ["A", "B"], "waiting": [], "active": {}}, "cost": 0}
+{"event": {"time": 0, "type": "discover", "mode": "static", "skill": "math", "target": null}, "actions": [["found", ["A", "B"]]], "snapshot": {"online": ["A", "B"], "waiting": [], "active": {}}, "cost": 0}
+{"event": {"time": 1, "type": "request", "mode": "static", "task": {"id": "T1", "skill": "math", "target": null, "deadline": 10, "deps": []}}, "actions": [["start", "T1", "A"]], "snapshot": {"online": ["A", "B"], "waiting": [], "active": {"T1": "A"}}, "cost": 6}
+{"event": {"time": 3, "type": "offline", "mode": "static", "id": "A"}, "actions": [["start", "T1", "B"]], "snapshot": {"online": ["B"], "waiting": [], "active": {"T1": "B"}}, "cost": 8}
+{"event": {"time": 5, "type": "done", "mode": "static", "id": "T1", "agent": "A"}, "actions": [], "snapshot": {"online": ["B"], "waiting": [], "active": {"T1": "B"}}, "cost": 8}
+{"event": {"time": 7, "type": "done", "mode": "static", "id": "T1", "agent": "B"}, "actions": [["result", "T1"]], "snapshot": {"online": ["B"], "waiting": [], "active": {}}, "cost": 8}

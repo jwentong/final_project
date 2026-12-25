@@ -1,0 +1,12 @@
+test_custom_fairness_not_below_baselines (test_switch.TestCustomFairness.test_custom_fairness_not_below_baselines) ... ok
+test_custom_shares_load_between_heterogeneous_nodes (test_switch.TestCustomFairness.test_custom_shares_load_between_heterogeneous_nodes) ... ok
+test_cancel_releases_then_dispatches_waiter (test_switch.TestProtocolBoundaries.test_cancel_releases_then_dispatches_waiter) ... ok
+test_fault_reroute_ignores_stale_receipt (test_switch.TestProtocolBoundaries.test_fault_reroute_ignores_stale_receipt) ... ok
+test_finish_at_deadline_expires_instead_of_result (test_switch.TestProtocolBoundaries.test_finish_at_deadline_expires_instead_of_result) ... ok
+test_first_stage_exchange_delivers_once (test_switch.TestProtocolBoundaries.test_first_stage_exchange_delivers_once) ... ok
+test_reregister_preserves_occupancy_and_updates_capacity (test_switch.TestProtocolBoundaries.test_reregister_preserves_occupancy_and_updates_capacity) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.864s
+
+OK

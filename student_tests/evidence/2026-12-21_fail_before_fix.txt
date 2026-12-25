@@ -1,0 +1,35 @@
+test_custom_fairness_not_below_baselines (test_switch.TestCustomFairness.test_custom_fairness_not_below_baselines) ... FAIL
+test_custom_shares_load_between_heterogeneous_nodes (test_switch.TestCustomFairness.test_custom_shares_load_between_heterogeneous_nodes) ... FAIL
+test_cancel_releases_then_dispatches_waiter (test_switch.TestProtocolBoundaries.test_cancel_releases_then_dispatches_waiter) ... ok
+test_fault_reroute_ignores_stale_receipt (test_switch.TestProtocolBoundaries.test_fault_reroute_ignores_stale_receipt) ... ok
+test_finish_at_deadline_expires_instead_of_result (test_switch.TestProtocolBoundaries.test_finish_at_deadline_expires_instead_of_result) ... ok
+test_first_stage_exchange_delivers_once (test_switch.TestProtocolBoundaries.test_first_stage_exchange_delivers_once) ... ok
+test_reregister_preserves_occupancy_and_updates_capacity (test_switch.TestProtocolBoundaries.test_reregister_preserves_occupancy_and_updates_capacity) ... ok
+
+======================================================================
+FAIL: test_custom_fairness_not_below_baselines (test_switch.TestCustomFairness.test_custom_fairness_not_below_baselines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\LEC\final_project\student_tests\test_switch.py", line 121, in test_custom_fairness_not_below_baselines
+    self.assertGreaterEqual(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        means["custom"], best_baseline,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"custom={means['custom']:.4f} 低于对照策略 {means}")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.6892398191009903 not greater than or equal to 0.8670924725574007 : custom=0.6892 低于对照策略 {'random': 0.8670924725574007, 'round_robin': 0.8493271669732954, 'least_load': 0.7246882931704519, 'custom': 0.6892398191009903}
+
+======================================================================
+FAIL: test_custom_shares_load_between_heterogeneous_nodes (test_switch.TestCustomFairness.test_custom_shares_load_between_heterogeneous_nodes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\LEC\final_project\student_tests\test_switch.py", line 111, in test_custom_shares_load_between_heterogeneous_nodes
+    self.assertEqual(used, {"A", "B"}, "空闲的 B 也应分担负载，而不是全部派给 A")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'B' : 空闲的 B 也应分担负载，而不是全部派给 A
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.265s
+
+FAILED (failures=2)

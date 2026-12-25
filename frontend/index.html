@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentSwitch 操作台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>AgentSwitch 操作台</h1>
+    <span class="sub">面向 AI Agents 的智能交换网络</span>
+  </div>
+  <div class="viewtabs">
+    <button id="tab-live" class="tab active" type="button">交互操作台</button>
+    <button id="tab-replay" class="tab" type="button">轨迹回放</button>
+  </div>
+  <div class="clockbox">
+    <span>仿真时钟</span>
+    <strong id="clock">0.0 s</strong>
+  </div>
+  <div class="modebox">
+    <label>策略
+      <select id="mode-select">
+        <option value="custom">custom</option>
+        <option value="static">static</option>
+        <option value="random">random</option>
+        <option value="round_robin">round_robin</option>
+        <option value="least_load">least_load</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <aside class="panel controls" id="live-controls">
+    <section class="card">
+      <h2>发起请求</h2>
+      <form id="request-form" autocomplete="off">
+        <div class="row2">
+          <label>任务 ID<input id="req-id" placeholder="留空自动编号"></label>
+          <label>技能<input id="req-skill" list="skill-list" placeholder="math"></label>
+        </div>
+        <div class="row3b">
+          <label>允许时长（秒）<input id="req-allowed" type="number" min="1" step="1" value="20"></label>
+          <label>指定节点<select id="req-target"><option value="">任意（按策略选路）</option></select></label>
+        </div>
+        <label>前驱依赖<input id="req-deps" placeholder="可选，如 T1,T2"></label>
+        <button type="submit" class="primary">提交请求</button>
+      </form>
+      <datalist id="skill-list"></datalist>
+    </section>
+
+    <section class="card">
+      <h2>取消 / 查询</h2>
+      <div class="row">
+        <input id="cancel-id" placeholder="任务 ID">
+        <button id="cancel-btn" type="button">取消任务</button>
+      </div>
+      <div class="row">
+        <input id="discover-skill" placeholder="技能，如 math">
+        <button id="discover-btn" type="button">查询服务</button>
+      </div>
+      <div id="discover-result" class="hint"></div>
+    </section>
+
+    <section class="card">
+      <h2>节点管理</h2>
+      <label>选择已有节点<select id="node-select"><option value="">（新节点）</option></select></label>
+      <div class="row2">
+        <label>节点 ID<input id="node-id" placeholder="E"></label>
+        <label>技能<input id="node-skills" placeholder="math,code"></label>
+      </div>
+      <div class="row3">
+        <label>容量<input id="node-capacity" type="number" min="1" value="1"></label>
+        <label>时延<input id="node-delay" type="number" min="0" value="2"></label>
+        <label>费用<input id="node-cost" type="number" min="0" value="2"></label>
+      </div>
+      <div class="row">
+        <button id="node-online" type="button" class="primary">上线 / 更新</button>
+        <button id="node-offline" type="button" class="danger">下线</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>仿真时钟</h2>
+      <div class="row">
+        <button id="step-1" type="button">+1 s</button>
+        <button id="step-5" type="button">+5 s</button>
+        <button id="step-10" type="button">+10 s</button>
+      </div>
+      <div class="row">
+        <button id="auto-advance" type="button">自动推进：关</button>
+        <button id="reset-btn" type="button" class="danger">重置</button>
+      </div>
+      <div id="upcoming" class="hint"></div>
+    </section>
+  </aside>
+
+  <section class="stage">
+    <div class="replay-bar card hidden" id="replay-bar">
+      <select id="trace-select"></select>
+      <button id="trace-load" type="button">载入轨迹</button>
+      <span class="sep"></span>
+      <button id="rp-prev" type="button">◀</button>
+      <button id="rp-play" type="button" class="primary">播放</button>
+      <button id="rp-next" type="button">▶</button>
+      <input id="rp-slider" type="range" min="0" max="0" value="0">
+      <span id="rp-pos" class="hint">0 / 0</span>
+      <select id="rp-speed">
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+        <option value="2">2×</option>
+        <option value="4">4×</option>
+      </select>
+    </div>
+
+    <div class="card topology-card">
+      <div class="cardhead">
+        <h2>交换拓扑与动态路径</h2>
+        <span class="legend"><i class="dot online"></i>在线 <i class="dot busy"></i>占用 <i class="dot offline"></i>离线</span>
+      </div>
+      <svg id="topology" viewBox="0 0 1000 430" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>等待队列 <span id="waiting-count" class="count">0</span></h2>
+        <div id="waiting-list" class="list"></div>
+      </div>
+      <div class="card">
+        <h2>活动会话 <span id="active-count" class="count">0</span></h2>
+        <div id="active-list" class="list"></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel right">
+    <div class="card">
+      <h2>运行统计</h2>
+      <div id="stats" class="stats"></div>
+      <div id="metrics" class="hint"></div>
+    </div>
+    <div class="card logcard">
+      <h2>事件日志</h2>
+      <div id="log" class="log"></div>
+    </div>
+  </aside>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

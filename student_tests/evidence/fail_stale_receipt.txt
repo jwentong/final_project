@@ -1,0 +1,28 @@
+回归证据 B（失败）：修复前 _done 只检查任务状态、不核对当前执行节点，旧回执被误收。
+$ C:\Users\张志伟\AppData\Local\Programs\Python\Python313\python.exe -m unittest student_tests.test_switch.SwitchTests.test_stale_receipt_ignored_and_result_delivered_once -v
+test_stale_receipt_ignored_and_result_delivered_once (student_tests.test_switch.SwitchTests.test_stale_receipt_ignored_and_result_delivered_once)
+A receipt from the old agent must not release the new agent. ... FAIL
+
+======================================================================
+FAIL: test_stale_receipt_ignored_and_result_delivered_once (student_tests.test_switch.SwitchTests.test_stale_receipt_ignored_and_result_delivered_once)
+A receipt from the old agent must not release the new agent.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\codex\2026-12-21\new-chat\work\final_project\student_tests\test_switch.py", line 70, in test_stale_receipt_ignored_and_result_delivered_once
+    self.assertEqual(results[4], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [['result', 'x']] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+['result', 'x']
+
+- [['result', 'x']]
++ []
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+[exit code 1]

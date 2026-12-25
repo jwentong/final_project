@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="380.0" y="30" text-anchor="middle" font-size="19" font-family="Arial,Microsoft YaHei" fill="#222">图4 各策略单位成功成本</text>
+<line x1="86" y1="392.0" x2="570" y2="392.0" stroke="#e8e8e8"/>
+<text x="76" y="396.0" text-anchor="end" font-size="12" font-family="Arial" fill="#555">0.00</text>
+<line x1="86" y1="325.2" x2="570" y2="325.2" stroke="#e8e8e8"/>
+<text x="76" y="329.2" text-anchor="end" font-size="12" font-family="Arial" fill="#555">1.31</text>
+<line x1="86" y1="258.4" x2="570" y2="258.4" stroke="#e8e8e8"/>
+<text x="76" y="262.4" text-anchor="end" font-size="12" font-family="Arial" fill="#555">2.63</text>
+<line x1="86" y1="191.6" x2="570" y2="191.6" stroke="#e8e8e8"/>
+<text x="76" y="195.6" text-anchor="end" font-size="12" font-family="Arial" fill="#555">3.94</text>
+<line x1="86" y1="124.8" x2="570" y2="124.8" stroke="#e8e8e8"/>
+<text x="76" y="128.8" text-anchor="end" font-size="12" font-family="Arial" fill="#555">5.25</text>
+<line x1="86" y1="58.0" x2="570" y2="58.0" stroke="#e8e8e8"/>
+<text x="76" y="62.0" text-anchor="end" font-size="12" font-family="Arial" fill="#555">6.57</text>
+<text x="86.0" y="416" text-anchor="middle" font-size="12" font-family="Arial" fill="#555">random</text>
+<line x1="86" y1="392" x2="570" y2="392" stroke="#333"/>
+<line x1="86" y1="58" x2="86" y2="392" stroke="#333"/>
+<text x="380.0" y="442" text-anchor="middle" font-size="14" font-family="Arial,Microsoft YaHei" fill="#333">策略</text>
+<text x="22" y="230.0" transform="rotate(-90 22 230.0)" text-anchor="middle" font-size="14" font-family="Arial,Microsoft YaHei" fill="#333">单位成功成本（仿真单位）</text>
+<polyline points="86.0,101.6" fill="none" stroke="#d62728" stroke-width="2.5"/>
+<circle cx="86.0" cy="101.6" r="4" fill="#d62728"/>
+<line x1="588" y1="65" x2="618" y2="65" stroke="#d62728" stroke-width="3"/>
+<text x="626" y="70" font-size="13" font-family="Arial,Microsoft YaHei" fill="#333">random</text>
+<polyline points="247.3,109.2" fill="none" stroke="#1f77b4" stroke-width="2.5"/>
+<circle cx="247.3" cy="109.2" r="4" fill="#1f77b4"/>
+<line x1="588" y1="91" x2="618" y2="91" stroke="#1f77b4" stroke-width="3"/>
+<text x="626" y="96" font-size="13" font-family="Arial,Microsoft YaHei" fill="#333">round_robin</text>
+<polyline points="408.7,131.9" fill="none" stroke="#2ca02c" stroke-width="2.5"/>
+<circle cx="408.7" cy="131.9" r="4" fill="#2ca02c"/>
+<line x1="588" y1="117" x2="618" y2="117" stroke="#2ca02c" stroke-width="3"/>
+<text x="626" y="122" font-size="13" font-family="Arial,Microsoft YaHei" fill="#333">least_load</text>
+<polyline points="570.0,184.4" fill="none" stroke="#9467bd" stroke-width="2.5"/>
+<circle cx="570.0" cy="184.4" r="4" fill="#9467bd"/>
+<line x1="588" y1="143" x2="618" y2="143" stroke="#9467bd" stroke-width="3"/>
+<text x="626" y="148" font-size="13" font-family="Arial,Microsoft YaHei" fill="#333">custom</text>
+</svg>

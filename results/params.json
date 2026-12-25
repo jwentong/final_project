@@ -1,0 +1,31 @@
+{
+  "seed": 42,
+  "modes": [
+    "random",
+    "round_robin",
+    "least_load",
+    "custom"
+  ],
+  "arrival_requests": 120,
+  "node_requests": 120,
+  "fault_requests": 300,
+  "cost_requests": 600,
+  "arrival_scales": [
+    1.0,
+    0.25,
+    0.1,
+    0.05,
+    0.02,
+    0.01
+  ],
+  "fault_ratios": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "fault_recovery_seconds": 120,
+  "chart_format": "SVG（可用浏览器打开）"
+}

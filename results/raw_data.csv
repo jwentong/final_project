@@ -1,0 +1,69 @@
+﻿experiment,x,strategy,value,successes,total,note
+arrival_rate,0.265,random,100.00,120,120,按时完成率(%)
+arrival_rate,1.062,random,100.00,120,120,按时完成率(%)
+arrival_rate,2.655,random,100.00,120,120,按时完成率(%)
+arrival_rate,5.310,random,100.00,120,120,按时完成率(%)
+arrival_rate,13.274,random,98.33,118,120,按时完成率(%)
+arrival_rate,26.549,random,96.67,116,120,按时完成率(%)
+arrival_rate,0.265,round_robin,100.00,120,120,按时完成率(%)
+arrival_rate,1.062,round_robin,100.00,120,120,按时完成率(%)
+arrival_rate,2.655,round_robin,100.00,120,120,按时完成率(%)
+arrival_rate,5.310,round_robin,100.00,120,120,按时完成率(%)
+arrival_rate,13.274,round_robin,98.33,118,120,按时完成率(%)
+arrival_rate,26.549,round_robin,96.67,116,120,按时完成率(%)
+arrival_rate,0.265,least_load,100.00,120,120,按时完成率(%)
+arrival_rate,1.062,least_load,100.00,120,120,按时完成率(%)
+arrival_rate,2.655,least_load,100.00,120,120,按时完成率(%)
+arrival_rate,5.310,least_load,100.00,120,120,按时完成率(%)
+arrival_rate,13.274,least_load,98.33,118,120,按时完成率(%)
+arrival_rate,26.549,least_load,96.67,116,120,按时完成率(%)
+arrival_rate,0.265,custom,100.00,120,120,按时完成率(%)
+arrival_rate,1.062,custom,100.00,120,120,按时完成率(%)
+arrival_rate,2.655,custom,100.00,120,120,按时完成率(%)
+arrival_rate,5.310,custom,100.00,120,120,按时完成率(%)
+arrival_rate,13.274,custom,99.17,119,120,按时完成率(%)
+arrival_rate,26.549,custom,96.67,116,120,按时完成率(%)
+node_count,5,random,7.388,116,120,"平均服务时延(秒), 成功率=0.967"
+node_count,10,random,4.733,120,120,"平均服务时延(秒), 成功率=1.000"
+node_count,20,random,4.833,120,120,"平均服务时延(秒), 成功率=1.000"
+node_count,30,random,4.900,120,120,"平均服务时延(秒), 成功率=1.000"
+node_count,5,round_robin,7.388,116,120,"平均服务时延(秒), 成功率=0.967"
+node_count,10,round_robin,4.933,120,120,"平均服务时延(秒), 成功率=1.000"
+node_count,20,round_robin,5.417,120,120,"平均服务时延(秒), 成功率=1.000"
+node_count,30,round_robin,5.483,120,120,"平均服务时延(秒), 成功率=1.000"
+node_count,5,least_load,7.388,116,120,"平均服务时延(秒), 成功率=0.967"
+node_count,10,least_load,4.250,120,120,"平均服务时延(秒), 成功率=1.000"
+node_count,20,least_load,4.233,120,120,"平均服务时延(秒), 成功率=1.000"
+node_count,30,least_load,4.200,120,120,"平均服务时延(秒), 成功率=1.000"
+node_count,5,custom,7.284,116,120,"平均服务时延(秒), 成功率=0.967"
+node_count,10,custom,2.075,120,120,"平均服务时延(秒), 成功率=1.000"
+node_count,20,custom,2.117,120,120,"平均服务时延(秒), 成功率=1.000"
+node_count,30,custom,2.858,120,120,"平均服务时延(秒), 成功率=1.000"
+fault_ratio,0,random,100.00,300,300,完成率(%)
+fault_ratio,10,random,100.00,300,300,完成率(%)
+fault_ratio,20,random,93.67,281,300,完成率(%)
+fault_ratio,30,random,93.67,281,300,完成率(%)
+fault_ratio,40,random,93.67,281,300,完成率(%)
+fault_ratio,50,random,86.33,259,300,完成率(%)
+fault_ratio,0,round_robin,100.00,300,300,完成率(%)
+fault_ratio,10,round_robin,100.00,300,300,完成率(%)
+fault_ratio,20,round_robin,93.67,281,300,完成率(%)
+fault_ratio,30,round_robin,93.67,281,300,完成率(%)
+fault_ratio,40,round_robin,93.67,281,300,完成率(%)
+fault_ratio,50,round_robin,86.00,258,300,完成率(%)
+fault_ratio,0,least_load,100.00,300,300,完成率(%)
+fault_ratio,10,least_load,100.00,300,300,完成率(%)
+fault_ratio,20,least_load,93.67,281,300,完成率(%)
+fault_ratio,30,least_load,93.67,281,300,完成率(%)
+fault_ratio,40,least_load,93.67,281,300,完成率(%)
+fault_ratio,50,least_load,85.00,255,300,完成率(%)
+fault_ratio,0,custom,100.00,300,300,完成率(%)
+fault_ratio,10,custom,100.00,300,300,完成率(%)
+fault_ratio,20,custom,94.67,284,300,完成率(%)
+fault_ratio,30,custom,94.67,284,300,完成率(%)
+fault_ratio,40,custom,94.67,284,300,完成率(%)
+fault_ratio,50,custom,87.67,263,300,完成率(%)
+strategy_cost,random,random,5.712,600,600,单位成功成本(仿真单位)
+strategy_cost,round_robin,round_robin,5.562,600,600,单位成功成本(仿真单位)
+strategy_cost,least_load,least_load,5.115,600,600,单位成功成本(仿真单位)
+strategy_cost,custom,custom,4.083,600,600,单位成功成本(仿真单位)

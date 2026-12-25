@@ -1,0 +1,77 @@
+test_cancel_skips_unready (test_switch.Switching.test_cancel_skips_unready) ... FAIL
+test_capacity_change_and_discovery (test_switch.Switching.test_capacity_change_and_discovery) ... FAIL
+test_custom_avoids_impossible_start (test_switch.Switching.test_custom_avoids_impossible_start) ... FAIL
+test_deadline_beats_done (test_switch.Switching.test_deadline_beats_done) ... FAIL
+test_discovery_update_and_no_route (test_switch.Switching.test_discovery_update_and_no_route) ... FAIL
+test_failover_stale_then_duplicate (test_switch.Switching.test_failover_stale_then_duplicate) ... FAIL
+test_target_recovery_and_old_same_id (test_switch.Switching.test_target_recovery_and_old_same_id) ... FAIL
+test_wrap_join_and_snapshot_isolation (test_switch.Switching.test_wrap_join_and_snapshot_isolation) ... FAIL
+
+======================================================================
+FAIL: test_cancel_skips_unready (test_switch.Switching.test_cancel_skips_unready)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\codex\现代交换期末作业\AgentSwitch\student_tests\test_switch.py", line 27, in test_cancel_skips_unready
+    self.assertEqual(self.send("cancel", 1, id="run"),
+AssertionError: None != [['cancelled', 'run'], ['start', 'ready', 'A']]
+
+======================================================================
+FAIL: test_capacity_change_and_discovery (test_switch.Switching.test_capacity_change_and_discovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\codex\现代交换期末作业\AgentSwitch\student_tests\test_switch.py", line 69, in test_capacity_change_and_discovery
+    self.assertEqual(self.send("discover", 1, skill="code", target=None), [["found", ["B"]]])
+AssertionError: None != [['found', ['B']]]
+
+======================================================================
+FAIL: test_custom_avoids_impossible_start (test_switch.Switching.test_custom_avoids_impossible_start)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\codex\现代交换期末作业\AgentSwitch\student_tests\test_switch.py", line 91, in test_custom_avoids_impossible_start
+    self.assertEqual(self.job("x", end=5), [])
+AssertionError: None != []
+
+======================================================================
+FAIL: test_deadline_beats_done (test_switch.Switching.test_deadline_beats_done)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\codex\现代交换期末作业\AgentSwitch\student_tests\test_switch.py", line 51, in test_deadline_beats_done
+    self.assertEqual(self.send("done", 4, id="x", agent="A"),
+AssertionError: None != [['expire', 'x'], ['expire', 'y'], ['start', 'z', 'A']]
+
+======================================================================
+FAIL: test_discovery_update_and_no_route (test_switch.Switching.test_discovery_update_and_no_route)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\codex\现代交换期末作业\AgentSwitch\student_tests\test_switch.py", line 99, in test_discovery_update_and_no_route
+    self.assertEqual(self.send("discover", 1, skill="math", target=None), [["found", []]])
+AssertionError: None != [['found', []]]
+
+======================================================================
+FAIL: test_failover_stale_then_duplicate (test_switch.Switching.test_failover_stale_then_duplicate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\codex\现代交换期末作业\AgentSwitch\student_tests\test_switch.py", line 38, in test_failover_stale_then_duplicate
+    self.assertEqual(self.send("offline", 3, id="A"), [["start", "T1", "B"]])
+AssertionError: None != [['start', 'T1', 'B']]
+
+======================================================================
+FAIL: test_target_recovery_and_old_same_id (test_switch.Switching.test_target_recovery_and_old_same_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\codex\现代交换期末作业\AgentSwitch\student_tests\test_switch.py", line 59, in test_target_recovery_and_old_same_id
+    self.assertEqual(self.send("offline", 1, id="A"), [])
+AssertionError: None != []
+
+======================================================================
+FAIL: test_wrap_join_and_snapshot_isolation (test_switch.Switching.test_wrap_join_and_snapshot_isolation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\codex\现代交换期末作业\AgentSwitch\student_tests\test_switch.py", line 81, in test_wrap_join_and_snapshot_isolation
+    self.assertEqual(self.send("done", 4, id="root", agent="P"),
+AssertionError: None != [['result', 'root'], ['start', 'left', 'P'], ['start', 'right', 'P']]
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.005s
+
+FAILED (failures=8)

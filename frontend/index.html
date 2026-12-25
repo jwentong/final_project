@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentSwitch · 任务交换操作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#132b3f;font:14px/1.55 "Microsoft YaHei",sans-serif}
+header{background:#10283b;color:white}header>div,main{max-width:1300px;margin:auto;padding:17px 28px}
+header>div,.row,.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font:700 23px Arial}h2{font-size:16px}
+.spacer{flex:1}.grid{display:grid;grid-template-columns:320px 1fr;gap:18px}section{background:white;border:1px solid #dbe3ea;border-radius:12px;padding:18px;margin-bottom:15px}
+label{display:block;font-size:12px;color:#4d6171;flex:1;min-width:65px}input,select,button{font:inherit;color:#153148;background:#fff;padding:8px 11px;border:1px solid #ccd8e0;border-radius:6px}
+input,select{width:100%;margin:4px 0;font-size:14px}button{cursor:pointer;font-weight:bold}button:hover{filter:brightness(.92)}.primary{color:white;background:#036f67;border-color:#036f67}
+form .row{margin-top:8px}small,.dim{font-size:12px;color:#617487}#stats{display:flex;gap:9px;margin:1px 0 15px}
+#stats div{flex:1;background:white;padding:10px 18px;border-radius:8px;border:1px solid #dbe3ea}b{font-family:Consolas,monospace}#stats b{font-size:22px;margin-left:12px}
+#clock{color:#7ce5cf;font-size:19px}#mode{width:auto}#net{display:grid;grid-template-columns:120px 1fr 42%;align-items:center;min-height:172px;margin:10px 0}
+.switch{background:#16374c;color:white;border-radius:10px;text-align:center;padding:18px 0}
+.route{position:relative;height:64px;text-align:center;color:#06786c;padding-top:7px}
+.route:after{content:"";position:absolute;top:49%;right:0;width:100%;border-top:2px dashed #b8cbd1}
+.route.live:after{border-top:3px solid #079780}
+.route.live:before{content:"";position:absolute;top:calc(49% - 4px);right:1px;border:6px solid transparent;border-left:10px solid #079780}
+.node{height:64px;display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid #d5e3e6;background:#f7fafb;border-radius:7px}
+.node b{font-size:19px}.node button,#tasks button{padding:4px 9px;font-size:12px}.off{opacity:.55}progress{width:75px;height:9px;accent-color:#028778}
+#tasks{border-top:1px solid #e0e6eb;margin-top:8px;max-height:170px;overflow:auto}.task{padding:6px 0;border-bottom:1px solid #edf2f6}
+#logs{font:13px/1.7 Consolas,monospace;max-height:240px;overflow:auto;margin-top:9px}.entry{display:grid;grid-template-columns:55px 170px auto;gap:6px;border-top:1px solid #e5edf2;padding:6px 0;overflow-wrap:anywhere}
+.ok{color:#006b61}.warn{color:#af481f}#error{color:#a9280c}#queue{background:#f1f6f8;border-radius:6px;padding:8px 12px;margin-bottom:15px;overflow-wrap:anywhere}
+@media(max-width:880px){.grid{grid-template-columns:1fr}main,header>div{padding:12px}#stats{flex-wrap:wrap}#net{grid-template-columns:78px 1fr 55%}.node{padding:4px;gap:4px}.node progress{display:none}.entry{grid-template-columns:40px 110px 1fr}}
+</style>
+<header><div><h1>AgentSwitch</h1>任务交换操作台<span class="spacer"></span>仿真时钟 <b id="clock">0 s</b>
+<button data-time="1">+1 秒</button><button data-time="5">+5 秒</button>
+<select id="mode" aria-label="调度策略"><option>custom</option><option>static</option><option>random</option><option>round_robin</option><option>least_load</option></select><button id="reset">按策略重置</button></div></header>
+<main><div id="error" role="alert"></div><div id="stats"></div><div class="grid"><aside>
+<section><h2>发起任务</h2>
+<form id="request">
+<div class="row"><label>任务 ID<input name="id" value="T1" required></label><label>能力<input name="skill" value="math" required></label></div>
+<div class="row"><label>指定节点<input name="target" placeholder="自动选择"></label><label>允许时长 / 秒<input name="ttl" type="number" min="1" value="15" required></label></div>
+<label>前驱 ID<input name="deps" placeholder="多个用英文逗号分隔"></label>
+<div class="row"><button class="primary">发送请求</button><button type="button" id="discover">查询能力</button></div>
+</form></section>
+<section><h2>节点注册与更新</h2><form id="register">
+<div class="row"><label>节点 ID<input name="id" value="D" required></label><label>能力列表<input name="skills" value="math" required></label></div>
+<div class="row"><label>容量<input name="capacity" type="number" min="1" max="32" value="1"></label><label>耗时 / 秒<input name="delay" type="number" min="1" value="2"></label><label>费用<input name="cost" type="number" min="1" value="4"></label></div>
+<div class="row"><button>注册 / 更新</button></div></form></section>
+<section><h2>试一次故障改派</h2><p style="margin:8px 0">发送默认任务，推进 1 秒，让 A 下线，再推进 5 秒。在日志里对比 A、B 的回执。</p>
+<small>时钟仅在点击时推进。切换策略后按重置生效，当前任务会清空。</small></section></aside>
+<div><section><div class="head"><h2>实时拓扑与转发路径</h2><span class="spacer"></span><span id="policy" class="dim"></span></div>
+<div id="net"></div><div id="queue"></div><h2>任务与交付结果</h2><div id="tasks"></div></section>
+<section><div class="head"><h2>事件与选路记录</h2><span class="spacer"></span><small>最新事件在前 · 最多 80 条</small></div><div id="logs"></div></section>
+</div></div></main>
+<script>
+const $=id=>document.getElementById(id);
+const send=async data=>{
+  $('error').textContent='';
+  try {
+    const r=await fetch(data?'/command':'/state',data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});
+    const s=await r.json();if(!r.ok)throw Error(s.error); render(s);
+    if(!data||['reset','request'].includes(data.op)){
+      $('request').elements.id.value='T'+(1+Object.keys(s.tasks).length);
+      if(!data||data.op==='reset')$('mode').value=s.mode;
+    }
+  }catch(e){$('error').textContent=e.message}
+};
+const titles={result:'已交付',expire:'已到期',reject:'无路由',cancelled:'已取消'};
+function render(s){
+  const {online,waiting,active}=s.snapshot;
+  $('clock').textContent=s.now+' s'; $('policy').textContent='当前策略  '+s.mode;
+  $('stats').innerHTML=[['在线节点',online.length],['执行中',Object.keys(active).length],['等待',waiting.length],['已交付',Object.values(s.ends).filter(x=>x[0]==='result').length],['累计费用',s.cost]].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('');
+  let paths='', cards='';
+  for(const n of Object.values(s.nodes)){
+    const up=online.includes(n.id), ids=Object.keys(active).filter(k=>active[k]===n.id);
+    paths+='<div class="route '+(ids.length?'live':'')+'">'+(ids.join(', ')||(up?'':'离线'))+'</div>';
+    cards+='<div class="node"><b>'+n.id+'</b><div class="spacer '+(up?'':'off')+'">'+n.skills.join(', ')+'<br><small>'+n.delay+' s · 费用 '+n.cost+'</small></div><div>'+ids.length+' / '+n.capacity+'<br><progress value="'+ids.length+'" max="'+n.capacity+'"></progress></div><button data-node="'+n.id+'">'+(up?'下线':'上线')+'</button></div>';
+  }
+  $('net').innerHTML='<div class="switch">请求方<br>↓<br><b>Switch</b></div><div>'+paths+'</div><div>'+cards+'</div>';
+  $('queue').textContent='等待队列　'+(waiting.join(' → ')||'空');
+  $('tasks').innerHTML=Object.values(s.tasks).reverse().map(t=>{
+    const e=s.ends[t.id];
+    return '<div class="row task"><b>'+t.id+'</b>'+t.skill+'<small>截止 '+t.deadline+' s '+(t.deps.length?'· 前驱 '+t.deps.join(','):'')+'</small><span class="spacer"></span>'+(e?'<span class="'+(e[0]==='result'?'ok':'warn')+'">'+titles[e[0]]+' · '+e[1]+' s</span>':(active[t.id]?'执行 → '+active[t.id]:'等待')+'<button data-cancel="'+t.id+'">取消</button>')+'</div>';
+  }).join('')||'<p class="dim">尚未发起请求</p>';
+  $('logs').innerHTML=s.log.slice().reverse().map(({event:e,actions:a})=>{
+    const label=[e.type,e.task?.id||e.id||e.agent?.id||e.skill||'',e.type==='done'?e.agent:''].join(' ');
+    const text=a.map(x=>JSON.stringify(x)).join(' ')||(e.type==='done'?'回执无效，忽略':'[]');
+    return '<div class="entry"><span class="dim">'+e.time+' s</span><span>'+label+'</span><span class="ok">'+text+'</span></div>';
+  }).join('');
+  document.querySelectorAll('[data-node]').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.node,n=s.nodes[id];
+    send(online.includes(id)?{op:'offline',id}:{op:'register',...n,skills:n.skills.join(',')});
+  });
+  document.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>send({op:'cancel',id:b.dataset.cancel}));
+}
+for(const id of ['request','register'])$(id).onsubmit=e=>{e.preventDefault();send({op:id,...Object.fromEntries(new FormData($(id)))});};
+$('discover').onclick=()=>send({op:'discover',...Object.fromEntries(new FormData($('request')))});
+$('reset').onclick=()=>send({op:'reset',mode:$('mode').value});
+document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>send({op:'advance',seconds:b.dataset.time}));
+send();
+</script>
+</html>

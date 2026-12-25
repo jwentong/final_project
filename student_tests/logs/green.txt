@@ -1,0 +1,12 @@
+test_busy_update (test_switch.Exchange.test_busy_update) ... ok
+test_cancel_skip_dependency (test_switch.Exchange.test_cancel_skip_dependency) ... ok
+test_custom_strict_deadline (test_switch.Exchange.test_custom_strict_deadline) ... ok
+test_diamond (test_switch.Exchange.test_diamond) ... ok
+test_expire_batch_before_refill (test_switch.Exchange.test_expire_batch_before_refill) ... ok
+test_recover_same_id (test_switch.Exchange.test_recover_same_id) ... ok
+test_target_once (test_switch.Exchange.test_target_once) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK

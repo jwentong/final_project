@@ -1,0 +1,157 @@
+{
+ "exp1_arrival_rate": [
+  {
+   "factor": 4,
+   "arrival_rate": 18.75,
+   "random": 0.9067,
+   "round_robin": 0.9067,
+   "least_load": 0.9067,
+   "custom": 0.9067
+  },
+  {
+   "factor": 2,
+   "arrival_rate": 9.375,
+   "random": 0.9333,
+   "round_robin": 0.9333,
+   "least_load": 0.9333,
+   "custom": 0.9333
+  },
+  {
+   "factor": 1,
+   "arrival_rate": 4.5455,
+   "random": 0.9933,
+   "round_robin": 0.9867,
+   "least_load": 0.9933,
+   "custom": 0.9933
+  },
+  {
+   "factor": 0.5,
+   "arrival_rate": 2.2727,
+   "random": 1.0,
+   "round_robin": 1.0,
+   "least_load": 1.0,
+   "custom": 1.0
+  }
+ ],
+ "exp2_node_count": [
+  {
+   "nodes": 3,
+   "random": {
+    "latency": 18.48,
+    "rate": 0.6533
+   },
+   "round_robin": {
+    "latency": 18.48,
+    "rate": 0.6533
+   },
+   "least_load": {
+    "latency": 18.48,
+    "rate": 0.6533
+   },
+   "custom": {
+    "latency": 18.48,
+    "rate": 0.6533
+   }
+  },
+  {
+   "nodes": 6,
+   "random": {
+    "latency": 8.02,
+    "rate": 1.0
+   },
+   "round_robin": {
+    "latency": 8.06,
+    "rate": 1.0
+   },
+   "least_load": {
+    "latency": 8.087,
+    "rate": 1.0
+   },
+   "custom": {
+    "latency": 8.087,
+    "rate": 1.0
+   }
+  },
+  {
+   "nodes": 12,
+   "random": {
+    "latency": 4.745,
+    "rate": 0.9933
+   },
+   "round_robin": {
+    "latency": 4.831,
+    "rate": 0.9867
+   },
+   "least_load": {
+    "latency": 4.718,
+    "rate": 0.9933
+   },
+   "custom": {
+    "latency": 4.611,
+    "rate": 0.9933
+   }
+  },
+  {
+   "nodes": 24,
+   "random": {
+    "latency": 5.42,
+    "rate": 1.0
+   },
+   "round_robin": {
+    "latency": 5.447,
+    "rate": 1.0
+   },
+   "least_load": {
+    "latency": 4.56,
+    "rate": 1.0
+   },
+   "custom": {
+    "latency": 3.94,
+    "rate": 1.0
+   }
+  }
+ ],
+ "exp3_offline": [
+  {
+   "offline_ratio": 0.0,
+   "random": 0.9933,
+   "round_robin": 0.9867,
+   "least_load": 0.9933,
+   "custom": 0.9933
+  },
+  {
+   "offline_ratio": 0.15,
+   "random": 1.0,
+   "round_robin": 0.9933,
+   "least_load": 0.9933,
+   "custom": 0.9933
+  },
+  {
+   "offline_ratio": 0.3,
+   "random": 0.7333,
+   "round_robin": 0.7267,
+   "least_load": 0.7333,
+   "custom": 0.7333
+  },
+  {
+   "offline_ratio": 0.45,
+   "random": 0.74,
+   "round_robin": 0.7333,
+   "least_load": 0.74,
+   "custom": 0.74
+  },
+  {
+   "offline_ratio": 0.6,
+   "random": 0.6667,
+   "round_robin": 0.6667,
+   "least_load": 0.6667,
+   "custom": 0.6667
+  }
+ ],
+ "exp4_cost": {
+  "random": 6.366,
+  "round_robin": 6.172,
+  "least_load": 5.617,
+  "custom": 4.86
+ }
+}

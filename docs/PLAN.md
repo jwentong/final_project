@@ -1,6 +1,6 @@
 # 开发计划（PLAN）
 
-本项目按“基线确认与规格先行 → 协议核心实现（v1）→ 独立测试红灯复现 → 自主策略优化与绿灯验证（v2）→ 操作台与对照实验 → 报告汇总与版面核查”分阶段推进，所有修改暂存本地分支 `my-switch`，待人工复核后再统一提交。
+本项目按“基线确认与规格先行 → 协议核心实现（v1）→ 独立测试红灯复现 → 自主策略优化与绿灯验证（v2）→ 操作台与对照实验 → 报告汇总与版面核查”分阶段推进，在 Fork 仓库 `M10-Z/final_project` 的 `my-switch` 分支分步提交（规格提交 `e2b6569`，核心与实验提交 `5ff7f0b`），并向 `jwentong/final_project` 的 `main` 分支发起 PR #28（`https://github.com/jwentong/final_project/pull/28`）。
 
 ## 任务分解表
 
@@ -15,7 +15,7 @@
 | 7. 绘制架构/时序图与运行全量对照实验（图 1–图 6） | 任务 5（架构与时序图可并行） | `results/generate_diagrams.py`、`results/run_experiments.py`、`results/*.csv`、`results/all_results.json`、`results/*.png`、`results/README.md` | `J:\keyan\anaconda\python.exe results/generate_diagrams.py`；`J:\keyan\anaconda\python.exe results/run_experiments.py` | 已完成（9 图视觉复核，6 份 CSV SHA-256 确定复现） |
 | 8. 整理 AI 协作日志与验收记录 | 任务 5、6、7 | `docs/AI_LOG.md`、`docs/ACCEPTANCE.md` | 核对命令路径、实测数字及采纳/拒绝记录与本地证据一致 | 已完成 |
 | 9. 基于学校模板撰写最终 Word 报告并完成逐页视觉核查 | 任务 6、7、8 | `report/REPORT.docx` | 导出 PDF 转 PNG 逐页核查首页表格、印刷体签名（无手写扫描件）、图表清晰度、表格分页与文字表述 | 已完成（20 页逐页视觉核查通过，无禁用套话） |
-| 10. 全局只读交叉检查（教师文件零改动、无临时垃圾文件） | 任务 9 | 全仓库核查 | `git status`、`git diff`（核对无教师文件改动）及 `python run_public_tests.py` 终检 | 待终检（移交 `@qa-verifier` 交叉核验） |
+| 10. 全局只读交叉检查（教师文件零改动、无临时垃圾文件） | 任务 9 | 全仓库核查 | `git status`、`git diff`（核对无教师文件改动）及 `python run_public_tests.py` 终检 | 已完成（34 项交付文件核对无误，PR #28 已发起） |
 
 ## 关键风险与控制策略
 

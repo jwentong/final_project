@@ -1,20 +1,20 @@
 # 验收记录（ACCEPTANCE）
 
-本文件汇总 AgentSwitch 本地全量验收结果、两次真实“先失败后通过（Red → Green）”排障记录，以及当前工作区的剩余边界说明。本地测试环境为 Windows 11，核心脚本在默认 Python 3.11.9（`F:\python\python.exe`）与 Anaconda Python 3.13.5（`J:\keyan\anaconda\python.exe`）下分别运行验证；所有改动暂存于本地分支 `my-switch`，尚未执行 `git commit` 或推送 PR。
+本文件汇总 AgentSwitch 本地全量验收结果、两次真实“先失败后通过（Red → Green）”排障记录以及已识别边界说明。本地测试环境为 Windows 11，核心脚本在默认 Python 3.11.9（`F:\python\python.exe`）与 Anaconda Python 3.13.5（`J:\keyan\anaconda\python.exe`）下分别运行验证；全部交付物已推送至 `M10-Z/final_project` 的 `my-switch` 分支并向 `jwentong/final_project`（`main`）发起 PR #28（`https://github.com/jwentong/final_project/pull/28`）。受测核心代码提交编号为 `5ff7f0b33b1dc58c0151ef82c2c5c3048b047909`（简写 `5ff7f0b`；规格与计划提交为 `e2b6569`），后续文档元数据回填不修改 `student.py`。
 
 ## 1. 全量验收总表
 
 | 场景 | 预期 | 实际 | 命令及证据路径 | 提交编号 |
 |---|---|---|---|---|
-| 初始空桩基线 | 教师基准演示运行正常；未实现 `student.py` 时公开测试 `0/30` | 基准演示正常输出三策略结果；公开测试 `通过 0/30，基础功能 0.00/50` | `python demo.py --baseline --trace`；`python run_public_tests.py`（见初始化基线记录） | 待提交（工作区未 commit） |
-| 公开协议测试（30 项，双解释器） | 30 项公开用例动作与快照逐步一致，`50.00/50` | Python 3.11.9 与 Python 3.13.5 均输出 `通过 30/30，基础功能 50.00/50` | `python run_public_tests.py`；`J:\keyan\anaconda\python.exe run_public_tests.py`；证据：`student_tests/evidence/pass_run_v2.txt` | 待提交（工作区未 commit） |
-| 自拟测试 Phase Red（v1 失败留痕） | 协议边界 T1–T4 与 T8 通过；v1 占位 `custom=least_load` 在 T5、T6、T7 上暴露真实缺陷 | 5 PASS / 3 FAIL（T5、T6、T7 均 FAIL，`unittest` 与 `pytest` 退出码均为 `1`） | `python student_tests/test_agentswitch_suite.py`；`pytest -p no:cacheprovider -v student_tests/test_agentswitch_suite.py`；证据：`student_tests/evidence/fail_run_v1.txt` | 待提交（工作区未 commit） |
-| 自拟测试 Phase Green（v2 全量回归） | 协议边界、期限门控、三基线回归门槛与标准库资源审计全部通过 | `unittest` 8/8 PASS（9.244 s）；`pytest` 8/8 PASS（8.37 s） | `python student_tests/test_agentswitch_suite.py`；`J:\keyan\anaconda\python.exe -m pytest -p no:cacheprovider -v student_tests/test_agentswitch_suite.py`；证据：`student_tests/evidence/pass_run_v2.txt` | 待提交（工作区未 commit） |
-| 标准库合规与 H2 大规模资源审计 | 仅用标准库与 `baselines`，无 `stdout` 杂输出；单步 `< 4 s`、响应 `< 64 KiB`、内存 `< 192 MiB` | 仅导入 `baselines, collections, heapq, math, random`，0 处裸 `print()`；H2（100 节点 / 2000 请求，`seed=101`，4100 步）单步最慢 `5.109 ms`，最大响应 `81 B`，峰值内存 `0.91 MiB` | 内嵌于 T8 及资源审计命令；证据：`student_tests/evidence/pass_run_v2.txt`（Command 5） | 待提交（工作区未 commit） |
-| 隐藏场景 H1–H8 多未见种子基准 | 8 类场景零协议异常，`custom` 综合分 $P$ 全面优于三基准 | 10 组未见种子 `201..210`（320 场仿真）零异常：`custom` 估分 `26.72/30`（均值 $P=0.8179$），领先 `random`（25.33）、`round_robin`（25.33）、`least_load`（25.26），8/8 类与 4/4 子指标全胜；另在 `101..110` 复测得 `26.71/30` | `J:\keyan\anaconda\python.exe results/run_experiments.py`；证据：`results/exp5_hidden_groups.csv`、`results/fig5_hidden_groups_benchmark.png`、`results/all_results.json` | 待提交（工作区未 commit） |
-| 四张必选对照图与算法反例复现 | 控制变量口径准确、数据可逐字节复现；反例实测呈现 `custom` 退化 | 6 组实验脚本两次连续运行 6 份 CSV 的 SHA-256 完全一致；反例场景 `custom` $P=0.3769$ 低于三基准 $0.5525$（$\Delta P=-0.1756$）；3 张工程图与 6 张实验图均逐张视觉核查无重叠 | `J:\keyan\anaconda\python.exe results/generate_diagrams.py`；`J:\keyan\anaconda\python.exe results/run_experiments.py`；证据：`results/exp1_arrival_rate.csv`–`exp6_counterexample.csv`、`results/diagram_*.png`、`results/fig1`–`fig6` | 待提交（工作区未 commit） |
-| 交互式操作台端到端验证 | 零第三方依赖启动，驱动真实 `Switch`，支持上下线、改容量、发现、取消及五策略对比 | `python frontend/server.py` 在根目录与 `frontend/` 均正常启动；5 策略指标与 `simulator.simulate` 误差 `< 1e-9`；5 组内置场景 `snapshot_consistent=True`；实时扩容 `A(1->2)` 保留在途 `T1` 并立即唤醒 `T3_wait` | `python frontend/server.py`；端到端接口测试及 1440×900 实景截图验证；使用说明见 `frontend/README.md` | 待提交（工作区未 commit） |
-| 最终 Word 报告与逐页视觉核查 | 保留学校答题纸封面与学术诚信承诺书，不附手写签名扫描件，正文覆盖 5 项评分维度，无错页/截断/表格溢出 | 导出 PDF 转 PNG 逐页检查全部 20 页，首页信息（学号、姓名、电子信息工程 大三及印刷体签名日期 2026年12月26日）单页完整不跨页，全部图表、表格与实测数据一致 | 基于 `report/REPORT.docx` 模板构建并经 Word COM 导出 PDF + PyMuPDF 逐页目视核查 | 待提交（工作区未 commit） |
+| 初始空桩基线 | 教师基准演示运行正常；未实现 `student.py` 时公开测试 `0/30` | 基准演示正常输出三策略结果；公开测试 `通过 0/30，基础功能 0.00/50` | `python demo.py --baseline --trace`；`python run_public_tests.py`（见初始化基线记录） | `fe91605`（上游基线） |
+| 公开协议测试（30 项，双解释器） | 30 项公开用例动作与快照逐步一致，`50.00/50` | Python 3.11.9 与 Python 3.13.5 均输出 `通过 30/30，基础功能 50.00/50` | `python run_public_tests.py`；`J:\keyan\anaconda\python.exe run_public_tests.py`；证据：`student_tests/evidence/pass_run_v2.txt` | `5ff7f0b` |
+| 自拟测试 Phase Red（v1 失败留痕） | 协议边界 T1–T4 与 T8 通过；v1 占位 `custom=least_load` 在 T5、T6、T7 上暴露真实缺陷 | 5 PASS / 3 FAIL（T5、T6、T7 均 FAIL，`unittest` 与 `pytest` 退出码均为 `1`） | `python student_tests/test_agentswitch_suite.py`；`pytest -p no:cacheprovider -v student_tests/test_agentswitch_suite.py`；证据：`student_tests/evidence/fail_run_v1.txt` | `5ff7f0b`（含红灯日志） |
+| 自拟测试 Phase Green（v2 全量回归） | 协议边界、期限门控、三基线回归门槛与标准库资源审计全部通过 | `unittest` 8/8 PASS（9.244 s）；`pytest` 8/8 PASS（8.37 s） | `python student_tests/test_agentswitch_suite.py`；`J:\keyan\anaconda\python.exe -m pytest -p no:cacheprovider -v student_tests/test_agentswitch_suite.py`；证据：`student_tests/evidence/pass_run_v2.txt` | `5ff7f0b` |
+| 标准库合规与 H2 大规模资源审计 | 仅用标准库与 `baselines`，无 `stdout` 杂输出；单步 `< 4 s`、响应 `< 64 KiB`、内存 `< 192 MiB` | 仅导入 `baselines, collections, heapq, math, random`，0 处裸 `print()`；H2（100 节点 / 2000 请求，`seed=101`，4100 步）单步最慢 `5.109 ms`，最大响应 `81 B`，峰值内存 `0.91 MiB` | 内嵌于 T8 及资源审计命令；证据：`student_tests/evidence/pass_run_v2.txt`（Command 5） | `5ff7f0b` |
+| 隐藏场景 H1–H8 多未见种子基准 | 8 类场景零协议异常，`custom` 综合分 $P$ 全面优于三基准 | 10 组未见种子 `201..210`（320 场仿真）零异常：`custom` 估分 `26.72/30`（均值 $P=0.8179$），领先 `random`（25.33）、`round_robin`（25.33）、`least_load`（25.26），8/8 类与 4/4 子指标全胜；另在 `101..110` 复测得 `26.71/30` | `J:\keyan\anaconda\python.exe results/run_experiments.py`；证据：`results/exp5_hidden_groups.csv`、`results/fig5_hidden_groups_benchmark.png`、`results/all_results.json` | `5ff7f0b` |
+| 四张必选对照图与算法反例复现 | 控制变量口径准确、数据可逐字节复现；反例实测呈现 `custom` 退化 | 6 组实验脚本两次连续运行 6 份 CSV 的 SHA-256 完全一致；反例场景 `custom` $P=0.3769$ 低于三基准 $0.5525$（$\Delta P=-0.1756$）；3 张工程图与 6 张实验图均逐张视觉核查无重叠 | `J:\keyan\anaconda\python.exe results/generate_diagrams.py`；`J:\keyan\anaconda\python.exe results/run_experiments.py`；证据：`results/exp1_arrival_rate.csv`–`exp6_counterexample.csv`、`results/diagram_*.png`、`results/fig1`–`fig6` | `5ff7f0b` |
+| 交互式操作台端到端验证 | 零第三方依赖启动，驱动真实 `Switch`，支持上下线、改容量、发现、取消及五策略对比 | `python frontend/server.py` 在根目录与 `frontend/` 均正常启动；5 策略指标与 `simulator.simulate` 误差 `< 1e-9`；5 组内置场景 `snapshot_consistent=True`；实时扩容 `A(1->2)` 保留在途 `T1` 并立即唤醒 `T3_wait` | `python frontend/server.py`；端到端接口测试及 1440×900 实景截图验证；使用说明见 `frontend/README.md` | `5ff7f0b` |
+| 最终 Word 报告与逐页视觉核查 | 保留学校答题纸封面与学术诚信承诺书，不附手写签名扫描件，正文覆盖 5 项评分维度，无错页/截断/表格溢出 | 导出 PDF 转 PNG 逐页检查全部 20 页，首页信息（学号、姓名、电子信息工程 大三及印刷体签名日期 2026年12月26日）单页完整不跨页，全部图表、表格与实测数据一致 | 基于 `report/REPORT.docx` 模板构建并经 Word COM 导出 PDF + PyMuPDF 逐页目视核查 | `5ff7f0b` |
 
 ## 2. 两次真实“先失败后通过（Red → Green）”排障记录
 
@@ -42,7 +42,7 @@ T7 在 v1 阶段同样真实失败（`fail_run_v1.txt` 第 94–101 行：`custo
 
 ## 3. 剩余问题与未验证边界
 
-1. **云端评测与容器环境尚未执行**：按当前“暂不提交”指令，本地尚未执行 `git commit`、`git push` 及向 `jwentong/final_project` 发起 Pull Request，因此 GitHub Actions 机器人回评与 `channel.py` 调用 Docker `python:3.12-slim`（`--network=none --memory=192m --cpus=1`）的容器隔离运行尚未在云端实际触发；待提交 PR 后须核对机器人评论中的提交编号与通过数。
+1. **云端评测与容器环境回评**：已向 `jwentong/final_project` 的 `main` 分支发起开放 PR #28（`https://github.com/jwentong/final_project/pull/28`，标题 `现代交换期末-郑礼德-2024280098`，受测核心提交 `5ff7f0b`）；GitHub Actions 与 `channel.py` 调用 Docker `python:3.12-slim`（`--network=none --memory=192m --cpus=1`）的云端自动评测随推送异步触发，最终以 PR 页面机器人回评与锁定版本为准。
 2. **本机 Python 解释器版本差异**：本机已验证 Python 3.11.9 与 Python 3.13.5 两个版本，未在宿主机单独安装 Python 3.12 解释器；但已通过 AST 静态审计确认 `student.py` 与 `frontend/server.py` 仅使用跨 3.11/3.12/3.13 稳定存在的标准库接口。
 3. **算法在突发故障反例下的已知短板**：如 `results/exp6_counterexample.csv` 所示，当占优快廉节点承接突发并触发帕累托选择性等待后突然离线，纯在线调度因无法预知未来离线事件，会错失慢节点启动窗口（完成率低于基准 25 个百分点）。后续可通过监测节点历史离线频次，在检测到故障活跃期时自动关闭选择性等待来缓解。
-4. **待提交字段补填项**：`report/REPORT.docx` 首页答题纸已填入经核实的学号 `2024280098`、姓名 `郑礼德`、专业年级 `电子信息工程 大三` 以及印刷体签名与日期（`郑礼德`，`2026年12月26日`，公开版不附手写签名扫描件）；正文中 PR 链接与最终提交编号按当前暂不提交状态标注为“待提交后补填”，须在推送并发起 PR 后补充填写。
+4. **纸质签名页留存说明**：`report/REPORT.docx` 首页答题纸已填入经核实的学号 `2024280098`、姓名 `郑礼德`、专业年级 `电子信息工程 大三` 及印刷体签名与日期（`郑礼德`，`2026年12月26日`，公开版不附手写签名扫描件），正文亦已完整填入 PR #28 链接与真实提交编号（`e2b6569` / `5ff7f0b`）；纸质手写签名页另行打印签署留存，按课程通知提交。

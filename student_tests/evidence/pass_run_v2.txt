@@ -1,0 +1,134 @@
+# AgentSwitch Phase Green (v2) Raw Test Evidence
+Timestamp: 2026-12-21 23:37:08 +08:00
+Branch: my-switch (working tree student.py v2: Marginal-Gain Online Scheduler)
+Default Python: Python 3.11.9 (F:\python\python.exe)
+Pytest Python:  Python 3.13.5 (J:\keyan\anaconda\python.exe)
+
+========================================================================
+[Command 1] python run_public_tests.py (Python 3.11.9)
+Exit Code: 0
+------------------------------------------------------------------------
+01 注册  PASS
+02 重复注册  PASS
+03 下线  PASS
+04 恢复  PASS
+05 按ID  PASS
+06 按能力  PASS
+07 能力缺失  PASS
+08 能力变化  PASS
+09 转发  PASS
+10 关联结果  PASS
+11 指定接收端  PASS
+12 无路由  PASS
+13 并发关联  PASS
+14 静态排序  PASS
+15 最小负载  PASS
+16 轮询  PASS
+17 自主策略唯一可用  PASS
+18 满载排队  PASS
+19 释放再调度  PASS
+20 容量为二  PASS
+21 释放归属  PASS
+22 等待前驱  PASS
+23 串行唤醒  PASS
+24 并行汇合  PASS
+25 超时  PASS
+26 取消  PASS
+27 故障改路  PASS
+28 重复请求  PASS
+29 运行快照  PASS
+30 过期回执  PASS
+通过 30/30，基础功能 50.00/50
+
+========================================================================
+[Command 2] J:\keyan\anaconda\python.exe run_public_tests.py (Python 3.13.5)
+Exit Code: 0
+------------------------------------------------------------------------
+01 注册  PASS
+02 重复注册  PASS
+03 下线  PASS
+04 恢复  PASS
+05 按ID  PASS
+06 按能力  PASS
+07 能力缺失  PASS
+08 能力变化  PASS
+09 转发  PASS
+10 关联结果  PASS
+11 指定接收端  PASS
+12 无路由  PASS
+13 并发关联  PASS
+14 静态排序  PASS
+15 最小负载  PASS
+16 轮询  PASS
+17 自主策略唯一可用  PASS
+18 满载排队  PASS
+19 释放再调度  PASS
+20 容量为二  PASS
+21 释放归属  PASS
+22 等待前驱  PASS
+23 串行唤醒  PASS
+24 并行汇合  PASS
+25 超时  PASS
+26 取消  PASS
+27 故障改路  PASS
+28 重复请求  PASS
+29 运行快照  PASS
+30 过期回执  PASS
+通过 30/30，基础功能 50.00/50
+
+========================================================================
+[Command 3] python student_tests/test_agentswitch_suite.py
+Exit Code: 0
+------------------------------------------------------------------------
+test_t1_reregister_preserves_busy_and_discover_includes_busy (__main__.TestAgentSwitchSuite.test_t1_reregister_preserves_busy_and_discover_includes_busy)
+T1: 重复注册保留 busy 占用并更新能力/容量/时延/成本；discover 返回含忙节点的升序列表。 ... ok
+test_t2_same_timestamp_ordering_multi_expire_and_cancel_skip_unready (__main__.TestAgentSwitchSuite.test_t2_same_timestamp_ordering_multi_expire_and_cancel_skip_unready)
+T2: 同刻多任务按入队顺序批量超时、tick<done<request 优先级，以及 cancel 释放后跳过未就绪 DAG 任务。 ... ok
+test_t3_fault_rerouting_stale_receipt_recovery_and_double_cost (__main__.TestAgentSwitchSuite.test_t3_fault_rerouting_stale_receipt_recovery_and_double_cost)
+T3: 故障改路、旧回执忽略、唯一交付、离线节点恢复唤醒等待任务及二次派发精确计费。 ... ok
+test_t4_dag_parallel_join_nonblocking_and_duplicate_id_idempotency (__main__.TestAgentSwitchSuite.test_t4_dag_parallel_join_nonblocking_and_duplicate_id_idempotency)
+T4: DAG 根->双并行分支->汇合解锁、等待队列不阻塞独立任务、六种状态下的重复 ID 幂等性。 ... ok
+test_t5_custom_deadline_feasibility_and_switchover (__main__.TestAgentSwitchSuite.test_t5_custom_deadline_feasibility_and_switchover)
+T5: custom 策略期限可行性硬约束及紧/松截止时间自动切换（快贵 vs 慢廉）。 ... ok
+test_t6_custom_infeasible_slow_node_guard (__main__.TestAgentSwitchSuite.test_t6_custom_infeasible_slow_node_guard)
+T6: custom 策略禁止向必超时慢节点派发任务，应等待快节点释放以节省成本并按时交付。 ... ok
+test_t7_custom_h1_to_h8_protocol_invariance_and_regression (__main__.TestAgentSwitchSuite.test_t7_custom_h1_to_h8_protocol_invariance_and_regression)
+T7: H1–H8 多随机种子全场景协议零异常验证及 custom 对三基线的综合性能 P 回归门槛。 ... ok
+test_t8_stdlib_only_channel_limits_and_immediate_deadline_edge (__main__.TestAgentSwitchSuite.test_t8_stdlib_only_channel_limits_and_immediate_deadline_edge)
+T8: 仅依赖 Python 3.12 标准库、无标准输出污染、过期请求边界及 H2 大规模耗时/内存约束。 ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 9.244s
+
+OK
+
+========================================================================
+[Command 4] J:\keyan\anaconda\python.exe -m pytest -p no:cacheprovider -v student_tests/test_agentswitch_suite.py
+Exit Code: 0
+------------------------------------------------------------------------
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-8.3.4, pluggy-1.5.0 -- J:\keyan\anaconda\python.exe
+rootdir: E:\现代交换原理\final_project
+plugins: anyio-4.7.0
+collecting ... collected 8 items
+
+student_tests/test_agentswitch_suite.py::TestAgentSwitchSuite::test_t1_reregister_preserves_busy_and_discover_includes_busy PASSED [ 12%]
+student_tests/test_agentswitch_suite.py::TestAgentSwitchSuite::test_t2_same_timestamp_ordering_multi_expire_and_cancel_skip_unready PASSED [ 25%]
+student_tests/test_agentswitch_suite.py::TestAgentSwitchSuite::test_t3_fault_rerouting_stale_receipt_recovery_and_double_cost PASSED [ 37%]
+student_tests/test_agentswitch_suite.py::TestAgentSwitchSuite::test_t4_dag_parallel_join_nonblocking_and_duplicate_id_idempotency PASSED [ 50%]
+student_tests/test_agentswitch_suite.py::TestAgentSwitchSuite::test_t5_custom_deadline_feasibility_and_switchover PASSED [ 62%]
+student_tests/test_agentswitch_suite.py::TestAgentSwitchSuite::test_t6_custom_infeasible_slow_node_guard PASSED [ 75%]
+student_tests/test_agentswitch_suite.py::TestAgentSwitchSuite::test_t7_custom_h1_to_h8_protocol_invariance_and_regression PASSED [ 87%]
+student_tests/test_agentswitch_suite.py::TestAgentSwitchSuite::test_t8_stdlib_only_channel_limits_and_immediate_deadline_edge PASSED [100%]
+
+============================== 8 passed in 8.37s ==============================
+
+========================================================================
+[Command 5] Python 3.12 stdlib-only & H2 (100 nodes / 2000 reqs) Resource Audit
+Exit Code: 0
+------------------------------------------------------------------------
+Imports found: ['baselines', 'collections', 'heapq', 'math', 'random']
+Non-stdlib/disallowed imports: []
+Bare stdout print() calls: 0
+H2 (100 nodes / 2000 reqs, seed=101): steps=4100, total=4.584s, max_step=5.109ms (<4000ms), max_resp=81B (<65536B), peak_traced_mem=0.91MiB (<192MiB)
+H2 metrics: R=1.0000, L=0.1716, C=4.002, J=0.7632, P=0.9215

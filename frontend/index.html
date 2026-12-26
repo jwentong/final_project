@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentSwitch 交互式交换操作台</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部控制栏 -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="#2563EB" />
+            <circle cx="7.5" cy="8.5" r="1.8" fill="#FFFFFF" />
+            <circle cx="7.5" cy="15.5" r="1.8" fill="#FFFFFF" />
+            <circle cx="16.5" cy="8.5" r="1.8" fill="#FFFFFF" />
+            <circle cx="16.5" cy="15.5" r="1.8" fill="#FFFFFF" />
+            <path d="M9.2 8.5H14.8M9.2 15.5H14.8M9 9.5L15 14.5M9 14.5L15 9.5" stroke="#BFDBFE" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1>AgentSwitch Workbench</h1>
+            <span id="switchBadge" class="status-pill ok">REAL Switch</span>
+          </div>
+          <div class="brand-sub">驱动真实 <code>student.Switch</code> · 离散事件与动态路由操作台</div>
+        </div>
+      </div>
+
+      <div class="clock-cluster">
+        <div class="clock-pill">
+          <span class="clock-label">仿真时钟</span>
+          <strong id="clockNow" class="mono">t = 0s</strong>
+        </div>
+        <div class="clock-pill muted">
+          <span class="clock-label">待执行</span>
+          <strong id="pendingCount" class="mono">0</strong>
+        </div>
+        <div id="nextEventChip" class="next-event-chip mono" title="下一条将执行的事件">队列为空</div>
+      </div>
+
+      <div class="playback-cluster">
+        <button id="btnStep" type="button" class="btn btn-primary" title="执行下一条待处理事件 (快捷键 Space)">单步</button>
+        <button id="btnAdvance" type="button" class="btn btn-secondary" title="推进仿真时钟 +1 秒并触发 tick">+1s</button>
+        <button id="btnPlay" type="button" class="btn btn-secondary" title="自动连续回放">播放</button>
+        <select id="speedSelect" class="speed-select" aria-label="播放速度">
+          <option value="1100">0.5x</option>
+          <option value="600" selected>1x</option>
+          <option value="260">2x</option>
+          <option value="90">5x</option>
+        </select>
+        <button id="btnRunAll" type="button" class="btn btn-secondary" title="快速执行至当前事件队列结束">跑完</button>
+        <button id="btnReset" type="button" class="btn btn-ghost" title="重置当前场景">重置</button>
+      </div>
+    </header>
+
+    <!-- 预设场景、策略切换与实时操作条 -->
+    <nav class="preset-ribbon">
+      <div class="preset-list">
+        <span class="ribbon-label">场景</span>
+        <div id="presetButtons" class="preset-pills"></div>
+        <button id="btnOpenScenarioModal" type="button" class="preset-pill more-pill" title="载入 simulator.scenario(H1-H8)">H1-H8…</button>
+      </div>
+      <div class="policy-cluster">
+        <span class="cluster-label">策略</span>
+        <div id="policySegmented" class="segmented" role="group" aria-label="路由策略选择">
+          <button type="button" data-mode="static">static</button>
+          <button type="button" data-mode="random">random</button>
+          <button type="button" data-mode="round_robin">round_robin</button>
+          <button type="button" data-mode="least_load">least_load</button>
+          <button type="button" data-mode="custom" class="active">custom</button>
+        </div>
+        <button id="btnCompare" type="button" class="btn btn-sm btn-outline-accent" title="在全新 Switch 上横向对比五种策略">五策略对照</button>
+      </div>
+      <div class="quick-actions">
+        <button id="btnOpenNodeModal" type="button" class="btn btn-sm btn-secondary">+ 节点</button>
+        <button id="btnOpenTaskModal" type="button" class="btn btn-sm btn-primary">+ 任务</button>
+        <button id="btnOpenDiscoverModal" type="button" class="btn btn-sm btn-secondary">discover</button>
+      </div>
+    </nav>
+
+    <!-- 异常提示条（仅在 student.py 未就绪或协议异常时显示） -->
+    <div id="alertBanner" class="alert-banner hidden">
+      <span id="alertText"></span>
+      <button id="btnReloadStudent" type="button" class="btn btn-sm btn-secondary">重新加载 student.py</button>
+    </div>
+
+    <!-- 实时 KPI 指标条 -->
+    <section class="kpi-strip" aria-label="实时核心性能指标">
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-code">R</span>
+          <span class="kpi-name">按时完成率</span>
+        </div>
+        <div id="kpiRate" class="kpi-value mono">—</div>
+        <div id="kpiRateSub" class="kpi-sub">完成 0 / 请求 0</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-code">L</span>
+          <span class="kpi-name">归一化时延</span>
+        </div>
+        <div id="kpiLatency" class="kpi-value mono">—</div>
+        <div id="kpiLatencySub" class="kpi-sub">平均服务时延 —</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-code">C</span>
+          <span class="kpi-name">单位成功成本</span>
+        </div>
+        <div id="kpiCost" class="kpi-value mono">—</div>
+        <div id="kpiCostSub" class="kpi-sub">总费用 0 · 参考 4.0</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-code">J</span>
+          <span class="kpi-name">Jain 公平指数</span>
+        </div>
+        <div id="kpiFairness" class="kpi-value mono">—</div>
+        <div id="kpiFairnessSub" class="kpi-sub">容量利用率 0.0%</div>
+      </article>
+      <article class="kpi-card kpi-highlight">
+        <div class="kpi-head">
+          <span class="kpi-code">P</span>
+          <span class="kpi-name">综合性能分</span>
+        </div>
+        <div id="kpiScoreP" class="kpi-value mono">—</div>
+        <div id="kpiScoreSub" class="kpi-sub">隐藏组折算 — / 3.75</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-code">OPS</span>
+          <span class="kpi-name">调度与容错计数</span>
+        </div>
+        <div class="ops-grid mono">
+          <span>派发 <strong id="opsDispatches">0</strong></span>
+          <span>改派 <strong id="opsRetries">0</strong></span>
+          <span>拒绝 <strong id="opsRejected">0</strong></span>
+          <span>旧回执 <strong id="opsStale">0</strong></span>
+        </div>
+        <div id="opsSub" class="kpi-sub">超时 0 · 取消 0 · 吞吐 0.00/s</div>
+      </article>
+    </section>
+
+    <!-- 主工作区：两行两列高密度工程看板 -->
+    <main class="main-grid">
+      <!-- 左上：实时 SVG 拓扑与动态转发路径 -->
+      <section class="panel panel-topology">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2>实时交换拓扑与转发路径</h2>
+            <span id="snapshotSyncPill" class="micro-pill ok">snapshot 一致</span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-item"><i class="dot dot-start"></i>派发 start</span>
+            <span class="legend-item"><i class="dot dot-result"></i>交付 result</span>
+            <span class="legend-item"><i class="dot dot-offline"></i>故障/下线</span>
+            <span class="legend-item"><i class="dot dot-stale"></i>忽略旧回执</span>
+            <span class="legend-item"><i class="dot dot-found"></i>discover 命中</span>
+          </div>
+        </div>
+        <div class="topology-wrap">
+          <svg id="topologySvg" viewBox="0 0 820 345" preserveAspectRatio="xMidYMid meet" role="img" aria-label="AgentSwitch 实时交换网络拓扑图"></svg>
+        </div>
+      </section>
+
+      <!-- 右上：路由决策解析 + 活跃会话 + 等待队列 -->
+      <section class="panel panel-routing">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2>路由决策与实时队列</h2>
+            <span id="queueSummaryPill" class="micro-pill mono">active 0 · waiting 0</span>
+          </div>
+          <span id="discoverChip" class="discover-chip hidden"></span>
+        </div>
+
+        <div id="decisionCard" class="decision-card">
+          <div class="decision-head">
+            <span id="decisionTag" class="event-badge badge-preset">READY</span>
+            <strong id="decisionHeadline">等待事件执行</strong>
+            <span id="decisionTime" class="mono muted-text">t=0s</span>
+          </div>
+          <p id="decisionDetail" class="decision-detail"></p>
+          <div id="decisionCandidates" class="candidate-table-wrap hidden"></div>
+        </div>
+
+        <div class="queues-split">
+          <div class="queue-block">
+            <div class="subpanel-title">
+              <span>在途会话 <code class="tiny-code">snapshot.active</code></span>
+              <span id="activeCountBadge" class="count-badge">0</span>
+            </div>
+            <div id="activeList" class="session-list"></div>
+          </div>
+
+          <div class="queue-block">
+            <div class="subpanel-title">
+              <span>等待队列 <code class="tiny-code">snapshot.waiting</code></span>
+              <span id="waitingCountBadge" class="count-badge">0</span>
+            </div>
+            <div id="waitingList" class="session-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 左下：节点资源池与现场操控（在线/离线切换、现场修改容量） -->
+      <section class="panel panel-nodes">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2>智能体节点资源池</h2>
+            <span id="nodeCountPill" class="micro-pill mono">在线 0 / 总计 0</span>
+          </div>
+          <span class="hint-text">支持现场 +/- 调整并发容量（保留在途占用）及一键上下线</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>节点</th>
+                <th>状态</th>
+                <th>能力标签</th>
+                <th>并发位 (忙/容)</th>
+                <th>时延 / 成本</th>
+                <th>利用率</th>
+                <th class="col-actions">现场操控</th>
+              </tr>
+            </thead>
+            <tbody id="nodesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 右下：协议事件与动作日志 / Snapshot 原始检查器 -->
+      <section class="panel panel-logs">
+        <div class="panel-header">
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="log" role="tab">协议事件与动作日志</button>
+            <button type="button" class="tab-btn" data-tab="snapshot" role="tab">Switch.snapshot() 原始 JSON</button>
+            <button type="button" class="tab-btn" data-tab="tasks" role="tab">任务生命周期表</button>
+          </div>
+          <div id="logFilters" class="log-filters">
+            <input id="logSearchInput" type="search" placeholder="筛选任务/节点 ID…" aria-label="筛选日志" />
+            <select id="logTypeFilter" aria-label="按事件类型筛选">
+              <option value="all">全部事件</option>
+              <option value="request">request</option>
+              <option value="done">done</option>
+              <option value="offline">offline</option>
+              <option value="register">register</option>
+              <option value="cancel">cancel</option>
+              <option value="tick">tick</option>
+              <option value="discover">discover</option>
+              <option value="stale">stale 旧回执</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="tabLog" class="tab-pane active">
+          <div id="eventLogList" class="log-list"></div>
+        </div>
+
+        <div id="tabSnapshot" class="tab-pane">
+          <div class="json-inspector-wrap">
+            <div class="json-meta">
+              <span id="snapshotConsistencyDetail">直接调用 student.Switch.snapshot() 获取</span>
+            </div>
+            <pre id="snapshotJsonPre" class="json-pre mono"></pre>
+          </div>
+        </div>
+
+        <div id="tabTasks" class="tab-pane">
+          <div class="table-scroll">
+            <table class="data-table compact-table">
+              <thead>
+                <tr>
+                  <th>任务</th>
+                  <th>能力</th>
+                  <th>状态</th>
+                  <th>节点</th>
+                  <th>提交 / 截止</th>
+                  <th>派发 / 费用</th>
+                  <th>备注</th>
+                </tr>
+              </thead>
+              <tbody id="taskHistoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 弹窗 1：注册 / 实时编辑节点 -->
+  <div id="modalNode" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalNodeTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalNodeTitle">注册 / 更新智能体节点</h3>
+        <button type="button" class="modal-close" data-close="modalNode">&times;</button>
+      </div>
+      <form id="formNode" class="modal-form">
+        <div class="form-row">
+          <label for="nodeIdInput">节点 ID</label>
+          <input id="nodeIdInput" name="id" required placeholder="例如 D 或 Agent-4" />
+        </div>
+        <div class="form-row">
+          <label for="nodeSkillsInput">能力列表（逗号分隔）</label>
+          <input id="nodeSkillsInput" name="skills" required placeholder="math, code" value="math" />
+        </div>
+        <div class="form-grid-3">
+          <div class="form-row">
+            <label for="nodeCapInput">并发容量 capacity</label>
+            <input id="nodeCapInput" name="capacity" type="number" min="1" max="50" value="2" required />
+          </div>
+          <div class="form-row">
+            <label for="nodeDelayInput">服务时延 delay (s)</label>
+            <input id="nodeDelayInput" name="delay" type="number" min="1" max="100" value="3" required />
+          </div>
+          <div class="form-row">
+            <label for="nodeCostInput">单次成本 cost</label>
+            <input id="nodeCostInput" name="cost" type="number" min="0" max="100" value="3" required />
+          </div>
+        </div>
+        <p class="form-hint">若填写已有在线节点 ID，将发送重复 <code>register</code> 事件，更新配置并保留当前在途并发占用。</p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="modalNode">取消</button>
+          <button type="submit" class="btn btn-primary">确认提交 register</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：提交自定义任务 -->
+  <div id="modalTask" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTaskTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTaskTitle">提交自定义任务 request</h3>
+        <button type="button" class="modal-close" data-close="modalTask">&times;</button>
+      </div>
+      <form id="formTask" class="modal-form">
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="taskIdInput">任务 ID（留空自动生成）</label>
+            <input id="taskIdInput" name="id" placeholder="例如 U1" />
+          </div>
+          <div class="form-row">
+            <label for="taskSkillInput">所需能力 skill</label>
+            <input id="taskSkillInput" name="skill" list="skillOptions" required value="math" />
+            <datalist id="skillOptions"></datalist>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="taskAllowanceInput">允许时长 allowance (s)</label>
+            <input id="taskAllowanceInput" name="allowance" type="number" min="1" max="200" value="12" required />
+          </div>
+          <div class="form-row">
+            <label for="taskTargetInput">指定目标节点 target（可选）</label>
+            <select id="taskTargetInput" name="target">
+              <option value="">自动路由（null）</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="taskDepsInput">前驱依赖任务 deps（逗号分隔，可选）</label>
+          <input id="taskDepsInput" name="deps" placeholder="例如 T1, T2" />
+        </div>
+        <p class="form-hint">绝对截止时间将设为 <code>now + allowance</code>，并同步在仿真器事件队列中注册到期 <code>tick</code>。</p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="modalTask">取消</button>
+          <button type="submit" class="btn btn-primary">提交任务</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 弹窗 3：能力查询 discover -->
+  <div id="modalDiscover" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalDiscoverTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalDiscoverTitle">节点能力与目标查询 discover</h3>
+        <button type="button" class="modal-close" data-close="modalDiscover">&times;</button>
+      </div>
+      <form id="formDiscover" class="modal-form">
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="discoverSkillInput">能力 skill</label>
+            <input id="discoverSkillInput" name="skill" list="skillOptions" required value="math" />
+          </div>
+          <div class="form-row">
+            <label for="discoverTargetInput">指定节点 target（可选）</label>
+            <input id="discoverTargetInput" name="target" placeholder="留空查全部在线节点" />
+          </div>
+        </div>
+        <div id="discoverResultBox" class="discover-result-box hidden"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="modalDiscover">关闭</button>
+          <button type="submit" class="btn btn-primary">执行 discover</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 弹窗 4：五策略横向对照 -->
+  <div id="modalCompare" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalCompareTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h3 id="modalCompareTitle">五种路由策略同序列横向对照</h3>
+        <button type="button" class="modal-close" data-close="modalCompare">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="compareSubtitle" class="form-hint"></p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>策略</th>
+                <th>R 完成率</th>
+                <th>L 归一化时延</th>
+                <th>平均服务时延</th>
+                <th>C 单位成本</th>
+                <th>J 公平指数</th>
+                <th>P 综合分</th>
+                <th>拒绝率</th>
+                <th>改派次数</th>
+              </tr>
+            </thead>
+            <tbody id="compareTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close="modalCompare">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 5：载入 H1-H8 标准仿真场景 -->
+  <div id="modalScenario" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalScenarioTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalScenarioTitle">载入 simulator.scenario (H1–H8)</h3>
+        <button type="button" class="modal-close" data-close="modalScenario">&times;</button>
+      </div>
+      <form id="formScenario" class="modal-form">
+        <div class="form-grid-3">
+          <div class="form-row">
+            <label for="simGroupInput">场景组 H1–H8</label>
+            <select id="simGroupInput" name="group">
+              <option value="1">H1 常规 (10 节点)</option>
+              <option value="2">H2 大规模 (100 节点)</option>
+              <option value="3">H3 突发 (20 节点)</option>
+              <option value="4">H4 热点 (20 节点)</option>
+              <option value="5">H5 异构高载 (30 节点)</option>
+              <option value="6">H6 随机离线 (20 节点)</option>
+              <option value="7">H7 并行汇合 (30 节点)</option>
+              <option value="8" selected>H8 混合 (40 节点)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="simSeedInput">随机种子 seed</label>
+            <input id="simSeedInput" name="seed" type="number" value="42" required />
+          </div>
+          <div class="form-row">
+            <label for="simSizeInput">请求规模 size</label>
+            <input id="simSizeInput" name="size" type="number" min="4" max="600" value="40" required />
+          </div>
+        </div>
+        <p class="form-hint">直接调用教师提供的 <code>simulator.scenario(group, seed, size)</code> 生成事件序列并送入真实 <code>Switch</code>。</p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="modalScenario">取消</button>
+          <button type="submit" class="btn btn-primary">载入场景</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

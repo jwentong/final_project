@@ -1,0 +1,90 @@
+
+test_01_normal_delivery_once (test_switch.SwitchTest.test_01_normal_delivery_once)
+一次请求→start→done→result 交付一次；重复回执无动作。 ... FAIL
+test_02_offline_redispatch_and_stale_receipt (test_switch.SwitchTest.test_02_offline_redispatch_and_stale_receipt)
+执行节点下线：任务改派；旧节点的迟到回执被忽略。 ... FAIL
+test_03_cancel_running_and_waiting (test_switch.SwitchTest.test_03_cancel_running_and_waiting)
+取消运行中的任务释放并发位，随后调度等待任务；取消等待任务。 ... FAIL
+test_04_tick_expires_and_schedules (test_switch.SwitchTest.test_04_tick_expires_and_schedules)
+tick 到期先返回 expire，再调度已就绪的等待任务。 ... FAIL
+test_05_dependency_join (test_switch.SwitchTest.test_05_dependency_join)
+前驱未完成时等待；完成时先 result 再 start 已就绪任务。 ... FAIL
+test_06_custom_skips_infeasible_start (test_switch.SwitchTest.test_06_custom_skips_infeasible_start)
+custom 策略：预计无法在截止前完成的节点不派发（留给 tick 过期）。 ... FAIL
+test_07_discover_sorted_and_includes_busy (test_switch.SwitchTest.test_07_discover_sorted_and_includes_busy) ... FAIL
+test_08_duplicate_request_ignored (test_switch.SwitchTest.test_08_duplicate_request_ignored) ... FAIL
+
+======================================================================
+FAIL: test_01_normal_delivery_once (test_switch.SwitchTest.test_01_normal_delivery_once)
+一次请求→start→done→result 交付一次；重复回执无动作。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\奈亚拉托提普\Documents\deepseek-harness\default-workspace\现代交换期末\final_project-main\docs\evidence\stub_run\student_tests\test_switch.py", line 60, in test_01_normal_delivery_once
+    self.assertEqual(s.step(reg(A())), [])
+AssertionError: None != []
+
+======================================================================
+FAIL: test_02_offline_redispatch_and_stale_receipt (test_switch.SwitchTest.test_02_offline_redispatch_and_stale_receipt)
+执行节点下线：任务改派；旧节点的迟到回执被忽略。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\奈亚拉托提普\Documents\deepseek-harness\default-workspace\现代交换期末\final_project-main\docs\evidence\stub_run\student_tests\test_switch.py", line 72, in test_02_offline_redispatch_and_stale_receipt
+    self.assertEqual(s.step(req("x", deadline=20)), [["start", "x", "A"]])
+AssertionError: None != [['start', 'x', 'A']]
+
+======================================================================
+FAIL: test_03_cancel_running_and_waiting (test_switch.SwitchTest.test_03_cancel_running_and_waiting)
+取消运行中的任务释放并发位，随后调度等待任务；取消等待任务。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\奈亚拉托提普\Documents\deepseek-harness\default-workspace\现代交换期末\final_project-main\docs\evidence\stub_run\student_tests\test_switch.py", line 83, in test_03_cancel_running_and_waiting
+    self.assertEqual(s.step(req("x", deadline=20)), [["start", "x", "A"]])
+AssertionError: None != [['start', 'x', 'A']]
+
+======================================================================
+FAIL: test_04_tick_expires_and_schedules (test_switch.SwitchTest.test_04_tick_expires_and_schedules)
+tick 到期先返回 expire，再调度已就绪的等待任务。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\奈亚拉托提普\Documents\deepseek-harness\default-workspace\现代交换期末\final_project-main\docs\evidence\stub_run\student_tests\test_switch.py", line 100, in test_04_tick_expires_and_schedules
+    self.assertEqual(s.step(req("x", deadline=1)), [["start", "x", "A"]])
+AssertionError: None != [['start', 'x', 'A']]
+
+======================================================================
+FAIL: test_05_dependency_join (test_switch.SwitchTest.test_05_dependency_join)
+前驱未完成时等待；完成时先 result 再 start 已就绪任务。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\奈亚拉托提普\Documents\deepseek-harness\default-workspace\现代交换期末\final_project-main\docs\evidence\stub_run\student_tests\test_switch.py", line 108, in test_05_dependency_join
+    self.assertEqual(s.step(req("x", deadline=20)), [["start", "x", "A"]])
+AssertionError: None != [['start', 'x', 'A']]
+
+======================================================================
+FAIL: test_06_custom_skips_infeasible_start (test_switch.SwitchTest.test_06_custom_skips_infeasible_start)
+custom 策略：预计无法在截止前完成的节点不派发（留给 tick 过期）。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\奈亚拉托提普\Documents\deepseek-harness\default-workspace\现代交换期末\final_project-main\docs\evidence\stub_run\student_tests\test_switch.py", line 118, in test_06_custom_skips_infeasible_start
+    self.assertEqual(r, [])
+AssertionError: None != []
+
+======================================================================
+FAIL: test_07_discover_sorted_and_includes_busy (test_switch.SwitchTest.test_07_discover_sorted_and_includes_busy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\奈亚拉托提普\Documents\deepseek-harness\default-workspace\现代交换期末\final_project-main\docs\evidence\stub_run\student_tests\test_switch.py", line 125, in test_07_discover_sorted_and_includes_busy
+    self.assertEqual(s.step({"type": "discover", "time": 0, "mode": "static",
+AssertionError: None != [['found', ['A', 'B']]]
+
+======================================================================
+FAIL: test_08_duplicate_request_ignored (test_switch.SwitchTest.test_08_duplicate_request_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\奈亚拉托提普\Documents\deepseek-harness\default-workspace\现代交换期末\final_project-main\docs\evidence\stub_run\student_tests\test_switch.py", line 139, in test_08_duplicate_request_ignored
+    self.assertEqual(s.step(req("x", deadline=20)), [["start", "x", "A"]])
+AssertionError: None != [['start', 'x', 'A']]
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.004s
+
+FAILED (failures=8)

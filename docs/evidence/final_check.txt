@@ -1,0 +1,4 @@
+public: 通过 30/30，基础功能 50.00/50
+unittest exit: 0
+unittest: OK
+sha256: a7e05a1811166fecdbb6113853549255ed0d1a581437e884d75ec9b2a3ebe613

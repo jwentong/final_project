@@ -1,0 +1,20 @@
+
+test_01_normal_delivery_once (test_switch.SwitchTest.test_01_normal_delivery_once)
+一次请求→start→done→result 交付一次；重复回执无动作。 ... ok
+test_02_offline_redispatch_and_stale_receipt (test_switch.SwitchTest.test_02_offline_redispatch_and_stale_receipt)
+执行节点下线：任务改派；旧节点的迟到回执被忽略。 ... ok
+test_03_cancel_running_and_waiting (test_switch.SwitchTest.test_03_cancel_running_and_waiting)
+取消运行中的任务释放并发位，随后调度等待任务；取消等待任务。 ... ok
+test_04_tick_expires_and_schedules (test_switch.SwitchTest.test_04_tick_expires_and_schedules)
+tick 到期先返回 expire，再调度已就绪的等待任务。 ... ok
+test_05_dependency_join (test_switch.SwitchTest.test_05_dependency_join)
+前驱未完成时等待；完成时先 result 再 start 已就绪任务。 ... ok
+test_06_custom_skips_infeasible_start (test_switch.SwitchTest.test_06_custom_skips_infeasible_start)
+custom 策略：预计无法在截止前完成的节点不派发（留给 tick 过期）。 ... ok
+test_07_discover_sorted_and_includes_busy (test_switch.SwitchTest.test_07_discover_sorted_and_includes_busy) ... ok
+test_08_duplicate_request_ignored (test_switch.SwitchTest.test_08_duplicate_request_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentSwitch 操作台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">AS</div>
+      <div class="brand-text">
+        <h1>AgentSwitch</h1>
+        <p>应用层任务交换机 · 智能体调度仿真</p>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <div class="clock" title="仿真时钟">
+        <span>仿真时间</span>
+        <strong id="clock">0.0</strong><small>s</small>
+      </div>
+      <button id="autoToggle" class="btn btn-primary" type="button">自动运行</button>
+      <label class="select-wrap">速度
+        <select id="speedSelect">
+          <option value="1">1×</option>
+          <option value="2" selected>2×</option>
+          <option value="5">5×</option>
+        </select>
+      </label>
+      <label class="select-wrap">策略
+        <select id="modeSelect">
+          <option value="static">static</option>
+          <option value="random">random</option>
+          <option value="round_robin">round_robin</option>
+          <option value="least_load">least_load</option>
+          <option value="custom" selected>custom</option>
+        </select>
+      </label>
+      <button id="advanceBtn" class="btn" type="button">+1 秒</button>
+      <button id="resetBtn" class="btn btn-ghost" type="button">重置</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="metrics" id="metrics" aria-label="运行指标"></section>
+
+    <section class="main-grid">
+      <aside class="left-col">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>发起任务</h2>
+            <span class="hint">能力 · 容量 · 截止时间</span>
+          </div>
+          <form id="requestForm" class="form">
+            <label>任务能力
+              <select id="skillSelect" required></select>
+            </label>
+            <div class="form-row">
+              <label>允许时长（秒）
+                <input id="deadlineInput" type="number" min="1" step="1" value="30" required>
+              </label>
+              <label>指定接收端
+                <select id="targetSelect"></select>
+              </label>
+            </div>
+            <label>前驱任务（可选，逗号分隔）
+              <input id="depsInput" type="text" placeholder="例如 T1, T2" autocomplete="off">
+            </label>
+            <button class="btn btn-primary btn-wide" type="submit">提交任务</button>
+          </form>
+          <div class="form-foot">请求从当前仿真时刻进入同一个 Switch，派发、排队与结果实时更新。</div>
+        </section>
+
+      </aside>
+
+      <section class="panel topology-panel">
+        <div class="panel-head">
+          <h2>网络拓扑与活动会话</h2>
+          <div class="legend">
+            <span><i class="dot dot-online"></i>在线</span>
+            <span><i class="dot dot-waiting"></i>等待</span>
+            <span><i class="dot dot-active"></i>执行中</span>
+            <span><i class="dot dot-offline"></i>离线</span>
+          </div>
+        </div>
+        <div class="topology-wrap">
+          <svg id="topology" role="img" aria-label="AgentSwitch 拓扑图"></svg>
+        </div>
+        <div class="routes">
+          <div class="routes-head">最近选路</div>
+          <div id="recentRoutes" class="route-list"></div>
+        </div>
+      </section>
+
+      <aside class="right-col">
+        <section class="panel queue-panel">
+          <div class="panel-head">
+            <h2>等待队列</h2>
+            <span id="queueCount" class="badge">0</span>
+          </div>
+          <div id="queueList" class="chip-list"></div>
+        </section>
+        <section class="panel queue-panel">
+          <div class="panel-head">
+            <h2>活动会话</h2>
+            <span id="activeCount" class="badge">0</span>
+          </div>
+          <div id="activeList" class="active-list"></div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="panel nodes-panel">
+      <div class="panel-head">
+        <h2>服务节点</h2>
+        <span class="hint">上下线 · 容量调整（重注册保留占用）</span>
+      </div>
+      <div id="nodeControls" class="node-controls"></div>
+    </section>
+
+    <section class="bottom-grid">
+      <section class="panel results-panel">
+        <div class="panel-head">
+          <h2>交付结果</h2>
+          <span class="hint">只记录真实回执与终态</span>
+        </div>
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>任务</th><th>能力</th><th>状态</th><th>节点</th>
+                <th>到达</th><th>截止</th><th>完成</th><th>费用</th><th>派发</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel log-panel">
+        <div class="panel-head">
+          <h2>事件与动作日志</h2>
+          <span class="hint">Switch.step 实时返回</span>
+        </div>
+        <div id="logList" class="log-list"></div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      所有状态来自真实 <code>student.Switch</code> 的 <code>snapshot()</code>；
+      每次事件的输入与返回动作保留在右侧日志中。默认策略为 custom。
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

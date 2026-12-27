@@ -1,0 +1,5 @@
+strategy,mean_P,mean_success_rate_pct,mean_normalized_latency,mean_cost_per_success,mean_fairness_jain,min_P
+random,0.733318,86.636042,0.392166,5.811201,0.865357,0.180219
+round_robin,0.733247,86.696875,0.392571,5.811865,0.864142,0.182241
+least_load,0.730037,86.993333,0.37874,5.78808,0.795763,0.178684
+custom,0.783524,89.149792,0.35556,5.322664,0.968546,0.199593

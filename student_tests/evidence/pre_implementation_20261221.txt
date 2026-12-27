@@ -1,0 +1,78 @@
+Command: python -m unittest discover -s student_tests -p "test_*.py" -v
+Date: 2026-12-21 13:16:58 +08:00
+Commit: faec002
+Python: Python 3.12.14
+Reason: student.py is the initial stub; all Switch methods return None.
+
+python.exe : test_cancel_release_order_and_requeue (test_switch.SwitchTests.test_cancel_release_order_and_requeue)
+所在位置 行:1 字符: 536
++ ... ; $output = & $py -m unittest discover -s student_tests -p 'test_*.py ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_cancel_rel...er_and_requeue):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+取消先返回 cancelled，再派发等待任务；完成后继续释放并调度。 ... FAIL
+test_custom_deadline_filter_and_multi_expire (test_switch.SwitchTests.test_custom_deadline_filter_and_multi_expire)
+custom 不启动必然超时的任务；tick 一次清理全部到期任务并按序过期。 ... FAIL
+test_dependency_parallel_join (test_switch.SwitchTests.test_dependency_parallel_join)
+根完成后两条分支并发；汇合任务必须等两条分支都成功。 ... FAIL
+test_fault_reassignment_and_unique_delivery (test_switch.SwitchTests.test_fault_reassignment_and_unique_delivery)
+节点 A 下线后改派 B；A 的旧回执无效，结果只交付一次。 ... FAIL
+test_reregister_preserves_busy_and_capacity (test_switch.SwitchTests.test_reregister_preserves_busy_and_capacity)
+重复注册更新容量时保留占用，不能用错误容量再次派发。 ... FAIL
+
+======================================================================
+FAIL: test_cancel_release_order_and_requeue (test_switch.SwitchTests.test_cancel_release_order_and_requeue)
+取消先返回 cancelled，再派发等待任务；完成后继续释放并调度。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\L\Documents\deepseek-harness\default-workspace\final_project\student_tests\test_switch.py", line 86, i
+n test_cancel_release_order_and_requeue
+    self.assertEqual(self.register("A"), [])
+AssertionError: None != []
+
+======================================================================
+FAIL: test_custom_deadline_filter_and_multi_expire (test_switch.SwitchTests.test_custom_deadline_filter_and_multi_expir
+e)
+custom 不启动必然超时的任务；tick 一次清理全部到期任务并按序过期。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\L\Documents\deepseek-harness\default-workspace\final_project\student_tests\test_switch.py", line 109, 
+in test_custom_deadline_filter_and_multi_expire
+    self.assertEqual(self.register("A", delay=5), [])
+AssertionError: None != []
+
+======================================================================
+FAIL: test_dependency_parallel_join (test_switch.SwitchTests.test_dependency_parallel_join)
+根完成后两条分支并发；汇合任务必须等两条分支都成功。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\L\Documents\deepseek-harness\default-workspace\final_project\student_tests\test_switch.py", line 63, i
+n test_dependency_parallel_join
+    self.assertEqual(self.register("A", delay=2), [])
+AssertionError: None != []
+
+======================================================================
+FAIL: test_fault_reassignment_and_unique_delivery (test_switch.SwitchTests.test_fault_reassignment_and_unique_delivery)
+节点 A 下线后改派 B；A 的旧回执无效，结果只交付一次。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\L\Documents\deepseek-harness\default-workspace\final_project\student_tests\test_switch.py", line 46, i
+n test_fault_reassignment_and_unique_delivery
+    self.assertEqual(self.register("A", delay=2, cost=6), [])
+AssertionError: None != []
+
+======================================================================
+FAIL: test_reregister_preserves_busy_and_capacity (test_switch.SwitchTests.test_reregister_preserves_busy_and_capacity)
+重复注册更新容量时保留占用，不能用错误容量再次派发。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\L\Documents\deepseek-harness\default-workspace\final_project\student_tests\test_switch.py", line 131, 
+in test_reregister_preserves_busy_and_capacity
+    self.assertEqual(self.register("A", capacity=2), [])
+AssertionError: None != []
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+FAILED (failures=5)

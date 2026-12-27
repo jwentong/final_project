@@ -1,0 +1,5 @@
+experiment,scenario,seed,strategy,requests,nodes,success_count,success_rate_pct,avg_service_latency_s,normalized_latency,cost_per_success,fairness_jain,blocked_rate,throughput,utilization,P_score
+exp4_cost,H8,42,random,600,40,561,93.5,11.745098,0.387119,5.932264,0.760616,0.0,2.116981,0.140283,0.759987
+exp4_cost,H8,42,round_robin,600,40,544,90.666667,11.005515,0.376908,5.944853,0.768334,0.0,2.05283,0.137877,0.744943
+exp4_cost,H8,42,least_load,600,40,561,93.5,9.786096,0.331605,5.486631,0.688114,0.0,2.308642,0.125478,0.773938
+exp4_cost,H8,42,custom,600,40,591,98.5,8.873096,0.278534,5.011844,0.98902,0.0,2.493671,0.119497,0.877722

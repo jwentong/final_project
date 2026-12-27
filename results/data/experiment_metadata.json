@@ -1,0 +1,161 @@
+{
+  "seed": 42,
+  "strategies": [
+    "random",
+    "round_robin",
+    "least_load",
+    "custom"
+  ],
+  "custom_constants": {
+    "cost_weight": 1.0,
+    "load_weight": 2.0,
+    "count_weight": 0.5,
+    "util_weight": 256.0
+  },
+  "experiments": {
+    "exp1_arrival": {
+      "base": "scenario(1, 42, 300)",
+      "scale_factors": [
+        0.25,
+        0.125,
+        0.0625,
+        0.03125,
+        0.015625,
+        0.0078125,
+        0.00390625
+      ],
+      "actual_arrival_rate_req_per_s": {
+        "0.25": 1.25,
+        "0.125": 2.5,
+        "0.0625": 5.0,
+        "0.03125": 10.0,
+        "0.015625": 20.0,
+        "0.0078125": 40.0,
+        "0.00390625": 80.0
+      },
+      "arrival_rate_definition": "请求数 / (最后请求到达时刻 - 最早请求到达时刻)"
+    },
+    "exp2_nodes": {
+      "base": "scenario(5, 42, 500)",
+      "node_counts": [
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30
+      ],
+      "node_selection": "保留注册顺序中的前 K 个节点，所有请求保持不变"
+    },
+    "exp3_faults": {
+      "base": "scenario(5, 42, 500)",
+      "fault_points": [
+        {
+          "fault_ratio_pct": 0.0,
+          "fault_count": 0,
+          "total_nodes": 30,
+          "failed_nodes": [],
+          "offline_time_s": 5,
+          "recovery_time_s": 35
+        },
+        {
+          "fault_ratio_pct": 10.0,
+          "fault_count": 3,
+          "total_nodes": 30,
+          "failed_nodes": [
+            "A0",
+            "A1",
+            "A2"
+          ],
+          "offline_time_s": 5,
+          "recovery_time_s": 35
+        },
+        {
+          "fault_ratio_pct": 20.0,
+          "fault_count": 6,
+          "total_nodes": 30,
+          "failed_nodes": [
+            "A0",
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5"
+          ],
+          "offline_time_s": 5,
+          "recovery_time_s": 35
+        },
+        {
+          "fault_ratio_pct": 30.0,
+          "fault_count": 9,
+          "total_nodes": 30,
+          "failed_nodes": [
+            "A0",
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8"
+          ],
+          "offline_time_s": 5,
+          "recovery_time_s": 35
+        },
+        {
+          "fault_ratio_pct": 40.0,
+          "fault_count": 12,
+          "total_nodes": 30,
+          "failed_nodes": [
+            "A0",
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8",
+            "A9",
+            "A10",
+            "A11"
+          ],
+          "offline_time_s": 5,
+          "recovery_time_s": 35
+        },
+        {
+          "fault_ratio_pct": 50.0,
+          "fault_count": 15,
+          "total_nodes": 30,
+          "failed_nodes": [
+            "A0",
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8",
+            "A9",
+            "A10",
+            "A11",
+            "A12",
+            "A13",
+            "A14"
+          ],
+          "offline_time_s": 5,
+          "recovery_time_s": 35
+        }
+      ],
+      "node_selection": "按注册顺序选择前 K 个节点（A0..A{K-1}）"
+    },
+    "exp4_cost": {
+      "base": "scenario(8, 42, 600)",
+      "metric": "全部派发费用 / 按时成功任务数；无成功任务时图中标注“无可用数据”"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "groups": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "custom_wins_vs_best_baseline": 80,
+  "custom_losses_vs_best_baseline": 0,
+  "worst_case": null
+}

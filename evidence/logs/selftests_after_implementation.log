@@ -1,0 +1,12 @@
+test_01_cancel_running_releases_capacity_and_starts_waiter (test_switch_extra.ExtraBoundaryTests.test_01_cancel_running_releases_capacity_and_starts_waiter) ... ok
+test_02_old_receipt_does_not_release_new_agent_for_waiting_task (test_switch_extra.ExtraBoundaryTests.test_02_old_receipt_does_not_release_new_agent_for_waiting_task) ... ok
+test_03_deadline_tie_expires_first_then_frees_slot_once (test_switch_extra.ExtraBoundaryTests.test_03_deadline_tie_expires_first_then_frees_slot_once) ... ok
+test_04_failed_branch_never_releases_unsatisfied_join (test_switch_extra.ExtraBoundaryTests.test_04_failed_branch_never_releases_unsatisfied_join) ... ok
+test_05_failover_requeues_by_original_arrival_order (test_switch_extra.ExtraBoundaryTests.test_05_failover_requeues_by_original_arrival_order) ... ok
+test_06_reregister_keeps_running_and_new_capacity_is_usable (test_switch_extra.ExtraBoundaryTests.test_06_reregister_keeps_running_and_new_capacity_is_usable) ... ok
+test_07_targeted_task_waits_only_for_named_busy_node (test_switch_extra.ExtraBoundaryTests.test_07_targeted_task_waits_only_for_named_busy_node) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK

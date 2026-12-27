@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentSwitch 操作台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div>
+        <h1>AgentSwitch 操作台</h1>
+        <p>面向 AI Agents 的应用层任务交换 · 本地真实事件驱动</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <label class="mode-label">路由策略
+        <select id="modeSelect" title="选择路由策略">
+          <option value="custom">custom（本文）</option>
+          <option value="least_load">least_load（最小负载）</option>
+          <option value="round_robin">round_robin（轮询）</option>
+          <option value="random">random（随机）</option>
+          <option value="static">static（静态）</option>
+        </select>
+      </label>
+      <button class="btn secondary" id="demoBtn" title="重置并注册 A、B、C、D 四个模拟节点">载入示例拓扑</button>
+      <button class="btn ghost" id="resetBtn" title="创建全新的 Switch 实例">重置</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="实时指标">
+      <div class="stat"><div class="stat-icon clock">◷</div><div><span>仿真时钟</span><strong id="statTime">0.0 s</strong></div></div>
+      <div class="stat"><div class="stat-icon req">↗</div><div><span>已提交 / 已完成</span><strong><span id="statRequests">0</span> <small>/</small> <span id="statSuccess">0</span></strong></div></div>
+      <div class="stat"><div class="stat-icon rate">✓</div><div><span>按时完成率</span><strong id="statRate">—</strong></div></div>
+      <div class="stat"><div class="stat-icon queue">≡</div><div><span>执行中 / 等待队列</span><strong id="statQueues">0 / 0</strong></div></div>
+      <div class="stat"><div class="stat-icon cost">¥</div><div><span>累计派发费用</span><strong id="statCost">0</strong></div></div>
+    </section>
+
+    <section class="panel topology-panel">
+      <div class="panel-head">
+        <div><h2>实时拓扑与动态路径</h2><p>状态来自同一个 Switch 的 snapshot()；节点忙闲与路径由真实动作更新</p></div>
+        <div class="legend"><span><i class="dot idle"></i>空闲</span><span><i class="dot busy"></i>部分占用</span><span><i class="dot full"></i>满载</span><span><i class="dot offline"></i>离线</span></div>
+      </div>
+      <div class="topology" id="topology">
+        <div class="requester node-box passive"><div class="box-title">任务请求方</div><div class="box-sub">按能力提交 Task</div><div class="request-count"><b id="reqCount">0</b> 个已提交</div></div>
+        <div class="connector"><span>请求 →</span></div>
+        <div class="hub"><div class="hub-ring"></div><div class="hub-core"><b>AgentSwitch</b><span>注册表 · 能力匹配 · 调度</span><div class="hub-nums"><em>在线 <b id="hubOnline">0</b></em><em>活动 <b id="hubActive">0</b></em><em>等待 <b id="hubWaiting">0</b></em></div></div></div>
+        <div class="connector"><span>→ start / result</span></div>
+        <div class="node-grid" id="nodeGrid"></div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel task-panel">
+        <div class="panel-head compact"><div><h2>发起任务</h2><p>交换机按所选策略选择执行节点</p></div><span class="mode-badge" id="modeBadge">custom</span></div>
+        <form id="taskForm" class="form-grid">
+          <label>所需能力<input id="skillInput" list="skillsList" value="math" placeholder="如 math" required><datalist id="skillsList"></datalist></label>
+          <label>允许时长 / 秒<input id="windowInput" type="number" min="0.5" max="3600" step="0.5" value="12" required></label>
+          <label>指定节点（可选）<select id="targetSelect"><option value="">自动选路</option></select></label>
+          <label>前驱任务（可选）<input id="depsInput" placeholder="如 T1,T2"></label>
+          <div class="form-action"><button class="btn primary" type="submit">提交任务 →</button></div>
+        </form>
+        <div class="clock-row"><span class="clock-title">推进仿真时钟</span><button class="btn small" data-advance="0.5">+0.5 s</button><button class="btn small" data-advance="1">+1 s</button><button class="btn small" data-advance="2">+2 s</button><button class="btn small" data-advance="5">+5 s</button><button class="btn small accent" id="autoBtn">▶ 自动运行</button></div>
+      </div>
+
+      <div class="panel node-form-panel">
+        <div class="panel-head compact"><div><h2>注册 / 更新节点</h2><p>重复编号将更新能力与参数并保留占用</p></div></div>
+        <form id="nodeForm" class="form-grid node-fields">
+          <label>节点 ID<input id="nodeId" value="E" maxlength="24" required></label>
+          <label>能力（逗号分隔）<input id="nodeSkills" value="math,analysis" required></label>
+          <label>并发容量<input id="nodeCapacity" type="number" min="1" max="64" value="2" required></label>
+          <label>执行时延 / 秒<input id="nodeDelay" type="number" min="0.1" max="120" step="0.1" value="3" required></label>
+          <label>单次费用<input id="nodeCost" type="number" min="0" max="1000" step="0.5" value="4" required></label>
+          <div class="form-action"><button class="btn outline" type="submit">+ 注册节点</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="flow-grid">
+      <div class="panel"><div class="panel-head compact"><h2>执行中会话</h2><span class="count-pill" id="activeCount">0</span></div><div id="activeList" class="session-list"></div></div>
+      <div class="panel"><div class="panel-head compact"><h2>等待队列</h2><span class="count-pill amber" id="waitCount">0</span></div><div id="waitList" class="session-list"></div></div>
+      <div class="panel"><div class="panel-head compact"><h2>终态结果</h2><span class="count-pill green" id="resultCount">0</span></div><div class="table-wrap"><table class="result-table"><thead><tr><th>任务</th><th>能力</th><th>终态</th><th>执行节点</th><th>到达</th><th>完成/终止</th><th>耗时</th></tr></thead><tbody id="resultBody"></tbody></table></div></div>
+    </section>
+
+    <section class="panel log-panel">
+      <div class="panel-head compact"><div><h2>真实事件与动作日志</h2><p>每条均为发往当前 Switch 的协议事件及 step(event) 的原始返回</p></div><span class="count-pill" id="logCount">0</span></div>
+      <div class="log-list" id="logList"></div>
+    </section>
+  </main>
+
+  <footer><span>本地运行 · 仅绑定 127.0.0.1 · 核心仅使用 Python 标准库</span><span id="connState">正在连接…</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

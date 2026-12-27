@@ -1,0 +1,190 @@
+{
+  "files": {
+    "docx_bytes": 1053652,
+    "docx_sha256": "d68e9118530c1df98e127520df42e3857b3efa585d4494105692972d9fdaeb2f",
+    "pdf_bytes": 1394358,
+    "pdf_sha256": "7fbb2d453b3981622652124c4e0438d0c792a70547cc1222d5105f64d9a2d82c",
+    "pdf_pages": 17
+  },
+  "cover": {
+    "id": "2024280078",
+    "name": "李苏轩",
+    "major_year": "通信工程2024级",
+    "footer": "第1页  共1页",
+    "signature_literal": "",
+    "id_paragraph_runs": 1,
+    "id_font_pt": 8.5,
+    "pdf_page1_id_single_run_contiguous": true
+  },
+  "typography": {
+    "body_font_pt": 12.0,
+    "body_east_asia": "宋体",
+    "body_line_spacing": 1.5,
+    "body_first_line_pt": 24.0,
+    "heading1_font_pt": 16.0,
+    "content_width_cm": 15.6,
+    "body_margins_cm": [
+      2.55,
+      2.35,
+      2.7,
+      2.7
+    ],
+    "doc_grid_removed": true
+  },
+  "text_color": {
+    "policy": "all visible text pure black #000000",
+    "runs": {
+      "word/document.xml": {
+        "visible_text_runs": 338,
+        "pure_black_000000": 338
+      },
+      "word/header1.xml": {
+        "visible_text_runs": 1,
+        "pure_black_000000": 1
+      },
+      "word/footer1.xml": {
+        "visible_text_runs": 1,
+        "pure_black_000000": 1
+      },
+      "word/footer2.xml": {
+        "visible_text_runs": 3,
+        "pure_black_000000": 3
+      }
+    },
+    "nonblack_count": 0,
+    "caption_and_tables_black": true,
+    "figure_text_visually_checked_black": [
+      "fig_architecture.png",
+      "fig_sequence_success.png",
+      "fig_sequence_failure.png",
+      "fig1_arrival_rate.png",
+      "fig2_node_count_latency.png",
+      "fig3_fault_fraction.png",
+      "fig4_unit_cost.png"
+    ]
+  },
+  "monochrome_layout": {
+    "table_or_paragraph_shading_count": 0,
+    "decorative_paragraph_borders": [],
+    "template_header_style_inherited_border": false,
+    "table_border_colors": {
+      "000000": 12,
+      "B7B7B7": 6
+    },
+    "local_cell_border_colors": {
+      "auto": 16,
+      "B7B7B7": 4
+    },
+    "blue_rule_colors_present": false
+  },
+  "complexity_text_updated": true,
+  "captions": {
+    "figures": 7,
+    "tables": 5,
+    "references_section_removed_per_author": true
+  },
+  "collaboration": {
+    "report_section5_based_on_user_first_person_account": true,
+    "user_text_preserved": [
+      "这次项目里，AI承担了不少编码和实验工作，但方案的大方向和一些取舍是我先定下来的。",
+      "custom是我重点参与的部分。初版只看瞬时忙闲，我认为这不能反映长期负载，提出把累计占用槽秒、在线容量秒和在途剩余工作量一起考虑，再跑多场景验证。",
+      "我也要求AI主动找custom的毛病。",
+      "最后我认的是可复查的证据：自测7/7，公开30/30，152次仿真由最终代码实际跑出，原始CSV能重画图4到图7，反例和操作台都有运行记录。"
+    ],
+    "ai_supplements_with_evidence": [
+      "界面联调也走过修正过程：初版的reset日志参数和advance动作汇总曾与真实返回不一致",
+      "定稿前我又要求把论文全部文字统一为黑色，并复核复杂度分析与文件计数"
+    ],
+    "no_old_table6": true
+  },
+  "images": {
+    "inline_shapes": 7,
+    "all_equal_final_assets": true,
+    "sha256": {
+      "fig_architecture.png": "99cf5a90559df8df1fa6509407962ecf12f16954116e8849607f3991043121ac",
+      "fig_sequence_success.png": "85531770db9f39f31161baaaf414fb7b7cec6057d67f5f47755d2e5ed2ddcb6d",
+      "fig_sequence_failure.png": "0b014c1fd5110ddc2716bf10ef40ab6571fcbf4e3454f9c55ca8c87115a123ba",
+      "fig1_arrival_rate.png": "2a7639decf0563d14182e170d618c6529a2a6d1a717270c82de0cd76d554b781",
+      "fig2_node_count_latency.png": "af452fdc5edd9fefdc6b8d59eb1986ccc7ff88dc1679ba5dcbabe66b140bea80",
+      "fig3_fault_fraction.png": "6016ab388b47133fd5afa3e2fd18dec4b1a6150e4f99221a2bfc2fcbd4d00e9a",
+      "fig4_unit_cost.png": "8bb0f63bd4d802ba0bb113ec09ba0b40a142872b37f22e947e7c4db2bf70fd9e"
+    }
+  },
+  "counterexample_table_matches_raw": true,
+  "node_table": {
+    "rows": 9,
+    "all_values_match_raw": true
+  },
+  "fault_table": {
+    "rows": 9,
+    "all_values_match_raw": true
+  },
+  "h8_cost_table": {
+    "rows": 4,
+    "all_values_match_raw": true,
+    "columns": [
+      "策略",
+      "R/%",
+      "L",
+      "C",
+      "J",
+      "P"
+    ]
+  },
+  "key_prose_values_present": true,
+  "scoring_rules_current": {
+    "upstream_rules_commit": "ac5dcc5a26d82cb04527b0a57a2c12fee026396c",
+    "new_relative_rule_described": true,
+    "obsolete_reference_score_removed": true
+  },
+  "data": {
+    "student_sha256": "eb12ad712c58193c9975085b5785029a1538f17dca961f6747d1b57f07280290",
+    "row_counts": {
+      "arrival_rate_raw.csv": 44,
+      "node_count_raw.csv": 36,
+      "fault_fraction_raw.csv": 36,
+      "strategy_cost_raw.csv": 4,
+      "official_groups_raw.csv": 32
+    },
+    "total_simulations": 152,
+    "python": "3.12.14",
+    "elapsed_seconds": 38.96177,
+    "raw_csv_match_report_tables": true
+  },
+  "h8": {
+    "random": {
+      "rate": 0.935,
+      "latency": 0.3871185784006271,
+      "cost": 5.932263814616756,
+      "fairness": 0.7606163528366549,
+      "p_score": 0.7599869431159534
+    },
+    "round_robin": {
+      "rate": 0.9066666666666666,
+      "latency": 0.376907931147908,
+      "cost": 5.944852941176471,
+      "fairness": 0.7683342782305371,
+      "p_score": 0.744943452872207
+    },
+    "least_load": {
+      "rate": 0.935,
+      "latency": 0.3316046953064377,
+      "cost": 5.4866310160427805,
+      "fairness": 0.6881143103497244,
+      "p_score": 0.7739382422155341
+    },
+    "custom": {
+      "rate": 0.9833333333333333,
+      "latency": 0.2587249110854299,
+      "cost": 4.728813559322034,
+      "fairness": 0.8980315885327894,
+      "p_score": 0.8774677983233699
+    }
+  },
+  "input_source_unchanged": {
+    "PRD.docx": "a91ac58ca02e222ca05e9d522f92a0a04d7b6d8b38777d92cb9dbc85f98d85a0",
+    "Cover.docx": "73c6bfb974dd01df36c3c4cc21e61139984dbae7711fde54dc44921029cfb1e0",
+    "Slides.pptx": "e8ac47329280a6a71514434bbc5ed699aa3a65c0b9c5542d7beddea668e8a89c"
+  },
+  "all_passed": true
+}

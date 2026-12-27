@@ -1,0 +1,1306 @@
+{
+  "base": "http://127.0.0.1:8765",
+  "static": {
+    "/": {
+      "status": 200,
+      "bytes": 7090,
+      "head": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n  "
+    },
+    "/style.css": {
+      "status": 200,
+      "bytes": 17858,
+      "head": ":root {\n  --ink: #172538;\n  --muted: #66758b;"
+    },
+    "/app.js": {
+      "status": 200,
+      "bytes": 13696,
+      "head": "/* AgentSwitch 操作台前端：只调用本"
+    }
+  },
+  "entries": [
+    {
+      "step": "static_assets",
+      "result": {
+        "/": {
+          "status": 200,
+          "bytes": 7090,
+          "head": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n  "
+        },
+        "/style.css": {
+          "status": 200,
+          "bytes": 17858,
+          "head": ":root {\n  --ink: #172538;\n  --muted: #66758b;"
+        },
+        "/app.js": {
+          "status": 200,
+          "bytes": 13696,
+          "head": "/* AgentSwitch 操作台前端：只调用本"
+        }
+      }
+    },
+    {
+      "step": "initial_state",
+      "path": "/api/state",
+      "payload": null,
+      "actions": [],
+      "state": {
+        "time": 7.0,
+        "mode": "custom",
+        "snapshot": {
+          "online": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "waiting": [],
+          "active": {}
+        },
+        "summary": {
+          "requests": 4,
+          "success": 3,
+          "terminated": 4,
+          "active": 0,
+          "waiting": 0,
+          "completion_pct": 75.0,
+          "paid_cost": 22.0
+        },
+        "nodes": [
+          {
+            "id": "A",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "B",
+            "online": true,
+            "busy": 0,
+            "capacity": 2,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "C",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "D",
+            "online": true,
+            "busy": 0,
+            "capacity": 3,
+            "status": "idle",
+            "running": []
+          }
+        ],
+        "results": [
+          {
+            "task": "T1",
+            "status": "已完成",
+            "node": "A"
+          },
+          {
+            "task": "T3",
+            "status": "已取消",
+            "node": "B"
+          },
+          {
+            "task": "T4",
+            "status": "已完成",
+            "node": "A"
+          },
+          {
+            "task": "T2",
+            "status": "已完成",
+            "node": "A"
+          }
+        ]
+      }
+    },
+    {
+      "step": "load_demo",
+      "path": "/api/demo",
+      "payload": {},
+      "actions": null,
+      "state": {
+        "time": 0.0,
+        "mode": "custom",
+        "snapshot": {
+          "online": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "waiting": [],
+          "active": {}
+        },
+        "summary": {
+          "requests": 0,
+          "success": 0,
+          "terminated": 0,
+          "active": 0,
+          "waiting": 0,
+          "completion_pct": 0,
+          "paid_cost": 0.0
+        },
+        "nodes": [
+          {
+            "id": "A",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "B",
+            "online": true,
+            "busy": 0,
+            "capacity": 2,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "C",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "D",
+            "online": true,
+            "busy": 0,
+            "capacity": 3,
+            "status": "idle",
+            "running": []
+          }
+        ],
+        "results": []
+      }
+    },
+    {
+      "step": "select_custom",
+      "path": "/api/mode",
+      "payload": {
+        "mode": "custom"
+      },
+      "actions": null,
+      "state": {
+        "time": 0.0,
+        "mode": "custom",
+        "snapshot": {
+          "online": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "waiting": [],
+          "active": {}
+        },
+        "summary": {
+          "requests": 0,
+          "success": 0,
+          "terminated": 0,
+          "active": 0,
+          "waiting": 0,
+          "completion_pct": 0,
+          "paid_cost": 0.0
+        },
+        "nodes": [
+          {
+            "id": "A",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "B",
+            "online": true,
+            "busy": 0,
+            "capacity": 2,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "C",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "D",
+            "online": true,
+            "busy": 0,
+            "capacity": 3,
+            "status": "idle",
+            "running": []
+          }
+        ],
+        "results": []
+      }
+    },
+    {
+      "step": "request_T1",
+      "path": "/api/request",
+      "payload": {
+        "skill": "math",
+        "window": 12,
+        "target": null,
+        "deps": []
+      },
+      "actions": [
+        [
+          "start",
+          "T1",
+          "B"
+        ]
+      ],
+      "state": {
+        "time": 0.0,
+        "mode": "custom",
+        "snapshot": {
+          "online": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "waiting": [],
+          "active": {
+            "T1": "B"
+          }
+        },
+        "summary": {
+          "requests": 1,
+          "success": 0,
+          "terminated": 0,
+          "active": 1,
+          "waiting": 0,
+          "completion_pct": 0.0,
+          "paid_cost": 2.0
+        },
+        "nodes": [
+          {
+            "id": "A",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "B",
+            "online": true,
+            "busy": 1,
+            "capacity": 2,
+            "status": "busy",
+            "running": [
+              "T1"
+            ]
+          },
+          {
+            "id": "C",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "D",
+            "online": true,
+            "busy": 0,
+            "capacity": 3,
+            "status": "idle",
+            "running": []
+          }
+        ],
+        "results": []
+      }
+    },
+    {
+      "step": "request_T2",
+      "path": "/api/request",
+      "payload": {
+        "skill": "math",
+        "window": 12,
+        "target": null,
+        "deps": []
+      },
+      "actions": [
+        [
+          "start",
+          "T2",
+          "A"
+        ]
+      ],
+      "state": {
+        "time": 0.0,
+        "mode": "custom",
+        "snapshot": {
+          "online": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "waiting": [],
+          "active": {
+            "T1": "B",
+            "T2": "A"
+          }
+        },
+        "summary": {
+          "requests": 2,
+          "success": 0,
+          "terminated": 0,
+          "active": 2,
+          "waiting": 0,
+          "completion_pct": 0.0,
+          "paid_cost": 8.0
+        },
+        "nodes": [
+          {
+            "id": "A",
+            "online": true,
+            "busy": 1,
+            "capacity": 1,
+            "status": "full",
+            "running": [
+              "T2"
+            ]
+          },
+          {
+            "id": "B",
+            "online": true,
+            "busy": 1,
+            "capacity": 2,
+            "status": "busy",
+            "running": [
+              "T1"
+            ]
+          },
+          {
+            "id": "C",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "D",
+            "online": true,
+            "busy": 0,
+            "capacity": 3,
+            "status": "idle",
+            "running": []
+          }
+        ],
+        "results": []
+      }
+    },
+    {
+      "step": "request_T3",
+      "path": "/api/request",
+      "payload": {
+        "skill": "math",
+        "window": 12,
+        "target": null,
+        "deps": []
+      },
+      "actions": [
+        [
+          "start",
+          "T3",
+          "B"
+        ]
+      ],
+      "state": {
+        "time": 0.0,
+        "mode": "custom",
+        "snapshot": {
+          "online": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "waiting": [],
+          "active": {
+            "T1": "B",
+            "T2": "A",
+            "T3": "B"
+          }
+        },
+        "summary": {
+          "requests": 3,
+          "success": 0,
+          "terminated": 0,
+          "active": 3,
+          "waiting": 0,
+          "completion_pct": 0.0,
+          "paid_cost": 10.0
+        },
+        "nodes": [
+          {
+            "id": "A",
+            "online": true,
+            "busy": 1,
+            "capacity": 1,
+            "status": "full",
+            "running": [
+              "T2"
+            ]
+          },
+          {
+            "id": "B",
+            "online": true,
+            "busy": 2,
+            "capacity": 2,
+            "status": "full",
+            "running": [
+              "T1",
+              "T3"
+            ]
+          },
+          {
+            "id": "C",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "D",
+            "online": true,
+            "busy": 0,
+            "capacity": 3,
+            "status": "idle",
+            "running": []
+          }
+        ],
+        "results": []
+      }
+    },
+    {
+      "step": "request_T4",
+      "path": "/api/request",
+      "payload": {
+        "skill": "math",
+        "window": 12,
+        "target": null,
+        "deps": []
+      },
+      "actions": [],
+      "state": {
+        "time": 0.0,
+        "mode": "custom",
+        "snapshot": {
+          "online": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "waiting": [
+            "T4"
+          ],
+          "active": {
+            "T1": "B",
+            "T2": "A",
+            "T3": "B"
+          }
+        },
+        "summary": {
+          "requests": 4,
+          "success": 0,
+          "terminated": 0,
+          "active": 3,
+          "waiting": 1,
+          "completion_pct": 0.0,
+          "paid_cost": 10.0
+        },
+        "nodes": [
+          {
+            "id": "A",
+            "online": true,
+            "busy": 1,
+            "capacity": 1,
+            "status": "full",
+            "running": [
+              "T2"
+            ]
+          },
+          {
+            "id": "B",
+            "online": true,
+            "busy": 2,
+            "capacity": 2,
+            "status": "full",
+            "running": [
+              "T1",
+              "T3"
+            ]
+          },
+          {
+            "id": "C",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "D",
+            "online": true,
+            "busy": 0,
+            "capacity": 3,
+            "status": "idle",
+            "running": []
+          }
+        ],
+        "results": []
+      }
+    },
+    {
+      "step": "advance_1s",
+      "path": "/api/advance",
+      "payload": {
+        "dt": 1
+      },
+      "actions": [],
+      "state": {
+        "time": 1.0,
+        "mode": "custom",
+        "snapshot": {
+          "online": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "waiting": [
+            "T4"
+          ],
+          "active": {
+            "T1": "B",
+            "T2": "A",
+            "T3": "B"
+          }
+        },
+        "summary": {
+          "requests": 4,
+          "success": 0,
+          "terminated": 0,
+          "active": 3,
+          "waiting": 1,
+          "completion_pct": 0.0,
+          "paid_cost": 10.0
+        },
+        "nodes": [
+          {
+            "id": "A",
+            "online": true,
+            "busy": 1,
+            "capacity": 1,
+            "status": "full",
+            "running": [
+              "T2"
+            ]
+          },
+          {
+            "id": "B",
+            "online": true,
+            "busy": 2,
+            "capacity": 2,
+            "status": "full",
+            "running": [
+              "T1",
+              "T3"
+            ]
+          },
+          {
+            "id": "C",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "D",
+            "online": true,
+            "busy": 0,
+            "capacity": 3,
+            "status": "idle",
+            "running": []
+          }
+        ],
+        "results": []
+      }
+    },
+    {
+      "step": "advance_1s_again",
+      "path": "/api/advance",
+      "payload": {
+        "dt": 1
+      },
+      "actions": [
+        [
+          "result",
+          "T2"
+        ],
+        [
+          "start",
+          "T4",
+          "A"
+        ]
+      ],
+      "state": {
+        "time": 2.0,
+        "mode": "custom",
+        "snapshot": {
+          "online": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "waiting": [],
+          "active": {
+            "T1": "B",
+            "T3": "B",
+            "T4": "A"
+          }
+        },
+        "summary": {
+          "requests": 4,
+          "success": 1,
+          "terminated": 1,
+          "active": 3,
+          "waiting": 0,
+          "completion_pct": 25.0,
+          "paid_cost": 16.0
+        },
+        "nodes": [
+          {
+            "id": "A",
+            "online": true,
+            "busy": 1,
+            "capacity": 1,
+            "status": "full",
+            "running": [
+              "T4"
+            ]
+          },
+          {
+            "id": "B",
+            "online": true,
+            "busy": 2,
+            "capacity": 2,
+            "status": "full",
+            "running": [
+              "T1",
+              "T3"
+            ]
+          },
+          {
+            "id": "C",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "D",
+            "online": true,
+            "busy": 0,
+            "capacity": 3,
+            "status": "idle",
+            "running": []
+          }
+        ],
+        "results": [
+          {
+            "task": "T2",
+            "status": "已完成",
+            "node": "A"
+          }
+        ]
+      }
+    },
+    {
+      "step": "offline_B_busy",
+      "path": "/api/offline",
+      "payload": {
+        "id": "B"
+      },
+      "actions": [],
+      "state": {
+        "time": 2.0,
+        "mode": "custom",
+        "snapshot": {
+          "online": [
+            "A",
+            "C",
+            "D"
+          ],
+          "waiting": [
+            "T1",
+            "T3"
+          ],
+          "active": {
+            "T4": "A"
+          }
+        },
+        "summary": {
+          "requests": 4,
+          "success": 1,
+          "terminated": 1,
+          "active": 1,
+          "waiting": 2,
+          "completion_pct": 25.0,
+          "paid_cost": 16.0
+        },
+        "nodes": [
+          {
+            "id": "A",
+            "online": true,
+            "busy": 1,
+            "capacity": 1,
+            "status": "full",
+            "running": [
+              "T4"
+            ]
+          },
+          {
+            "id": "B",
+            "online": false,
+            "busy": 0,
+            "capacity": 2,
+            "status": "offline",
+            "running": []
+          },
+          {
+            "id": "C",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "D",
+            "online": true,
+            "busy": 0,
+            "capacity": 3,
+            "status": "idle",
+            "running": []
+          }
+        ],
+        "results": [
+          {
+            "task": "T2",
+            "status": "已完成",
+            "node": "A"
+          }
+        ]
+      }
+    },
+    {
+      "step": "advance_2s_stale_receipts",
+      "path": "/api/advance",
+      "payload": {
+        "dt": 2
+      },
+      "actions": [
+        [
+          "result",
+          "T4"
+        ],
+        [
+          "start",
+          "T1",
+          "A"
+        ]
+      ],
+      "state": {
+        "time": 4.0,
+        "mode": "custom",
+        "snapshot": {
+          "online": [
+            "A",
+            "C",
+            "D"
+          ],
+          "waiting": [
+            "T3"
+          ],
+          "active": {
+            "T1": "A"
+          }
+        },
+        "summary": {
+          "requests": 4,
+          "success": 2,
+          "terminated": 2,
+          "active": 1,
+          "waiting": 1,
+          "completion_pct": 50.0,
+          "paid_cost": 22.0
+        },
+        "nodes": [
+          {
+            "id": "A",
+            "online": true,
+            "busy": 1,
+            "capacity": 1,
+            "status": "full",
+            "running": [
+              "T1"
+            ]
+          },
+          {
+            "id": "B",
+            "online": false,
+            "busy": 0,
+            "capacity": 2,
+            "status": "offline",
+            "running": []
+          },
+          {
+            "id": "C",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "D",
+            "online": true,
+            "busy": 0,
+            "capacity": 3,
+            "status": "idle",
+            "running": []
+          }
+        ],
+        "results": [
+          {
+            "task": "T4",
+            "status": "已完成",
+            "node": "A"
+          },
+          {
+            "task": "T2",
+            "status": "已完成",
+            "node": "A"
+          }
+        ]
+      }
+    },
+    {
+      "step": "cancel_waiting_T3",
+      "path": "/api/cancel",
+      "payload": {
+        "id": "T3"
+      },
+      "actions": [
+        [
+          "cancelled",
+          "T3"
+        ]
+      ],
+      "state": {
+        "time": 4.0,
+        "mode": "custom",
+        "snapshot": {
+          "online": [
+            "A",
+            "C",
+            "D"
+          ],
+          "waiting": [],
+          "active": {
+            "T1": "A"
+          }
+        },
+        "summary": {
+          "requests": 4,
+          "success": 2,
+          "terminated": 3,
+          "active": 1,
+          "waiting": 0,
+          "completion_pct": 50.0,
+          "paid_cost": 22.0
+        },
+        "nodes": [
+          {
+            "id": "A",
+            "online": true,
+            "busy": 1,
+            "capacity": 1,
+            "status": "full",
+            "running": [
+              "T1"
+            ]
+          },
+          {
+            "id": "B",
+            "online": false,
+            "busy": 0,
+            "capacity": 2,
+            "status": "offline",
+            "running": []
+          },
+          {
+            "id": "C",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "D",
+            "online": true,
+            "busy": 0,
+            "capacity": 3,
+            "status": "idle",
+            "running": []
+          }
+        ],
+        "results": [
+          {
+            "task": "T3",
+            "status": "已取消",
+            "node": "B"
+          },
+          {
+            "task": "T4",
+            "status": "已完成",
+            "node": "A"
+          },
+          {
+            "task": "T2",
+            "status": "已完成",
+            "node": "A"
+          }
+        ]
+      }
+    },
+    {
+      "step": "restore_B_register",
+      "path": "/api/register",
+      "payload": {
+        "id": "B",
+        "skills": [
+          "analysis",
+          "math"
+        ],
+        "capacity": 2,
+        "delay": 4,
+        "cost": 2
+      },
+      "actions": [],
+      "state": {
+        "time": 4.0,
+        "mode": "custom",
+        "snapshot": {
+          "online": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "waiting": [],
+          "active": {
+            "T1": "A"
+          }
+        },
+        "summary": {
+          "requests": 4,
+          "success": 2,
+          "terminated": 3,
+          "active": 1,
+          "waiting": 0,
+          "completion_pct": 50.0,
+          "paid_cost": 22.0
+        },
+        "nodes": [
+          {
+            "id": "A",
+            "online": true,
+            "busy": 1,
+            "capacity": 1,
+            "status": "full",
+            "running": [
+              "T1"
+            ]
+          },
+          {
+            "id": "B",
+            "online": true,
+            "busy": 0,
+            "capacity": 2,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "C",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "D",
+            "online": true,
+            "busy": 0,
+            "capacity": 3,
+            "status": "idle",
+            "running": []
+          }
+        ],
+        "results": [
+          {
+            "task": "T3",
+            "status": "已取消",
+            "node": "B"
+          },
+          {
+            "task": "T4",
+            "status": "已完成",
+            "node": "A"
+          },
+          {
+            "task": "T2",
+            "status": "已完成",
+            "node": "A"
+          }
+        ]
+      }
+    },
+    {
+      "step": "advance_3s_finish",
+      "path": "/api/advance",
+      "payload": {
+        "dt": 3
+      },
+      "actions": [
+        [
+          "result",
+          "T1"
+        ]
+      ],
+      "state": {
+        "time": 7.0,
+        "mode": "custom",
+        "snapshot": {
+          "online": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "waiting": [],
+          "active": {}
+        },
+        "summary": {
+          "requests": 4,
+          "success": 3,
+          "terminated": 4,
+          "active": 0,
+          "waiting": 0,
+          "completion_pct": 75.0,
+          "paid_cost": 22.0
+        },
+        "nodes": [
+          {
+            "id": "A",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "B",
+            "online": true,
+            "busy": 0,
+            "capacity": 2,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "C",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "D",
+            "online": true,
+            "busy": 0,
+            "capacity": 3,
+            "status": "idle",
+            "running": []
+          }
+        ],
+        "results": [
+          {
+            "task": "T1",
+            "status": "已完成",
+            "node": "A"
+          },
+          {
+            "task": "T3",
+            "status": "已取消",
+            "node": "B"
+          },
+          {
+            "task": "T4",
+            "status": "已完成",
+            "node": "A"
+          },
+          {
+            "task": "T2",
+            "status": "已完成",
+            "node": "A"
+          }
+        ]
+      }
+    },
+    {
+      "step": "advance_past_deadlines",
+      "path": "/api/advance",
+      "payload": {
+        "dt": 6
+      },
+      "actions": [],
+      "state": {
+        "time": 13.0,
+        "mode": "custom",
+        "snapshot": {
+          "online": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "waiting": [],
+          "active": {}
+        },
+        "summary": {
+          "requests": 4,
+          "success": 3,
+          "terminated": 4,
+          "active": 0,
+          "waiting": 0,
+          "completion_pct": 75.0,
+          "paid_cost": 22.0
+        },
+        "nodes": [
+          {
+            "id": "A",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "B",
+            "online": true,
+            "busy": 0,
+            "capacity": 2,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "C",
+            "online": true,
+            "busy": 0,
+            "capacity": 1,
+            "status": "idle",
+            "running": []
+          },
+          {
+            "id": "D",
+            "online": true,
+            "busy": 0,
+            "capacity": 3,
+            "status": "idle",
+            "running": []
+          }
+        ],
+        "results": [
+          {
+            "task": "T1",
+            "status": "已完成",
+            "node": "A"
+          },
+          {
+            "task": "T3",
+            "status": "已取消",
+            "node": "B"
+          },
+          {
+            "task": "T4",
+            "status": "已完成",
+            "node": "A"
+          },
+          {
+            "task": "T2",
+            "status": "已完成",
+            "node": "A"
+          }
+        ]
+      }
+    }
+  ],
+  "final_log_entries": 21,
+  "logged_event_types": [
+    "reset",
+    "register",
+    "register",
+    "register",
+    "register",
+    "request",
+    "request",
+    "request",
+    "request",
+    "done",
+    "offline",
+    "done",
+    "done",
+    "done",
+    "cancel",
+    "register",
+    "done",
+    "tick",
+    "tick",
+    "tick",
+    "tick"
+  ]
+}

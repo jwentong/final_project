@@ -1,0 +1,31 @@
+initial_state          t=7 actions=[]
+   snapshot {"online": ["A", "B", "C", "D"], "waiting": [], "active": {}} summary {"requests": 4, "success": 3, "terminated": 4, "active": 0, "waiting": 0, "completion_pct": 75.0, "paid_cost": 22.0}
+load_demo              t=0 actions=null
+   snapshot {"online": ["A", "B", "C", "D"], "waiting": [], "active": {}} summary {"requests": 0, "success": 0, "terminated": 0, "active": 0, "waiting": 0, "completion_pct": 0, "paid_cost": 0.0}
+select_custom          t=0 actions=null
+   snapshot {"online": ["A", "B", "C", "D"], "waiting": [], "active": {}} summary {"requests": 0, "success": 0, "terminated": 0, "active": 0, "waiting": 0, "completion_pct": 0, "paid_cost": 0.0}
+request_T1             t=0 actions=[["start", "T1", "B"]]
+   snapshot {"online": ["A", "B", "C", "D"], "waiting": [], "active": {"T1": "B"}} summary {"requests": 1, "success": 0, "terminated": 0, "active": 1, "waiting": 0, "completion_pct": 0.0, "paid_cost": 2.0}
+request_T2             t=0 actions=[["start", "T2", "A"]]
+   snapshot {"online": ["A", "B", "C", "D"], "waiting": [], "active": {"T1": "B", "T2": "A"}} summary {"requests": 2, "success": 0, "terminated": 0, "active": 2, "waiting": 0, "completion_pct": 0.0, "paid_cost": 8.0}
+request_T3             t=0 actions=[["start", "T3", "B"]]
+   snapshot {"online": ["A", "B", "C", "D"], "waiting": [], "active": {"T1": "B", "T2": "A", "T3": "B"}} summary {"requests": 3, "success": 0, "terminated": 0, "active": 3, "waiting": 0, "completion_pct": 0.0, "paid_cost": 10.0}
+request_T4             t=0 actions=[]
+   snapshot {"online": ["A", "B", "C", "D"], "waiting": ["T4"], "active": {"T1": "B", "T2": "A", "T3": "B"}} summary {"requests": 4, "success": 0, "terminated": 0, "active": 3, "waiting": 1, "completion_pct": 0.0, "paid_cost": 10.0}
+advance_1s             t=1 actions=[]
+   snapshot {"online": ["A", "B", "C", "D"], "waiting": ["T4"], "active": {"T1": "B", "T2": "A", "T3": "B"}} summary {"requests": 4, "success": 0, "terminated": 0, "active": 3, "waiting": 1, "completion_pct": 0.0, "paid_cost": 10.0}
+advance_1s_again       t=2 actions=[["result", "T2"], ["start", "T4", "A"]]
+   snapshot {"online": ["A", "B", "C", "D"], "waiting": [], "active": {"T1": "B", "T3": "B", "T4": "A"}} summary {"requests": 4, "success": 1, "terminated": 1, "active": 3, "waiting": 0, "completion_pct": 25.0, "paid_cost": 16.0}
+offline_B_busy         t=2 actions=[]
+   snapshot {"online": ["A", "C", "D"], "waiting": ["T1", "T3"], "active": {"T4": "A"}} summary {"requests": 4, "success": 1, "terminated": 1, "active": 1, "waiting": 2, "completion_pct": 25.0, "paid_cost": 16.0}
+advance_2s_stale_receipts t=4 actions=[["result", "T4"], ["start", "T1", "A"]]
+   snapshot {"online": ["A", "C", "D"], "waiting": ["T3"], "active": {"T1": "A"}} summary {"requests": 4, "success": 2, "terminated": 2, "active": 1, "waiting": 1, "completion_pct": 50.0, "paid_cost": 22.0}
+cancel_waiting_T3      t=4 actions=[["cancelled", "T3"]]
+   snapshot {"online": ["A", "C", "D"], "waiting": [], "active": {"T1": "A"}} summary {"requests": 4, "success": 2, "terminated": 3, "active": 1, "waiting": 0, "completion_pct": 50.0, "paid_cost": 22.0}
+restore_B_register     t=4 actions=[]
+   snapshot {"online": ["A", "B", "C", "D"], "waiting": [], "active": {"T1": "A"}} summary {"requests": 4, "success": 2, "terminated": 3, "active": 1, "waiting": 0, "completion_pct": 50.0, "paid_cost": 22.0}
+advance_3s_finish      t=7 actions=[["result", "T1"]]
+   snapshot {"online": ["A", "B", "C", "D"], "waiting": [], "active": {}} summary {"requests": 4, "success": 3, "terminated": 4, "active": 0, "waiting": 0, "completion_pct": 75.0, "paid_cost": 22.0}
+advance_past_deadlines t=13 actions=[]
+   snapshot {"online": ["A", "B", "C", "D"], "waiting": [], "active": {}} summary {"requests": 4, "success": 3, "terminated": 4, "active": 0, "waiting": 0, "completion_pct": 75.0, "paid_cost": 22.0}
+PASS: static assets and interactive API; transcript saved frontend_api_transcript.json

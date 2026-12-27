@@ -1,0 +1,91 @@
+01 注册  FAIL
+  第 1 步 register，预期 []
+  实际 None
+02 重复注册  FAIL
+  第 1 步 register，预期 []
+  实际 None
+03 下线  FAIL
+  第 1 步 register，预期 []
+  实际 None
+04 恢复  FAIL
+  第 1 步 register，预期 []
+  实际 None
+05 按ID  FAIL
+  第 1 步 register，预期 []
+  实际 None
+06 按能力  FAIL
+  第 1 步 register，预期 []
+  实际 None
+07 能力缺失  FAIL
+  第 1 步 register，预期 []
+  实际 None
+08 能力变化  FAIL
+  第 1 步 register，预期 []
+  实际 None
+09 转发  FAIL
+  第 1 步 register，预期 []
+  实际 None
+10 关联结果  FAIL
+  第 1 步 register，预期 []
+  实际 None
+11 指定接收端  FAIL
+  第 1 步 register，预期 []
+  实际 None
+12 无路由  FAIL
+  第 1 步 register，预期 []
+  实际 None
+13 并发关联  FAIL
+  第 1 步 register，预期 []
+  实际 None
+14 静态排序  FAIL
+  第 1 步 register，预期 []
+  实际 None
+15 最小负载  FAIL
+  第 1 步 register，预期 []
+  实际 None
+16 轮询  FAIL
+  第 1 步 register，预期 []
+  实际 None
+17 自主策略唯一可用  FAIL
+  第 1 步 register，预期 []
+  实际 None
+18 满载排队  FAIL
+  第 1 步 register，预期 []
+  实际 None
+19 释放再调度  FAIL
+  第 1 步 register，预期 []
+  实际 None
+20 容量为二  FAIL
+  第 1 步 register，预期 []
+  实际 None
+21 释放归属  FAIL
+  第 1 步 register，预期 []
+  实际 None
+22 等待前驱  FAIL
+  第 1 步 register，预期 []
+  实际 None
+23 串行唤醒  FAIL
+  第 1 步 register，预期 []
+  实际 None
+24 并行汇合  FAIL
+  第 1 步 register，预期 []
+  实际 None
+25 超时  FAIL
+  第 1 步 register，预期 []
+  实际 None
+26 取消  FAIL
+  第 1 步 register，预期 []
+  实际 None
+27 故障改路  FAIL
+  第 1 步 register，预期 []
+  实际 None
+28 重复请求  FAIL
+  第 1 步 register，预期 []
+  实际 None
+29 运行快照  FAIL
+  第 1 步 register，预期 []
+  实际 None
+30 过期回执  FAIL
+  第 1 步 register，预期 []
+  实际 None
+通过 0/30，基础功能 0.00/50

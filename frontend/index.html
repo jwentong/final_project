@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>AgentSwitch 操作台</title>
+<style>
+  :root { --bg:#f4f6fb; --card:#ffffff; --line:#d7dce8; --ink:#1e2330; --accent:#4b5bd6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--bg); }
+  header { display:flex; align-items:center; gap:14px; padding:10px 18px; background:#1f2a44; color:#fff; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0 12px 0 0; }
+  header label { font-size:13px; }
+  header select, header button { font-size:13px; padding:3px 8px; }
+  main { display:grid; grid-template-columns: 270px 1fr 300px; gap:12px; padding:12px; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  h2 { font-size:14px; margin:8px 0 6px; color:#334; }
+  form { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12px; margin:6px 0; }
+  input[type=text], input[type=number] { width:74px; font-size:12px; padding:2px 4px; }
+  input.wide { width:110px; }
+  button { font-size:12px; padding:3px 8px; cursor:pointer; }
+  .node { border:1px solid var(--line); border-radius:6px; padding:6px 8px; margin:6px 0; font-size:12px; }
+  .node .top { display:flex; justify-content:space-between; align-items:center; }
+  .node.offline { opacity:.45; }
+  .bar { height:6px; background:#e3e7f2; border-radius:3px; overflow:hidden; margin:4px 0; }
+  .bar > i { display:block; height:100%; background:#4cae6b; }
+  .tag { display:inline-block; background:#eef1fb; border-radius:4px; padding:1px 6px; margin:1px 2px 1px 0; font-size:11px; }
+  ul { margin:4px 0; padding-left:18px; font-size:12px; }
+  li { margin:2px 0; }
+  #topo { overflow-x:auto; }
+  #topo svg { min-width:760px; width:100%; height:300px; }
+  #log { height:230px; overflow:auto; font-family: Consolas, monospace; font-size:12px; white-space:pre-wrap; }
+  #log .row { border-bottom:1px dashed #e1e5ef; padding:2px 0; }
+  #msg { color:#b00; font-size:12px; padding:0 12px; }
+  .counters { display:flex; flex-wrap:wrap; gap:8px; font-size:12px; }
+  .counters span { background:#eef1fb; border-radius:4px; padding:2px 7px; }
+  .action { color:#1a6b3c; font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AgentSwitch 操作台</h1>
+  <label>时间 <b id="now">0</b> s</label>
+  <label>策略
+    <select id="mode">
+      <option value="custom">custom（自定义）</option>
+      <option value="static">static</option>
+      <option value="random">random</option>
+      <option value="round_robin">round_robin</option>
+      <option value="least_load">least_load</option>
+    </select>
+  </label>
+  <button id="reset">重置</button>
+  <button id="discover">查询 math 节点</button>
+</header>
+<div id="msg"></div>
+<main>
+  <section class="card">
+    <h2>节点注册表（上线 / 下线）</h2>
+    <div id="nodeList"></div>
+    <h2>注册新节点</h2>
+    <form id="nodeForm">
+      <input id="nId" type="text" value="A" title="节点 ID">
+      <input id="nSkills" class="wide" type="text" value="math" title="能力，逗号分隔">
+      <label>容量<input id="nCap" type="number" value="1" min="1"></label>
+      <label>时延<input id="nDelay" type="number" value="2" min="1"></label>
+      <label>费用<input id="nCost" type="number" value="2" min="0"></label>
+      <button type="submit">上线</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>发起任务 / 推进逻辑时间</h2>
+    <form id="reqForm">
+      <label>能力<input id="tSkill" type="text" value="math"></label>
+      <label>允许时长<input id="tAllowed" type="number" value="20" min="1"></label>
+      <label>指定节点<input id="tTarget" type="text" placeholder="可空"></label>
+      <label>前驱<input id="tDeps" class="wide" type="text" placeholder="如 T0,T1"></label>
+      <button type="submit">发起请求</button>
+    </form>
+    <div class="counters" id="counters"></div>
+    <div style="margin:6px 0">
+      <button data-advance="1000">推进 +1 s</button>
+      <button data-advance="5000">推进 +5 s</button>
+      <button data-advance="10000">推进 +10 s</button>
+    </div>
+    <h2>拓扑与动态路径</h2>
+    <div id="topo"></div>
+  </section>
+  <section class="card">
+    <h2>等待队列（入队顺序）</h2>
+    <ul id="waiting"></ul>
+    <h2>活动任务</h2>
+    <ul id="active"></ul>
+    <h2>已完成 / 最近结果</h2>
+    <ul id="results"></ul>
+  </section>
+</main>
+<section class="card" style="margin:0 12px 12px">
+  <h2>事件日志（同一 Switch 的真实 step 记录）</h2>
+  <div id="log"></div>
+</section>
+<script>
+let state = null;
+let nextTask = 0;
+
+function msg(t){ document.getElementById('msg').textContent = t || ''; }
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {
+    method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body)
+  });
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || ('HTTP ' + r.status));
+  return data;
+}
+
+function sync(data) { state = data; render(); }
+
+async function doEvent(ev) {
+  try { msg(''); const res = await api('/api/event', ev); sync(res.state);
+    if (res.actions.length) msg('动作：' + JSON.stringify(res.actions));
+  } catch (e) { msg(String(e.message || e)); }
+}
+
+function eventText(ev) {
+  const t = ev.type;
+  if (t === 'register') return 'register ' + ev.agent.id + ' [' + ev.agent.skills.join(',') + '] cap=' + ev.agent.capacity + ' delay=' + ev.agent.delay + ' cost=' + ev.agent.cost;
+  if (t === 'offline') return 'offline ' + ev.id;
+  if (t === 'discover') return 'discover skill=' + ev.skill + (ev.target ? ' target=' + ev.target : '');
+  if (t === 'request') return 'request ' + ev.task.id + ' skill=' + ev.task.skill + ' deadline=' + ev.task.deadline + (ev.task.deps && ev.task.deps.length ? ' deps=' + ev.task.deps.join(',') : '') + (ev.task.target ? ' target=' + ev.task.target : '');
+  if (t === 'done') return 'done ' + ev.id + ' by ' + ev.agent;
+  if (t === 'cancel') return 'cancel ' + ev.id;
+  if (t === 'tick') return 'tick ' + (ev.id || '');
+  return JSON.stringify(ev);
+}
+
+function render() {
+  if (!state) return;
+  document.getElementById('now').textContent = state.now;
+  document.getElementById('mode').value = state.mode;
+  const nodeList = document.getElementById('nodeList');
+  nodeList.innerHTML = '';
+  state.nodes.forEach(n => {
+    const div = document.createElement('div');
+    div.className = 'node';
+    const pct = Math.round(100 * n.busy / Math.max(1, n.capacity));
+    div.innerHTML = `<div class="top"><b>${n.id}</b><span>${n.busy}/${n.capacity}</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div>${n.skills.map(s => `<span class="tag">${s}</span>`).join('')} delay ${n.delay}s · cost ${n.cost}</div>
+      <div><button data-offline="${n.id}">下线</button> <button data-rename="${n.id}">改能力</button></div>`;
+    nodeList.appendChild(div);
+  });
+  nodeList.querySelectorAll('[data-offline]').forEach(b => b.addEventListener('click', () => doEvent({type:'offline', id:b.dataset.offline})));
+  nodeList.querySelectorAll('[data-rename]').forEach(b => b.addEventListener('click', () => {
+    const n = state.nodes.find(x => x.id === b.dataset.rename);
+    const skills = prompt('新的能力列表（逗号分隔）', n.skills.join(','));
+    if (skills === null) return;
+    const cap = prompt('容量', n.capacity); const delay = prompt('时延', n.delay); const cost = prompt('费用', n.cost);
+    if (cap === null || delay === null || cost === null) return;
+    doEvent({type:'register', agent:{id:n.id, skills:skills.split(',').map(s=>s.trim()).filter(Boolean), capacity:Number(cap), delay:Number(delay), cost:Number(cost)}});
+  }));
+  const waiting = state.snapshot.waiting;
+  document.getElementById('waiting').innerHTML = waiting.length ? waiting.map(id => `<li>${id}</li>`).join('') : '<li>（空）</li>';
+  const active = state.snapshot.active;
+  const activeIds = Object.keys(active);
+  document.getElementById('active').innerHTML = activeIds.length ? activeIds.map(id => {
+    const t = state.tasks.find(x => x.id === id);
+    const finish = state.scheduled[id] ? state.scheduled[id][0] : '?';
+    return `<li>${id} → <b>${active[id]}</b>（预计完成 ${finish}s，截止 ${t ? t.deadline : '?'}s）<button data-cancel="${id}">取消</button></li>`;
+  }).join('') : '<li>（空）</li>';
+  document.querySelectorAll('[data-cancel]').forEach(b => b.addEventListener('click', () => doEvent({type:'cancel', id:b.dataset.cancel})));
+  const ended = state.log.flatMap(row => row.actions.filter(a => a[0] === 'result' || a[0] === 'expire' || a[0] === 'reject' || a[0] === 'cancelled').map(a => ({time:row.time, op:a[0], id:a[1]})));
+  document.getElementById('results').innerHTML = ended.length ? ended.slice(-12).reverse().map(r => `<li>${r.time}s ${r.id}：<span class="action">${r.op}</span></li>`).join('') : '<li>（无）</li>';
+  document.getElementById('counters').innerHTML = Object.entries(state.counters).map(([k,v]) => `<span>${k}: ${v}</span>`).join('');
+  // topology svg
+  const W = 900, nodeX = 640;
+  const palette = ['#4b5bd6','#dd8452','#55a868','#c44e52','#8172b3','#ccb974','#64b5cd'];
+  let svg = `<svg viewBox="0 0 ${W} 300" xmlns="http://www.w3.org/2000/svg" font-size="12">`;
+  svg += `<rect x="360" y="120" width="140" height="60" rx="10" fill="#1f2a44"/><text x="430" y="155" text-anchor="middle" fill="#fff">AgentSwitch</text>`;
+  svg += `<text x="430" y="110" text-anchor="middle" fill="#556">等待 ${waiting.length} · 活动 ${activeIds.length}</text>`;
+  state.nodes.forEach((n, i) => {
+    const y = 14 + i * 46;
+    const pct = n.busy / Math.max(1, n.capacity);
+    svg += `<rect x="${nodeX}" y="${y}" width="200" height="36" rx="6" fill="${pct > 0 ? '#eef1fb' : '#f7f8fb'}" stroke="#99a"/><text x="${nodeX+8}" y="${y+15}">${n.id} · ${n.skills.join(',')}</text><text x="${nodeX+8}" y="${y+30}" fill="#556">负载 ${n.busy}/${n.capacity} · ${n.delay}s · 费用${n.cost}</text>`;
+  });
+  activeIds.forEach((tid, i) => {
+    const node = active[tid]; const idx = state.nodes.findIndex(n => n.id === node);
+    if (idx < 0) return;
+    const y1 = 150, y2 = 14 + idx * 46 + 18; const color = palette[i % palette.length];
+    const ty = 170 + (i % 4) * 28;
+    svg += `<line x1="100" y1="${ty}" x2="360" y2="150" stroke="${color}" stroke-width="2" stroke-dasharray="6 4"/><line x1="500" y1="150" x2="${nodeX}" y2="${y2}" stroke="${color}" stroke-width="2" stroke-dasharray="6 4"/>`;
+    svg += `<rect x="8" y="${ty-16}" width="92" height="22" rx="5" fill="${color}"/><text x="54" y="${ty}" text-anchor="middle" fill="#fff">${tid}</text>`;
+  });
+  waiting.forEach((tid, i) => {
+    svg += `<rect x="8" y="${14 + i * 28}" width="92" height="22" rx="5" fill="#e3e7f2" stroke="#99a"/><text x="54" y="${14 + i * 28 + 16}" text-anchor="middle">${tid}</text>`;
+  });
+  svg += '</svg>';
+  document.getElementById('topo').innerHTML = svg;
+  const log = document.getElementById('log');
+  log.innerHTML = state.log.slice().reverse().map(row => `<div class="row">[${row.time}s] ${eventText(row.event)} → <span class="action">${JSON.stringify(row.actions)}</span></div>`).join('');
+}
+
+document.getElementById('mode').addEventListener('change', e => { if (state) state.mode = e.target.value; msg('策略切换将在下一次事件生效'); });
+document.getElementById('reset').addEventListener('click', async () => { try { msg(''); sync((await api('/api/reset', {})).state); } catch (e) { msg(String(e)); } });
+document.getElementById('discover').addEventListener('click', () => doEvent({type:'discover', skill:'math', target:null}));
+document.getElementById('nodeForm').addEventListener('submit', e => {
+  e.preventDefault();
+  doEvent({type:'register', agent:{id:nId.value, skills:nSkills.value.split(',').map(s=>s.trim()).filter(Boolean),
+    capacity:Number(nCap.value), delay:Number(nDelay.value), cost:Number(nCost.value)}});
+});
+document.getElementById('reqForm').addEventListener('submit', e => {
+  e.preventDefault();
+  nextTask += 1;
+  let id = 'T' + nextTask; while (state.tasks.some(t => t.id === id)) { nextTask += 1; id = 'T' + nextTask; }
+  doEvent({type:'request', task:{id, skill:tSkill.value, deadline: state.now + Number(tAllowed.value),
+    deps: tDeps.value.split(',').map(s=>s.trim()).filter(Boolean), target: tTarget.value.trim() || null}});
+});
+document.querySelectorAll('[data-advance]').forEach(b => b.addEventListener('click', async () => {
+  try { msg(''); const res = await api('/api/advance', {ms: Number(b.dataset.advance)}); sync(res.state); } catch (e) { msg(String(e)); }
+}));
+api('/api/state').then(sync).catch(e => msg(String(e)));
+</script>
+</body>
+</html>

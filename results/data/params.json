@@ -1,0 +1,48 @@
+{
+  "exp1": {
+    "nodes": 20,
+    "skills": 5,
+    "requests": 300,
+    "seeds": [
+      42,
+      1
+    ]
+  },
+  "exp2": {
+    "requests": 300,
+    "seeds": [
+      42,
+      1
+    ],
+    "node_counts": [
+      10,
+      20,
+      30,
+      40,
+      60
+    ]
+  },
+  "exp3": {
+    "nodes": 20,
+    "requests": 300,
+    "seeds": [
+      42,
+      1
+    ],
+    "fail_time": 10.0,
+    "arrival_rate": 4.0,
+    "failure_fractions": [
+      0,
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ]
+  },
+  "exp4": {
+    "scenario_group": 8,
+    "seed": 42,
+    "requests": 600,
+    "nodes": 40
+  }
+}

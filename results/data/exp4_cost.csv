@@ -1,0 +1,5 @@
+strategy,seed,group,requests,nodes,on_time_rate,total_cost,cost_per_success,P
+random,42,8,600,40,93.5,3328.0,5.932,0.76
+round_robin,42,8,600,40,90.67,3234.0,5.945,0.7449
+least_load,42,8,600,40,93.5,3078.0,5.487,0.7739
+custom,42,8,600,40,98.5,2816.0,4.765,0.8827

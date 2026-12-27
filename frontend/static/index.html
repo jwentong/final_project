@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>AgentSwitch 操作台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>AgentSwitch 操作台</h1>
+    <span class="sub">应用层任务交换机 · 实时状态来自同一个 Switch 实例</span>
+  </div>
+  <div class="clock">
+    <span class="label">仿真时钟</span>
+    <strong id="clock">0.0 s</strong>
+    <span class="pending">待处理事件 <b id="pending">0</b></span>
+  </div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<main>
+  <aside class="panel controls">
+    <h2>发起请求</h2>
+    <label>能力<input id="req-skill" value="math" placeholder="math"></label>
+    <label>允许时长（秒）<input id="req-duration" type="number" min="1" step="1" value="20"></label>
+    <label>指定节点
+      <select id="req-target"><option value="">不限（按能力选路）</option></select>
+    </label>
+    <label>前驱编号（逗号分隔）<input id="req-deps" placeholder="留空表示无依赖"></label>
+    <button class="primary" id="btn-request">发送请求</button>
+
+    <h2>节点管理</h2>
+    <label>节点 ID<input id="node-id" value="C" placeholder="A"></label>
+    <label>能力（逗号分隔）<input id="node-skills" value="math"></label>
+    <div class="row">
+      <label>容量<input id="node-capacity" type="number" min="1" value="2"></label>
+      <label>耗时<input id="node-delay" type="number" min="1" value="3"></label>
+      <label>费用<input id="node-cost" type="number" min="1" value="3"></label>
+    </div>
+    <button id="btn-register">注册 / 上线</button>
+    <div id="node-list" class="node-list"></div>
+
+    <h2>时钟控制</h2>
+    <div class="row">
+      <button id="btn-next">下一事件</button>
+      <button id="btn-advance">快进 5 秒</button>
+    </div>
+    <div class="row">
+      <button id="btn-auto">自动运行</button>
+      <button class="ghost" id="btn-reset">重置</button>
+    </div>
+  </aside>
+
+  <section class="panel topo-panel">
+    <h2>拓扑与动态路径</h2>
+    <svg id="topo" viewBox="0 0 760 360" preserveAspectRatio="xMidYMin meet"></svg>
+    <p class="hint">实线＝空闲链路，流动虚线＝正在执行的任务；节点框内为「占用/容量」与费用。</p>
+  </section>
+
+  <aside class="panel side">
+    <h2>活动会话 <span id="active-count" class="badge">0</span></h2>
+    <ul id="active-list" class="list"></ul>
+    <h2>等待队列 <span id="queue-count" class="badge">0</span></h2>
+    <ul id="queue-list" class="list"></ul>
+  </aside>
+</main>
+
+<section class="panel logs">
+  <h2>事件与动作日志</h2>
+  <table>
+    <thead><tr><th>时间</th><th>事件</th><th>交换动作</th></tr></thead>
+    <tbody id="log-body"></tbody>
+  </table>
+</section>
+
+<script src="/app.js"></script>
+</body>
+</html>

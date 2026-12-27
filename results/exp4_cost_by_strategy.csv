@@ -1,0 +1,5 @@
+﻿mode,scenario,rate_pct,cost,cost_no_fault,retry_overhead_per_success,failed_wasted_cost_total,latency_norm,fairness,P
+random,H8_seed42_size600,93.5,5.932,5.917,0.015,138,0.3871,0.7606,0.76
+round_robin,H8_seed42_size600,90.67,5.945,5.854,0.091,208,0.3769,0.7683,0.7449
+least_load,H8_seed42_size600,93.5,5.487,5.443,0.043,128,0.3316,0.6881,0.7739
+custom,H8_seed42_size600,98.67,4.336,4.285,0.051,0,0.2524,0.8978,0.8965

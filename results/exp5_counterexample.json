@@ -1,0 +1,30 @@
+{
+  "random": {
+    "rate_pct": 100.0,
+    "latency_norm": 0.4649,
+    "cost": 7.0,
+    "fairness": 0.5,
+    "P": 0.7231
+  },
+  "round_robin": {
+    "rate_pct": 50.0,
+    "latency_norm": 0.6295,
+    "cost": 14.5,
+    "fairness": 0.8288,
+    "P": 0.3824
+  },
+  "least_load": {
+    "rate_pct": 100.0,
+    "latency_norm": 0.4649,
+    "cost": 7.0,
+    "fairness": 0.5,
+    "P": 0.7231
+  },
+  "custom": {
+    "rate_pct": 75.0,
+    "latency_norm": 0.6196,
+    "cost": 7.333,
+    "fairness": 0.98,
+    "P": 0.5872
+  }
+}

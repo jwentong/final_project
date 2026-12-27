@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgentSwitch 实时交换与调度操作台</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --navy: #1e3a5f;
+    --slate: #334155;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --ok: #047857;
+    --warn: #b45309;
+    --err: #b91c1c;
+    --accent: #2563eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+    background: var(--bg);
+    color: #0f172a;
+    padding: 14px 18px;
+  }
+  .topbar {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 8px;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .brand h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.3px; }
+  .brand p { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .clock-badge {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  select, input, button {
+    font-family: inherit;
+    font-size: 12.5px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+  }
+  button {
+    cursor: pointer;
+    background: #fff;
+    color: var(--navy);
+    font-weight: 600;
+    transition: background 0.15s;
+  }
+  button:hover { background: #e2e8f0; }
+  button.primary { background: #2563eb; color: #fff; border-color: #1d4ed8; }
+  button.primary:hover { background: #1d4ed8; }
+  button.danger { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+  button.success { background: #d1fae5; color: #047857; border-color: #6ee7b7; }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 9px 12px;
+  }
+  .kpi .lbl { font-size: 11.5px; color: var(--muted); }
+  .kpi .val { font-size: 19px; font-weight: 700; color: var(--navy); font-family: Consolas, monospace; margin-top: 2px; }
+  .kpi .sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 12px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 10px;
+  }
+  .topo-wrap { width: 100%; overflow: hidden; }
+  svg.topo { width: 100%; height: auto; display: block; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; }
+  .nodes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .node-box {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px 10px;
+    background: #fff;
+    font-size: 12px;
+  }
+  .node-box.offline { background: #f8fafc; border-style: dashed; opacity: 0.72; }
+  .node-hdr { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--navy); }
+  .pill {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+  .pill.on { background: #d1fae5; color: #047857; }
+  .pill.off { background: #fee2e2; color: #b91c1c; }
+  .pill.sk { background: #e0e7ff; color: #1e40af; }
+  .bar-bg { height: 7px; background: #e2e8f0; border-radius: 4px; overflow: hidden; margin: 5px 0; }
+  .bar-fg { height: 100%; background: #2563eb; transition: width 0.2s; }
+  .bar-fg.full { background: #dc2626; }
+  .node-meta { color: var(--muted); font-size: 11px; font-family: Consolas, monospace; margin-bottom: 5px; }
+  .node-acts { display: flex; gap: 5px; }
+  .node-acts button { font-size: 11px; padding: 2px 7px; }
+  .form-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .form-row input { width: 82px; }
+  .form-row input.wide { width: 120px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 5px 6px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  th { background: #f8fafc; color: var(--slate); font-weight: 700; }
+  .st-active { color: #1d4ed8; font-weight: 700; }
+  .st-waiting { color: #b45309; font-weight: 700; }
+  .st-completed { color: #047857; font-weight: 700; }
+  .st-expired, .st-rejected, .st-cancelled { color: #b91c1c; font-weight: 700; }
+  .log-list { max-height: 235px; overflow-y: auto; font-family: Consolas, "Microsoft YaHei", monospace; font-size: 11.5px; }
+  .log-item { padding: 4px 6px; border-bottom: 1px dashed #e2e8f0; line-height: 1.45; }
+  .log-t { color: var(--navy); font-weight: 700; }
+  .log-act { color: #047857; font-weight: 600; }
+  .snap-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-family: Consolas, monospace;
+    font-size: 11.5px;
+    color: #1e293b;
+    margin-bottom: 8px;
+    word-break: break-all;
+  }
+  @keyframes dashMove { to { stroke-dashoffset: -18; } }
+  .flow-anim { stroke-dasharray: 6 3; animation: dashMove 0.8s linear infinite; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <h1>AgentSwitch 实时交换与调度操作台</h1>
+      <p>实时驱动 student.py 真实 Switch 实例 · 展示能力选路、并发负载、队列排队、故障改路与性能指标</p>
+    </div>
+    <div class="controls">
+      <span class="clock-badge" id="clockBadge">T = 0 s</span>
+      <select id="modeSel" onchange="setMode(this.value)">
+        <option value="custom">策略: custom (DUM-Sched)</option>
+        <option value="least_load">策略: least_load</option>
+        <option value="round_robin">策略: round_robin</option>
+        <option value="random">策略: random</option>
+        <option value="static">策略: static</option>
+      </select>
+      <button onclick="loadPreset('hetero')">预设: 异构选路</button>
+      <button onclick="loadPreset('fault')">预设: 故障改路</button>
+      <button onclick="loadPreset('dag')">预设: 并行汇合</button>
+      <button class="primary" onclick="stepSim(1, false)">+1s 步进</button>
+      <button class="primary" onclick="stepSim(1, true)">跳至下一事件</button>
+      <button class="danger" onclick="resetSim()">重置</button>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpiStrip"></div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div class="card-title">
+          <span>网络拓扑与动态转发路径</span>
+          <span id="nextEvLabel" style="font-size:12px;color:#475569;font-weight:500;"></span>
+        </div>
+        <div class="topo-wrap">
+          <svg id="topoSvg" class="topo" viewBox="0 0 760 320"></svg>
+        </div>
+        <div class="nodes-grid" id="nodesGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Switch.snapshot() 实时状态与任务表</span></div>
+        <div class="snap-box" id="snapBox"></div>
+        <table>
+          <thead>
+            <tr><th>任务</th><th>能力</th><th>依赖</th><th>到达/截止</th><th>执行节点</th><th>状态</th><th>操作</th></tr>
+          </thead>
+          <tbody id="tasksBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title"><span>在线发起任务请求（request）</span></div>
+        <div class="form-row">
+          <input id="tSkill" value="math" placeholder="能力 skill">
+          <input id="tAllow" type="number" value="12" min="1" placeholder="允许时长">
+          <input id="tDeps" class="wide" value="" placeholder="前驱(如 T1,T2)">
+          <input id="tTarget" value="" placeholder="指定节点">
+          <button class="primary" onclick="submitTask()">发送请求</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>注册 / 动态扩容服务节点（register）</span></div>
+        <div class="form-row">
+          <input id="nId" value="A4" placeholder="节点ID">
+          <input id="nSkills" value="math" placeholder="能力">
+          <input id="nCap" type="number" value="2" min="1" placeholder="容量">
+          <input id="nDelay" type="number" value="3" min="1" placeholder="时延">
+          <input id="nCost" type="number" value="3" min="1" placeholder="成本">
+          <button class="success" onclick="registerNode()">注册 / 更新</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>事件与交换机动作日志（step → actions）</span></div>
+        <div class="log-list" id="logList"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+async function api(url, body) {
+  const opts = body ? { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) } : {};
+  const r = await fetch(url, opts);
+  const d = await r.json();
+  if (!r.ok) { alert(d.error || '操作失败'); return; }
+  render(d);
+}
+
+function setMode(m) { api('/api/mode', { mode: m }); }
+function loadPreset(name) { api('/api/preset', { name }); }
+function resetSim() { api('/api/reset', {}); }
+function stepSim(delta, to_next) { api('/api/step', { delta, to_next }); }
+function toggleNode(id) { api('/api/node/toggle', { id }); }
+function cancelTask(id) { api('/api/task/cancel', { id }); }
+function bumpCap(nd) {
+  api('/api/node/register', { id: nd.id, skills: nd.skills.join(','), capacity: nd.capacity + 1, delay: nd.delay, cost: nd.cost });
+}
+function submitTask() {
+  api('/api/task/submit', {
+    skill: document.getElementById('tSkill').value,
+    allow: parseInt(document.getElementById('tAllow').value || '12', 10),
+    deps: document.getElementById('tDeps').value,
+    target: document.getElementById('tTarget').value,
+  });
+}
+function registerNode() {
+  api('/api/node/register', {
+    id: document.getElementById('nId').value,
+    skills: document.getElementById('nSkills').value,
+    capacity: parseInt(document.getElementById('nCap').value || '1', 10),
+    delay: parseInt(document.getElementById('nDelay').value || '3', 10),
+    cost: parseInt(document.getElementById('nCost').value || '3', 10),
+  });
+}
+
+function renderTopo(state) {
+  const svg = document.getElementById('topoSvg');
+  const nodes = state.nodes;
+  const snap = state.snapshot;
+  const h = Math.max(290, 56 + nodes.length * 46);
+  svg.setAttribute('viewBox', `0 0 760 ${h}`);
+  const midY = h / 2;
+
+  let html = `
+    <defs>
+      <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#2563eb"/></marker>
+      <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#047857"/></marker>
+      <marker id="arr-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#94a3b8"/></marker>
+    </defs>
+    <!-- Requester & Queue Box -->
+    <rect x="20" y="${midY - 64}" width="165" height="128" rx="8" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.6"/>
+    <rect x="20" y="${midY - 64}" width="165" height="28" rx="8" fill="#1e3a5f"/>
+    <text x="102" y="${midY - 45}" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">请求方 & 等待队列</text>
+    <text x="32" y="${midY - 18}" fill="#334155" font-size="11.5">排队任务: ${snap.waiting.length} 个</text>
+    <text x="32" y="${midY + 2}" fill="#b45309" font-size="11.5" font-family="Consolas">${snap.waiting.slice(0,5).join(', ') || '(空)'}</text>
+    <text x="32" y="${midY + 26}" fill="#047857" font-size="11.5">已交付: ${state.metrics.completed} / ${state.metrics.submitted}</text>
+    <text x="32" y="${midY + 46}" fill="#64748b" font-size="11">超时:${state.metrics.expired} 拒绝:${state.metrics.rejected}</text>
+
+    <!-- Arrow Requester -> Switch -->
+    <line x1="185" y1="${midY}" x2="255" y2="${midY}" stroke="#2563eb" stroke-width="2" class="${snap.waiting.length ? 'flow-anim' : ''}" marker-end="url(#arr-b)"/>
+
+    <!-- AgentSwitch Core -->
+    <rect x="258" y="${midY - 60}" width="174" height="120" rx="10" fill="#edf4fc" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="345" y="${midY - 32}" text-anchor="middle" fill="#1e3a5f" font-size="14" font-weight="700">AgentSwitch</text>
+    <text x="345" y="${midY - 12}" text-anchor="middle" fill="#2563eb" font-size="11.5" font-family="Consolas">mode = ${state.mode}</text>
+    <text x="345" y="${midY + 12}" text-anchor="middle" fill="#334155" font-size="11.5">在线节点: ${snap.online.length} / ${nodes.length}</text>
+    <text x="345" y="${midY + 32}" text-anchor="middle" fill="#047857" font-size="11.5">活动会话: ${Object.keys(snap.active).length} 条</text>
+  `;
+
+  const stepY = (h - 40) / Math.max(1, nodes.length);
+  nodes.forEach((nd, i) => {
+    const ny = 24 + stepY * i + stepY / 2;
+    const isBusy = nd.online && nd.active_tasks.length > 0;
+    const stroke = !nd.online ? '#cbd5e1' : (isBusy ? '#2563eb' : '#94a3b8');
+    const sw = isBusy ? 2.2 : 1.3;
+    const cls = isBusy ? 'flow-anim' : '';
+    const mk = isBusy ? 'url(#arr-b)' : 'url(#arr-s)';
+    html += `<path d="M 432 ${midY} C 475 ${midY}, 475 ${ny}, 526 ${ny}" fill="none" stroke="${stroke}" stroke-width="${sw}" ${!nd.online ? 'stroke-dasharray="4 4"' : ''} class="${cls}" marker-end="${mk}"/>`;
+    if (isBusy) {
+      html += `<rect x="462" y="${ny - 15}" width="54" height="16" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="0.9"/><text x="489" y="${ny - 3}" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-family="Consolas" font-weight="700">${nd.active_tasks.join(',')}</text>`;
+    }
+    const boxFill = !nd.online ? '#f1f5f9' : (isBusy ? '#eff6ff' : '#ffffff');
+    const boxStroke = !nd.online ? '#94a3b8' : (isBusy ? '#2563eb' : '#334155');
+    html += `
+      <rect x="528" y="${ny - 19}" width="212" height="38" rx="6" fill="${boxFill}" stroke="${boxStroke}" stroke-width="1.5" ${!nd.online ? 'stroke-dasharray="4 3"' : ''}/>
+      <text x="540" y="${ny - 3}" fill="#0f172a" font-size="12" font-weight="700" font-family="Consolas">${nd.id} [${nd.skills.join(',')}]</text>
+      <text x="540" y="${ny + 12}" fill="#475569" font-size="10.5" font-family="Consolas">load:${nd.busy}/${nd.capacity} d:${nd.delay}s c:${nd.cost}</text>
+      <text x="730" y="${ny + 4}" text-anchor="end" fill="${nd.online ? '#047857' : '#b91c1c'}" font-size="11" font-weight="700">${nd.online ? '在线' : '离线'}</text>
+    `;
+  });
+  svg.innerHTML = html;
+}
+
+function render(state) {
+  document.getElementById('clockBadge').textContent = `T = ${state.now} s`;
+  document.getElementById('modeSel').value = state.mode;
+  const m = state.metrics;
+  document.getElementById('kpiStrip').innerHTML = `
+    <div class="kpi"><div class="lbl">按时完成率 R</div><div class="val">${(m.rate*100).toFixed(1)}%</div><div class="sub">${m.completed} / ${m.submitted} 成功</div></div>
+    <div class="kpi"><div class="lbl">归一化时延 L</div><div class="val">${m.latency.toFixed(3)}</div><div class="sub">越小响应越快</div></div>
+    <div class="kpi"><div class="lbl">单位成功成本 C</div><div class="val">${m.cost === null ? '—' : m.cost.toFixed(2)}</div><div class="sub">总费用 ${m.total_cost}</div></div>
+    <div class="kpi"><div class="lbl">Jain 公平指数 J</div><div class="val">${m.fairness.toFixed(3)}</div><div class="sub">同能力池均衡度</div></div>
+    <div class="kpi"><div class="lbl">综合性能分 P</div><div class="val" style="color:#047857">${m.P.toFixed(4)}</div><div class="sub">SCORING.md 公式</div></div>
+    <div class="kpi"><div class="lbl">队列 / 活动会话</div><div class="val">${state.snapshot.waiting.length} / ${Object.keys(state.snapshot.active).length}</div><div class="sub">在线节点 ${state.snapshot.online.length}</div></div>
+  `;
+
+  const ne = state.next_event;
+  document.getElementById('nextEvLabel').textContent = ne ? `下一计划事件：t=${ne.time}s (${ne.type} ${ne.id || ''})` : '当前无待触发定时事件';
+
+  renderTopo(state);
+
+  document.getElementById('nodesGrid').innerHTML = state.nodes.map(nd => {
+    const pct = nd.capacity ? Math.min(100, Math.round(nd.busy / nd.capacity * 100)) : 0;
+    return `
+      <div class="node-box ${nd.online ? '' : 'offline'}">
+        <div class="node-hdr">
+          <span>${nd.id} <span class="pill sk">${nd.skills.join(',')}</span></span>
+          <span class="pill ${nd.online ? 'on' : 'off'}">${nd.online ? '在线' : '离线'}</span>
+        </div>
+        <div class="bar-bg"><div class="bar-fg ${pct>=100?'full':''}" style="width:${pct}%"></div></div>
+        <div class="node-meta">并发 ${nd.busy}/${nd.capacity} · 时延 ${nd.delay}s · 费用 ${nd.cost}</div>
+        <div class="node-acts">
+          <button class="${nd.online ? 'danger' : 'success'}" onclick="toggleNode('${nd.id}')">${nd.online ? '下线' : '恢复上线'}</button>
+          <button onclick='bumpCap(${JSON.stringify(nd)})'>容量 +1</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  document.getElementById('snapBox').textContent = 'snapshot() = ' + JSON.stringify(state.snapshot);
+
+  const stCn = { active: '执行中', waiting: '排队中', completed: '已交付', expired: '已超时', rejected: '已拒绝', cancelled: '已取消' };
+  document.getElementById('tasksBody').innerHTML = state.tasks.map(t => `
+    <tr>
+      <td><b>${t.id}</b></td>
+      <td>${t.skill}${t.target ? '@' + t.target : ''}</td>
+      <td>${t.deps.length ? t.deps.join(',') : '—'}</td>
+      <td style="font-family:Consolas">${t.submit} / ${t.deadline}</td>
+      <td style="font-family:Consolas">${t.node || '—'}</td>
+      <td class="st-${t.status}">${stCn[t.status] || t.status}</td>
+      <td>${(t.status==='active'||t.status==='waiting') ? `<button class="danger" style="padding:1px 6px;font-size:11px" onclick="cancelTask('${t.id}')">取消</button>` : '—'}</td>
+    </tr>
+  `).join('');
+
+  document.getElementById('logList').innerHTML = state.logs.map(l => `
+    <div class="log-item">
+      <span class="log-t">[t=${l.time}s · ${l.mode}]</span>
+      ${l.event.type}(${l.event.id || (l.event.task && l.event.task.id) || (l.event.agent && l.event.agent.id) || ''})
+      → <span class="log-act">${JSON.stringify(l.actions)}</span>
+      ${l.note ? `<span style="color:#b45309">（${l.note}）</span>` : ''}
+    </div>
+  `).join('');
+}
+
+api('/api/state');
+</script>
+</body>
+</html>

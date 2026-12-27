@@ -1,0 +1,6 @@
+[PASS] 01 test_01_reregister_capacity_and_recovery_dispatch
+[PASS] 02 test_02_custom_tight_deadline_feasibility_and_zero_waste
+[PASS] 03 test_03_same_timestamp_expire_cancel_and_stale_done
+[PASS] 04 test_04_dag_parallel_join_and_parent_failure_isolation
+[PASS] 05 test_05_cascading_offline_and_multi_stale_receipts
+自拟测试通过 5/5

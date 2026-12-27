@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentSwitch 操作台</title>
+  <style>
+    :root { --ink:#17212b; --paper:#f4f1ea; --panel:#fffdf8; --line:#d8d1c3; --accent:#007a78; --warn:#a63d40; }
+    * { box-sizing:border-box; } body { margin:0; background:var(--paper); color:var(--ink); font-family:"Segoe UI",sans-serif; }
+    header { height:64px; display:flex; align-items:center; padding:0 24px; border-bottom:1px solid var(--line); background:var(--panel); }
+    h1 { font-size:20px; margin:0; } main { display:grid; grid-template-columns:320px 1fr; min-height:calc(100vh - 64px); }
+    aside { padding:20px; border-right:1px solid var(--line); } section { padding:20px; }
+    label { display:block; margin:12px 0 6px; font-size:13px; } input, select, button { width:100%; height:38px; border:1px solid var(--line); background:white; color:var(--ink); padding:0 10px; }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; } button { cursor:pointer; margin-top:10px; background:var(--accent); color:white; border:0; font-weight:700; }
+    button.danger { background:var(--warn); } .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+    .panel { border:1px solid var(--line); background:var(--panel); min-height:140px; padding:14px; } h2 { font-size:14px; margin:0 0 12px; } pre { white-space:pre-wrap; margin:0; font-size:13px; }
+    #log { max-height:220px; overflow:auto; } @media(max-width:760px) { main{grid-template-columns:1fr} aside{border-right:0;border-bottom:1px solid var(--line)} }
+  </style>
+</head>
+<body>
+<header><h1>AgentSwitch 交换操作台</h1></header>
+<main>
+  <aside>
+    <h2>节点与任务</h2>
+    <label>节点 ID</label><input id="agentId" value="A">
+    <label>能力（逗号分隔）</label><input id="skills" value="math">
+    <div class="row"><div><label>容量</label><input id="capacity" type="number" value="2"></div><div><label>耗时</label><input id="delay" type="number" value="2"></div></div>
+    <label>单位成本</label><input id="cost" type="number" value="2">
+    <button onclick="registerAgent()">注册 / 更新节点</button>
+    <button class="danger" onclick="offlineAgent()">节点下线</button>
+    <label>任务 ID</label><input id="taskId" value="T1">
+    <label>技能</label><input id="taskSkill" value="math">
+    <div class="row"><div><label>截止时间</label><input id="deadline" type="number" value="20"></div><div><label>指定节点</label><input id="target" placeholder="可选"></div></div>
+    <label>策略</label><select id="mode"><option>custom</option><option>static</option><option>random</option><option>round_robin</option><option>least_load</option></select>
+    <button onclick="requestTask()">发起请求</button>
+  </aside>
+  <section><div class="grid"><div class="panel"><h2>在线节点与负载</h2><pre id="snapshot">加载中...</pre></div><div class="panel"><h2>动作日志</h2><pre id="log"></pre></div></div></section>
+</main>
+<script>
+let time = 0;
+async function event(e){time += 1; e.time=time; e.mode=document.querySelector('#mode').value; const r=await fetch('/api/event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(e)}); const data=await r.json(); document.querySelector('#snapshot').textContent=JSON.stringify(data.snapshot,null,2); document.querySelector('#log').textContent=JSON.stringify(e,null,2)+'\n'+JSON.stringify(data.actions,null,2)+'\n'+document.querySelector('#log').textContent;}
+async function registerAgent(){await event({type:'register',agent:{id:document.querySelector('#agentId').value,skills:document.querySelector('#skills').value.split(',').map(x=>x.trim()).filter(Boolean),capacity:Number(document.querySelector('#capacity').value),delay:Number(document.querySelector('#delay').value),cost:Number(document.querySelector('#cost').value)}})}
+async function offlineAgent(){await event({type:'offline',id:document.querySelector('#agentId').value})}
+async function requestTask(){await event({type:'request',task:{id:document.querySelector('#taskId').value,skill:document.querySelector('#taskSkill').value,deadline:Number(document.querySelector('#deadline').value)+time,deps:[],target:document.querySelector('#target').value||null}})}
+fetch('/api/snapshot').then(r=>r.json()).then(d=>document.querySelector('#snapshot').textContent=JSON.stringify(d,null,2));
+</script>
+</body>
+</html>

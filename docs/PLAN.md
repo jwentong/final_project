@@ -11,8 +11,8 @@
 |终端操作台|student.py|frontend/console.py|`python frontend/console.py --demo`|完成|
 |6 个自拟测试（TDD）|接口|student_tests/test_switch.py|`python -m unittest student_tests.test_switch -v`|完成（先 6 失败后 6 通过）|
 |四组对照实验与四张图|custom|results/experiment.py|`python results/experiment.py`|完成|
-|Word 报告|全部实验|report/REPORT.docx|打开检查|完成|
-|提交 PR|全部|仓库|PR 标题：现代交换期末-姚智烁-2024280127|待提交|
+|Word 报告|全部实验|report/REPORT.docx|打开检查|完成（14 页）|
+|提交 PR|全部|仓库|PR #33：https://github.com/jwentong/final_project/pull/33|完成|
 
 关键节点：
 - 第 1 阶段：注册、查询、单次派发（公开用例 01–13）；

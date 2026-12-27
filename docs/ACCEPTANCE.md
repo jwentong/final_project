@@ -10,6 +10,9 @@
 |截止时刻超时|tick 在 deadline 返回 `[['expire','z']]`，释放占用|通过|test_deadline_expire|5e03aa9|
 |操作台|能注册/上下线/请求/取消/查询/推进时间/显示拓扑与路径|`--demo` 输出 t=1 在线 1 节点、T1 改派 B，t=3 交付 T1|`python frontend/console.py --demo`|5e03aa9|
 |四组对照实验|生成 CSV、参数 JSON 与四张图|已生成；exp4：random 561/600（5.932）、round_robin 544/600（5.945）、least_load 561/600（5.487）、custom 591/600（4.765）|`python results/experiment.py`，数据 results/data/，图 results/figures/|5e03aa9|
+|低负载反例|验证 custom 不一定优于基线|20 节点、λ=0.15、种子 686：custom P=0.867 < round_robin 0.898（J 0.190 低于 0.678）|`python results/counterexample.py`，results/data/counterexample.csv|8f17564|
+|Word 报告|按模板填写姓名、学号，正文含原理、架构、算法、实验与 AI 协作|report/REPORT.docx 已完成（14 页，封面+承诺书+正文+参考文献+附录）|`python report/build_report.py`（由 REPORT_template.docx 重建）|5e03aa9、8f17564|
+|PR 提交|开放 PR，标题“现代交换期末-姚智烁-2024280127”，目标 main|PR #33 已创建，分支 my-switch|https://github.com/jwentong/final_project/pull/33|5e03aa9、8f17564|
 
 ## 两次先失败后通过的过程
 

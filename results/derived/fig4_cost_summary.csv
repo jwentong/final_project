@@ -1,0 +1,5 @@
+﻿group,seed,mode,success,attempts,final_attempt_cost,retry_overhead,failed_task_overhead,unit_success_cost
+8,42,random,561,587,5.648841,0.037433,0.245989,5.932264
+8,42,round_robin,544,578,5.525735,0.036765,0.382353,5.944853
+8,42,least_load,561,583,5.224599,0.033868,0.228164,5.486631
+8,42,custom,593,597,4.166948,0.03204,0.0,4.198988

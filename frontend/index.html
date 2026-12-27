@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f16">
+  <title>AgentSwitch · 任务交换操作台</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44" role="img">
+          <rect x="2" y="2" width="40" height="40" rx="12"></rect>
+          <path d="M12 17h18m0 0-5-5m5 5-5 5M32 27H14m0 0 5-5m-5 5 5 5"></path>
+        </svg>
+      </div>
+      <div>
+        <div class="eyebrow">MODERN SWITCHING <span>/</span> FINAL PROJECT</div>
+        <h1>AgentSwitch <span>任务交换操作台</span></h1>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <div class="clock-box">
+        <span class="signal-dot" id="runDot"></span>
+        <div>
+          <span class="clock-label" id="runLabel">仿真时钟</span>
+          <div class="clock-readout"><strong id="clock">0.0</strong><small>s</small></div>
+        </div>
+      </div>
+      <label class="mode-select">
+        <span>选路策略</span>
+        <select id="modeSelect" aria-label="选路策略">
+          <option value="custom">custom · 自主策略</option>
+          <option value="static">static · 最小 ID</option>
+          <option value="random">random · 固定种子</option>
+          <option value="round_robin">round_robin · 轮询</option>
+          <option value="least_load">least_load · 最小负载</option>
+        </select>
+      </label>
+      <div class="transport" aria-label="时钟控制">
+        <button id="playBtn" class="icon-btn primary-ghost" type="button" title="暂停或继续">暂停</button>
+        <button id="stepBtn" class="icon-btn" type="button" title="推进到下一个事件">单步</button>
+        <button id="resetBtn" class="icon-btn" type="button" title="按当前策略清空并重置">重置</button>
+      </div>
+      <div class="speed-group" aria-label="仿真速度">
+        <button type="button" data-speed="0.5">0.5×</button>
+        <button type="button" data-speed="1" class="active">1×</button>
+        <button type="button" data-speed="2">2×</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="metrics" aria-label="运行指标">
+      <article class="metric metric-tasks">
+        <div class="metric-label">已收请求 <span>REQUESTS</span></div>
+        <div class="metric-value"><strong id="mTotal">0</strong><small>项</small></div>
+        <div class="metric-foot" id="mTotalFoot">等待提交第一项任务</div>
+      </article>
+      <article class="metric metric-rate">
+        <div class="metric-label">按时完成率 <span>DELIVERY</span></div>
+        <div class="metric-value"><strong id="mRate">0.0</strong><small>%</small></div>
+        <div class="metric-foot" id="mRateFoot">0 项在截止前交付</div>
+      </article>
+      <article class="metric metric-active">
+        <div class="metric-label">活动会话 <span>ACTIVE</span></div>
+        <div class="metric-value"><strong id="mActive">0</strong><small>个</small></div>
+        <div class="metric-foot" id="mActiveFoot">占用 0 个并发位</div>
+      </article>
+      <article class="metric metric-waiting">
+        <div class="metric-label">等待队列 <span>QUEUED</span></div>
+        <div class="metric-value"><strong id="mWaiting">0</strong><small>项</small></div>
+        <div class="metric-foot">先到先服务 · 前驱未就绪则跳过</div>
+      </article>
+      <article class="metric metric-cost">
+        <div class="metric-label">累计派发费用 <span>CHARGED</span></div>
+        <div class="metric-value"><strong id="mCost">0</strong><small>单位</small></div>
+        <div class="metric-foot" id="mCostFoot">0 次派发 · 重试同样计费</div>
+      </article>
+    </section>
+
+    <div class="dashboard">
+      <div class="primary-column">
+        <section class="panel topology-panel">
+          <div class="panel-head">
+            <div>
+              <div class="section-kicker"><span>01</span> LIVE TOPOLOGY</div>
+              <h2>实时交换拓扑</h2>
+            </div>
+            <div class="legend">
+              <span><i class="legend-dot cyan"></i>空闲 / 在线</span>
+              <span><i class="legend-line amber"></i>当前派发</span>
+              <span><i class="legend-line red"></i>已离线</span>
+            </div>
+          </div>
+          <div class="topology" id="topology" aria-live="off">
+            <svg id="links" aria-hidden="true"></svg>
+            <div id="nodeLayer"></div>
+            <div class="switch-hub" id="switchHub">
+              <span class="hub-orbit orbit-one"></span>
+              <span class="hub-orbit orbit-two"></span>
+              <div class="hub-core">
+                <span class="hub-kicker">SWITCH CORE</span>
+                <strong>AgentSwitch</strong>
+                <span class="hub-mode" id="hubMode">custom</span>
+                <div class="hub-counts"><span><b id="hubActive">0</b> 活动</span><span><b id="hubWaiting">0</b> 等待</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="route-strip">
+            <span class="route-title"><i></i>最近派发</span>
+            <div id="latestRoute" class="latest-route">尚无派发，提交一项任务开始交换。</div>
+            <span class="route-hint">点击节点卡片可切换上下线</span>
+          </div>
+        </section>
+
+        <div class="lower-grid">
+          <section class="panel queue-panel">
+            <div class="panel-head compact">
+              <div>
+                <div class="section-kicker"><span>02</span> WAITING QUEUE</div>
+                <h2>等待队列 <b class="count-badge" id="queueCount">0</b></h2>
+              </div>
+              <span class="micro-label">按入队顺序展示</span>
+            </div>
+            <div id="queueList" class="queue-list"></div>
+          </section>
+          <section class="panel results-panel">
+            <div class="panel-head compact">
+              <div>
+                <div class="section-kicker"><span>03</span> DELIVERY LEDGER</div>
+                <h2>交付结果 <b class="count-badge" id="resultCount">0</b></h2>
+              </div>
+              <span class="micro-label">只记终态</span>
+            </div>
+            <div class="table-wrap">
+              <table class="result-table">
+                <thead><tr><th>任务</th><th>能力</th><th>结果</th><th>执行节点</th><th>到达→终态</th></tr></thead>
+                <tbody id="resultBody"></tbody>
+              </table>
+              <div id="resultEmpty" class="empty-note">还没有终态记录。任务成功、超时、撤销或被拒绝后会出现在这里。</div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <aside class="side-column">
+        <section class="panel dispatch-panel">
+          <div class="panel-head compact">
+            <div>
+              <div class="section-kicker"><span>→</span> DISPATCH</div>
+              <h2>发起任务请求</h2>
+            </div>
+            <span class="micro-label">只声明要做什么</span>
+          </div>
+          <form id="requestForm" autocomplete="off">
+            <div class="form-grid two">
+              <label class="field">
+                <span>任务编号</span>
+                <input id="taskId" name="taskId" type="text" maxlength="32" placeholder="T1" spellcheck="false" required>
+              </label>
+              <label class="field">
+                <span>所需能力</span>
+                <input id="skill" name="skill" type="text" list="skillOptions" value="math" maxlength="32" required>
+                <datalist id="skillOptions"><option value="math"><option value="code"><option value="log"></datalist>
+              </label>
+            </div>
+            <div class="form-grid three">
+              <label class="field">
+                <span>允许时长 <i>秒</i></span>
+                <input id="allowed" name="allowed" type="number" min="0.5" max="3600" step="0.5" value="12" required>
+              </label>
+              <label class="field">
+                <span>指定节点 <i>可选</i></span>
+                <select id="target" name="target"><option value="">任意匹配</option></select>
+              </label>
+              <label class="field">
+                <span>前驱任务 <i>可选，逗号分隔</i></span>
+                <input id="deps" name="deps" type="text" placeholder="T1, T2" spellcheck="false">
+              </label>
+            </div>
+            <div class="deadline-preview">
+              <span>请求到达即计时</span>
+              <span>绝对截止时刻 <b id="deadlinePreview">12.0 s</b></span>
+            </div>
+            <button class="dispatch-btn" id="dispatchBtn" type="submit">
+              <span>提交任务</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5"></path></svg>
+            </button>
+            <div class="form-message" id="formMessage" role="status">请求方只提交能力与期限，目标由交换机选择。</div>
+          </form>
+          <div class="presets">
+            <span>快速填入</span>
+            <button type="button" data-skill="math" data-allowed="6" data-target="" data-deps="">紧急数学 <small>6s</small></button>
+            <button type="button" data-skill="math" data-allowed="30" data-target="" data-deps="">弹性数学 <small>30s</small></button>
+            <button type="button" data-skill="code" data-allowed="12" data-target="" data-deps="">代码生成 <small>12s</small></button>
+            <button type="button" data-skill="log" data-allowed="10" data-target="" data-deps="">日志分析 <small>10s</small></button>
+          </div>
+        </section>
+
+        <section class="panel log-panel">
+          <div class="panel-head compact">
+            <div>
+              <div class="section-kicker"><span>04</span> EVENT STREAM</div>
+              <h2>交换事件日志</h2>
+            </div>
+            <span class="log-live"><i></i>实时</span>
+          </div>
+          <div class="log-column-head"><span>时刻</span><span>输入事件与真实动作</span></div>
+          <div id="eventLog" class="event-log" aria-live="polite"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>AgentSwitch Console <b>·</b> 同一 Switch 实例提供状态与动作</span>
+    <span>Python 标准库 <b>·</b> 本地回环运行 <b>·</b> 仿真时间单位：秒</span>
+  </footer>
+
+  <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+</body>
+</html>

@@ -1,0 +1,3554 @@
+{
+  "experiment": "fig2_nodes",
+  "purpose": "节点数与成功任务平均服务时延，同时报告按时完成率。",
+  "generated_at": "2026-12-25T14:12:08+08:00",
+  "code": {
+    "student_sha256": "eecc742938cb5812e1331446d8c850d707e4753013ec2cd0928b200be04a6f11",
+    "simulator_sha256": "29a24e015bb5ce5a5922323a17d737c891205116b1126e2737cc234f5beb18ac",
+    "experiments_sha256": "d46bf0148a6db625717f818b07eccb1bd7aef928177ae306cd2efe6fcbd67d6a"
+  },
+  "adapter": "进程内 reset→新建 Switch，其他事件直接调用 Switch.step；与 worker.py 语义一致。",
+  "parameters": {
+    "node_counts": [
+      8,
+      16,
+      24,
+      32,
+      40
+    ],
+    "requests_per_run": 300,
+    "arrival_rate_rps": 8.0,
+    "profile": [
+      {
+        "delay": 1,
+        "capacity": 1,
+        "cost": 9
+      },
+      {
+        "delay": 4,
+        "capacity": 2,
+        "cost": 2
+      }
+    ],
+    "allowed_window_uniform_seconds": [
+      12,
+      36
+    ],
+    "seeds": [
+      2026,
+      2027,
+      2028,
+      2029,
+      2030
+    ],
+    "modes": [
+      "random",
+      "round_robin",
+      "least_load",
+      "custom"
+    ],
+    "controlled_variables": "每次增加一整组相同构成的快/慢节点对，保持各能力节点比例与业务序列不变。"
+  },
+  "runs": [
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 8
+      },
+      "mode": "random",
+      "events_sha256": "c36178a8e6e2439f511f043274cf00dbe4944e20a4ba72055167bf65aa41f3d3",
+      "metrics": {
+        "rate": 0.9333333333333333,
+        "latency": 0.4280035371509772,
+        "cost": 6.817857142857143,
+        "fairness": 0.9989785082767921,
+        "blocked": 0.0,
+        "throughput": 4.687074173348028,
+        "utilization": 0.8097543436616459
+      },
+      "quality_p": 0.7657057663786022,
+      "observed": {
+        "submitted": 300,
+        "success": 280,
+        "avg_delay_success_seconds": 8.558092354527151,
+        "p95_delay_success_seconds": 16.53834251521668,
+        "attempts": 293,
+        "total_cost": 1909.0,
+        "successful_final_attempt_cost": 1869.0,
+        "retry_cost": 0,
+        "failed_task_cost": 40.0,
+        "per_success": {
+          "final_attempt_cost": 6.675,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.14285714285714285,
+          "total_cost": 6.817857142857143
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 8
+      },
+      "mode": "round_robin",
+      "events_sha256": "c36178a8e6e2439f511f043274cf00dbe4944e20a4ba72055167bf65aa41f3d3",
+      "metrics": {
+        "rate": 0.94,
+        "latency": 0.43283379422632245,
+        "cost": 6.787234042553192,
+        "fairness": 0.9989631824363482,
+        "blocked": 0.0,
+        "throughput": 4.677856552212406,
+        "utilization": 0.8050675843018844
+      },
+      "quality_p": 0.7694415984114586,
+      "observed": {
+        "submitted": 300,
+        "success": 282,
+        "avg_delay_success_seconds": 8.734260861636036,
+        "p95_delay_success_seconds": 16.44102286584411,
+        "attempts": 292,
+        "total_cost": 1914.0,
+        "successful_final_attempt_cost": 1873.0,
+        "retry_cost": 0,
+        "failed_task_cost": 41.0,
+        "per_success": {
+          "final_attempt_cost": 6.641843971631205,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.1453900709219858,
+          "total_cost": 6.787234042553192
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 8
+      },
+      "mode": "least_load",
+      "events_sha256": "c36178a8e6e2439f511f043274cf00dbe4944e20a4ba72055167bf65aa41f3d3",
+      "metrics": {
+        "rate": 0.9333333333333333,
+        "latency": 0.42716347548482625,
+        "cost": 6.817857142857143,
+        "fairness": 0.9988885966790046,
+        "blocked": 0.0,
+        "throughput": 4.644680264608063,
+        "utilization": 0.8050811784310048
+      },
+      "quality_p": 0.7659031941714498,
+      "observed": {
+        "submitted": 300,
+        "success": 280,
+        "avg_delay_success_seconds": 8.55778388330305,
+        "p95_delay_success_seconds": 16.461381419380775,
+        "attempts": 293,
+        "total_cost": 1909.0,
+        "successful_final_attempt_cost": 1869.0,
+        "retry_cost": 0,
+        "failed_task_cost": 40.0,
+        "per_success": {
+          "final_attempt_cost": 6.675,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.14285714285714285,
+          "total_cost": 6.817857142857143
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 8
+      },
+      "mode": "custom",
+      "events_sha256": "c36178a8e6e2439f511f043274cf00dbe4944e20a4ba72055167bf65aa41f3d3",
+      "metrics": {
+        "rate": 0.9533333333333334,
+        "latency": 0.42913423472821405,
+        "cost": 6.601398601398602,
+        "fairness": 0.9989069064883102,
+        "blocked": 0.0,
+        "throughput": 4.730007155278662,
+        "utilization": 0.7993601835843892
+      },
+      "quality_p": 0.7824245357254358,
+      "observed": {
+        "submitted": 300,
+        "success": 286,
+        "avg_delay_success_seconds": 8.734411121344671,
+        "p95_delay_success_seconds": 16.386339622074242,
+        "attempts": 286,
+        "total_cost": 1888.0,
+        "successful_final_attempt_cost": 1888.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.601398601398602,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.601398601398602
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 8
+      },
+      "mode": "random",
+      "events_sha256": "33efd8a747b432bf9daad487af5f4c62d35c55d645ab9d920068576efb8563f2",
+      "metrics": {
+        "rate": 0.95,
+        "latency": 0.39642403587594116,
+        "cost": 6.796491228070176,
+        "fairness": 0.9995747497425151,
+        "blocked": 0.0,
+        "throughput": 4.983781298209546,
+        "utilization": 0.8416764796901934
+      },
+      "quality_p": 0.7851557986514603,
+      "observed": {
+        "submitted": 300,
+        "success": 285,
+        "avg_delay_success_seconds": 8.365940304009744,
+        "p95_delay_success_seconds": 18.345217742839214,
+        "attempts": 293,
+        "total_cost": 1937.0,
+        "successful_final_attempt_cost": 1900.0,
+        "retry_cost": 0,
+        "failed_task_cost": 37.0,
+        "per_success": {
+          "final_attempt_cost": 6.666666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.12982456140350876,
+          "total_cost": 6.796491228070176
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 8
+      },
+      "mode": "round_robin",
+      "events_sha256": "33efd8a747b432bf9daad487af5f4c62d35c55d645ab9d920068576efb8563f2",
+      "metrics": {
+        "rate": 0.95,
+        "latency": 0.3973658790995269,
+        "cost": 6.771929824561403,
+        "fairness": 0.9995470218131433,
+        "blocked": 0.0,
+        "throughput": 4.983781298209546,
+        "utilization": 0.846048217671079
+      },
+      "quality_p": 0.7853219601081026,
+      "observed": {
+        "submitted": 300,
+        "success": 285,
+        "avg_delay_success_seconds": 8.38150037088562,
+        "p95_delay_success_seconds": 18.345217742839214,
+        "attempts": 293,
+        "total_cost": 1930.0,
+        "successful_final_attempt_cost": 1893.0,
+        "retry_cost": 0,
+        "failed_task_cost": 37.0,
+        "per_success": {
+          "final_attempt_cost": 6.6421052631578945,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.12982456140350876,
+          "total_cost": 6.771929824561403
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 8
+      },
+      "mode": "least_load",
+      "events_sha256": "33efd8a747b432bf9daad487af5f4c62d35c55d645ab9d920068576efb8563f2",
+      "metrics": {
+        "rate": 0.95,
+        "latency": 0.39642403587594116,
+        "cost": 6.796491228070176,
+        "fairness": 0.9995747497425151,
+        "blocked": 0.0,
+        "throughput": 4.983781298209546,
+        "utilization": 0.8416764796901934
+      },
+      "quality_p": 0.7851557986514603,
+      "observed": {
+        "submitted": 300,
+        "success": 285,
+        "avg_delay_success_seconds": 8.365940304009744,
+        "p95_delay_success_seconds": 18.345217742839214,
+        "attempts": 293,
+        "total_cost": 1937.0,
+        "successful_final_attempt_cost": 1900.0,
+        "retry_cost": 0,
+        "failed_task_cost": 37.0,
+        "per_success": {
+          "final_attempt_cost": 6.666666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.12982456140350876,
+          "total_cost": 6.796491228070176
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 8
+      },
+      "mode": "custom",
+      "events_sha256": "33efd8a747b432bf9daad487af5f4c62d35c55d645ab9d920068576efb8563f2",
+      "metrics": {
+        "rate": 0.9566666666666667,
+        "latency": 0.3972395626204512,
+        "cost": 6.634146341463414,
+        "fairness": 0.9995797839606473,
+        "blocked": 0.0,
+        "throughput": 5.0411409877490785,
+        "utilization": 0.8460451483504551
+      },
+      "quality_p": 0.7921592201079459,
+      "observed": {
+        "submitted": 300,
+        "success": 287,
+        "avg_delay_success_seconds": 8.430406061319056,
+        "p95_delay_success_seconds": 18.345217742839214,
+        "attempts": 287,
+        "total_cost": 1904.0,
+        "successful_final_attempt_cost": 1904.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.634146341463414,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.634146341463414
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 8
+      },
+      "mode": "random",
+      "events_sha256": "68b5bfc1795fcaf492a14de1170046a2455059a6362deb500fa36f017c85b2b2",
+      "metrics": {
+        "rate": 0.9733333333333334,
+        "latency": 0.38073693772834644,
+        "cost": 6.780821917808219,
+        "fairness": 0.9999459970969946,
+        "blocked": 0.0,
+        "throughput": 5.370908334001324,
+        "utilization": 0.900514026607345
+      },
+      "quality_p": 0.804974884511078,
+      "observed": {
+        "submitted": 300,
+        "success": 292,
+        "avg_delay_success_seconds": 8.160637332304454,
+        "p95_delay_success_seconds": 14.606757734544399,
+        "attempts": 297,
+        "total_cost": 1980.0,
+        "successful_final_attempt_cost": 1949.0,
+        "retry_cost": 0,
+        "failed_task_cost": 31.0,
+        "per_success": {
+          "final_attempt_cost": 6.674657534246576,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.10616438356164383,
+          "total_cost": 6.780821917808219
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 8
+      },
+      "mode": "round_robin",
+      "events_sha256": "68b5bfc1795fcaf492a14de1170046a2455059a6362deb500fa36f017c85b2b2",
+      "metrics": {
+        "rate": 0.9766666666666667,
+        "latency": 0.38439647946777805,
+        "cost": 6.733788395904437,
+        "fairness": 0.9999161681465804,
+        "blocked": 0.0,
+        "throughput": 5.38930185569311,
+        "utilization": 0.9069370442305131
+      },
+      "quality_p": 0.8070870275551763,
+      "observed": {
+        "submitted": 300,
+        "success": 293,
+        "avg_delay_success_seconds": 8.247821815832191,
+        "p95_delay_success_seconds": 14.55192979801803,
+        "attempts": 297,
+        "total_cost": 1973.0,
+        "successful_final_attempt_cost": 1951.0,
+        "retry_cost": 0,
+        "failed_task_cost": 22.0,
+        "per_success": {
+          "final_attempt_cost": 6.658703071672355,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.07508532423208192,
+          "total_cost": 6.733788395904437
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 8
+      },
+      "mode": "least_load",
+      "events_sha256": "68b5bfc1795fcaf492a14de1170046a2455059a6362deb500fa36f017c85b2b2",
+      "metrics": {
+        "rate": 0.9733333333333334,
+        "latency": 0.3796351116311318,
+        "cost": 6.780821917808219,
+        "fairness": 0.9999196359727391,
+        "blocked": 0.0,
+        "throughput": 5.370908334001324,
+        "utilization": 0.9006056996241307
+      },
+      "quality_p": 0.8052464923112403,
+      "observed": {
+        "submitted": 300,
+        "success": 292,
+        "avg_delay_success_seconds": 8.126552124507178,
+        "p95_delay_success_seconds": 14.55192979801803,
+        "attempts": 297,
+        "total_cost": 1980.0,
+        "successful_final_attempt_cost": 1956.0,
+        "retry_cost": 0,
+        "failed_task_cost": 24.0,
+        "per_success": {
+          "final_attempt_cost": 6.698630136986301,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0821917808219178,
+          "total_cost": 6.780821917808219
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 8
+      },
+      "mode": "custom",
+      "events_sha256": "68b5bfc1795fcaf492a14de1170046a2455059a6362deb500fa36f017c85b2b2",
+      "metrics": {
+        "rate": 0.98,
+        "latency": 0.37949287764404704,
+        "cost": 6.666666666666667,
+        "fairness": 0.9999499900020005,
+        "blocked": 0.0,
+        "throughput": 5.407695377384895,
+        "utilization": 0.9012825628974827
+      },
+      "quality_p": 0.8117194291192822,
+      "observed": {
+        "submitted": 300,
+        "success": 294,
+        "avg_delay_success_seconds": 8.157484738545786,
+        "p95_delay_success_seconds": 14.44821229257925,
+        "attempts": 294,
+        "total_cost": 1960.0,
+        "successful_final_attempt_cost": 1960.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.666666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.666666666666667
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 8
+      },
+      "mode": "random",
+      "events_sha256": "7aba36dc2a1877c2019b854fe68bb584ee8e749c6625ce51ede7106d1c580a59",
+      "metrics": {
+        "rate": 0.9666666666666667,
+        "latency": 0.3814233096540149,
+        "cost": 6.775862068965517,
+        "fairness": 0.9995823169887363,
+        "blocked": 0.0,
+        "throughput": 5.37027338621214,
+        "utilization": 0.9229951546300057
+      },
+      "quality_p": 0.8003808943853168,
+      "observed": {
+        "submitted": 300,
+        "success": 290,
+        "avg_delay_success_seconds": 8.022996839507814,
+        "p95_delay_success_seconds": 13.799699015187327,
+        "attempts": 300,
+        "total_cost": 1965.0,
+        "successful_final_attempt_cost": 1945.0,
+        "retry_cost": 0,
+        "failed_task_cost": 20.0,
+        "per_success": {
+          "final_attempt_cost": 6.706896551724138,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.06896551724137931,
+          "total_cost": 6.775862068965517
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 8
+      },
+      "mode": "round_robin",
+      "events_sha256": "7aba36dc2a1877c2019b854fe68bb584ee8e749c6625ce51ede7106d1c580a59",
+      "metrics": {
+        "rate": 0.9766666666666667,
+        "latency": 0.3883593169298573,
+        "cost": 6.7542662116040955,
+        "fairness": 0.9997261556942199,
+        "blocked": 0.0,
+        "throughput": 5.366513357817707,
+        "utilization": 0.9154470121311834
+      },
+      "quality_p": 0.8057166922937677,
+      "observed": {
+        "submitted": 300,
+        "success": 293,
+        "avg_delay_success_seconds": 8.253496291411038,
+        "p95_delay_success_seconds": 14.39421038477694,
+        "attempts": 300,
+        "total_cost": 1979.0,
+        "successful_final_attempt_cost": 1951.0,
+        "retry_cost": 0,
+        "failed_task_cost": 28.0,
+        "per_success": {
+          "final_attempt_cost": 6.658703071672355,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.09556313993174062,
+          "total_cost": 6.7542662116040955
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 8
+      },
+      "mode": "least_load",
+      "events_sha256": "7aba36dc2a1877c2019b854fe68bb584ee8e749c6625ce51ede7106d1c580a59",
+      "metrics": {
+        "rate": 0.98,
+        "latency": 0.38454518301570334,
+        "cost": 6.755102040816326,
+        "fairness": 0.9998937144284153,
+        "blocked": 0.0,
+        "throughput": 5.455602413789833,
+        "utilization": 0.9268975006644394
+      },
+      "quality_p": 0.8089085032277763,
+      "observed": {
+        "submitted": 300,
+        "success": 294,
+        "avg_delay_success_seconds": 8.182342073768151,
+        "p95_delay_success_seconds": 14.350410638978467,
+        "attempts": 300,
+        "total_cost": 1986.0,
+        "successful_final_attempt_cost": 1960.0,
+        "retry_cost": 0,
+        "failed_task_cost": 26.0,
+        "per_success": {
+          "final_attempt_cost": 6.666666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.08843537414965986,
+          "total_cost": 6.755102040816326
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 8
+      },
+      "mode": "custom",
+      "events_sha256": "7aba36dc2a1877c2019b854fe68bb584ee8e749c6625ce51ede7106d1c580a59",
+      "metrics": {
+        "rate": 0.99,
+        "latency": 0.3871441417776854,
+        "cost": 6.619528619528619,
+        "fairness": 0.999551571301936,
+        "blocked": 0.0,
+        "throughput": 5.535612435283954,
+        "utilization": 0.931921285401339
+      },
+      "quality_p": 0.8172933545826242,
+      "observed": {
+        "submitted": 300,
+        "success": 297,
+        "avg_delay_success_seconds": 8.30444205192318,
+        "p95_delay_success_seconds": 14.224979510669975,
+        "attempts": 297,
+        "total_cost": 1966.0,
+        "successful_final_attempt_cost": 1966.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.619528619528619,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.619528619528619
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 8
+      },
+      "mode": "random",
+      "events_sha256": "e7c0faf6fdfb5e2da896e788d2d8f794f307c0d6fca7e3fd5c809920d0d5b31e",
+      "metrics": {
+        "rate": 0.98,
+        "latency": 0.3452539878808877,
+        "cost": 6.724489795918367,
+        "fairness": 0.9996947440100785,
+        "blocked": 0.0,
+        "throughput": 5.376839838515161,
+        "utilization": 0.9169863327418591
+      },
+      "quality_p": 0.8192304012642064,
+      "observed": {
+        "submitted": 300,
+        "success": 294,
+        "avg_delay_success_seconds": 7.243406285245522,
+        "p95_delay_success_seconds": 14.242726879436244,
+        "attempts": 299,
+        "total_cost": 1977.0,
+        "successful_final_attempt_cost": 1960.0,
+        "retry_cost": 0,
+        "failed_task_cost": 17.0,
+        "per_success": {
+          "final_attempt_cost": 6.666666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.05782312925170068,
+          "total_cost": 6.724489795918367
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 8
+      },
+      "mode": "round_robin",
+      "events_sha256": "e7c0faf6fdfb5e2da896e788d2d8f794f307c0d6fca7e3fd5c809920d0d5b31e",
+      "metrics": {
+        "rate": 0.98,
+        "latency": 0.34293525535252284,
+        "cost": 6.700680272108843,
+        "fairness": 0.9991681904850328,
+        "blocked": 0.0,
+        "throughput": 5.376839838515161,
+        "utilization": 0.9225183252914052
+      },
+      "quality_p": 0.8201469558484483,
+      "observed": {
+        "submitted": 300,
+        "success": 294,
+        "avg_delay_success_seconds": 7.203369483596555,
+        "p95_delay_success_seconds": 14.242726879436244,
+        "attempts": 299,
+        "total_cost": 1970.0,
+        "successful_final_attempt_cost": 1953.0,
+        "retry_cost": 0,
+        "failed_task_cost": 17.0,
+        "per_success": {
+          "final_attempt_cost": 6.642857142857143,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.05782312925170068,
+          "total_cost": 6.700680272108843
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 8
+      },
+      "mode": "least_load",
+      "events_sha256": "e7c0faf6fdfb5e2da896e788d2d8f794f307c0d6fca7e3fd5c809920d0d5b31e",
+      "metrics": {
+        "rate": 0.98,
+        "latency": 0.3433064121043365,
+        "cost": 6.724489795918367,
+        "fairness": 0.9996704478947129,
+        "blocked": 0.0,
+        "throughput": 5.376839838515161,
+        "utilization": 0.9178806120542151
+      },
+      "quality_p": 0.8197137236793856,
+      "observed": {
+        "submitted": 300,
+        "success": 294,
+        "avg_delay_success_seconds": 7.194325617301414,
+        "p95_delay_success_seconds": 14.242726879436244,
+        "attempts": 299,
+        "total_cost": 1977.0,
+        "successful_final_attempt_cost": 1960.0,
+        "retry_cost": 0,
+        "failed_task_cost": 17.0,
+        "per_success": {
+          "final_attempt_cost": 6.666666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.05782312925170068,
+          "total_cost": 6.724489795918367
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 8
+      },
+      "mode": "custom",
+      "events_sha256": "e7c0faf6fdfb5e2da896e788d2d8f794f307c0d6fca7e3fd5c809920d0d5b31e",
+      "metrics": {
+        "rate": 0.9933333333333333,
+        "latency": 0.34301953328941864,
+        "cost": 6.580536912751678,
+        "fairness": 0.9990268945064964,
+        "blocked": 0.0,
+        "throughput": 5.320015581818083,
+        "utilization": 0.9030339648108436
+      },
+      "quality_p": 0.8311936136752445,
+      "observed": {
+        "submitted": 300,
+        "success": 298,
+        "avg_delay_success_seconds": 7.317501550273834,
+        "p95_delay_success_seconds": 14.094590225824945,
+        "attempts": 298,
+        "total_cost": 1961.0,
+        "successful_final_attempt_cost": 1961.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.580536912751678,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.580536912751678
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 16
+      },
+      "mode": "random",
+      "events_sha256": "7f3c94dd859d893406a0dc8ab7bd0a0899061345c8e100eb70f5a0aa509b2518",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11770736062077408,
+        "cost": 6.153333333333333,
+        "fairness": 0.9638931171618665,
+        "blocked": 0.0,
+        "throughput": 7.231103912143267,
+        "utilization": 0.668877111873252
+      },
+      "quality_p": 0.8951679616552729,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.430912810104241,
+        "p95_delay_success_seconds": 4.502450466913304,
+        "attempts": 300,
+        "total_cost": 1846.0,
+        "successful_final_attempt_cost": 1846.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.153333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.153333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 16
+      },
+      "mode": "round_robin",
+      "events_sha256": "7f3c94dd859d893406a0dc8ab7bd0a0899061345c8e100eb70f5a0aa509b2518",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11408766008695466,
+        "cost": 6.223333333333334,
+        "fairness": 0.9705165055714204,
+        "blocked": 0.0,
+        "throughput": 7.257386273860623,
+        "utilization": 0.6622364974897818
+      },
+      "quality_p": 0.8956040343008517,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.3613337841810957,
+        "p95_delay_success_seconds": 4.419056911043967,
+        "attempts": 300,
+        "total_cost": 1867.0,
+        "successful_final_attempt_cost": 1867.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.223333333333334,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.223333333333334
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 16
+      },
+      "mode": "least_load",
+      "events_sha256": "7f3c94dd859d893406a0dc8ab7bd0a0899061345c8e100eb70f5a0aa509b2518",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.10573875454126778,
+        "cost": 6.62,
+        "fairness": 0.9782205811409616,
+        "blocked": 0.0,
+        "throughput": 7.214862578362572,
+        "utilization": 0.6072509336788499
+      },
+      "quality_p": 0.8911443199859783,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.159071650461341,
+        "p95_delay_success_seconds": 4.221156164901203,
+        "attempts": 300,
+        "total_cost": 1986.0,
+        "successful_final_attempt_cost": 1986.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.62,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.62
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 16
+      },
+      "mode": "custom",
+      "events_sha256": "7f3c94dd859d893406a0dc8ab7bd0a0899061345c8e100eb70f5a0aa509b2518",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.10813104237508393,
+        "cost": 6.456666666666667,
+        "fairness": 0.9823705151128175,
+        "blocked": 0.0,
+        "throughput": 7.214862578362572,
+        "utilization": 0.6282942828657406
+      },
+      "quality_p": 0.8942257593680406,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.2506028032960907,
+        "p95_delay_success_seconds": 4.112241620063777,
+        "attempts": 300,
+        "total_cost": 1937.0,
+        "successful_final_attempt_cost": 1937.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.456666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.456666666666667
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 16
+      },
+      "mode": "random",
+      "events_sha256": "abcde277b1e255b74b09dfdc90b6cbd8dea84c3101ade26aa378c962795a135b",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11339191825977196,
+        "cost": 6.2,
+        "fairness": 0.9695684946866593,
+        "blocked": 0.0,
+        "throughput": 7.405643465304616,
+        "utilization": 0.6788506509862565
+      },
+      "quality_p": 0.896119552702572,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.419068753975018,
+        "p95_delay_success_seconds": 4.503093890079121,
+        "attempts": 300,
+        "total_cost": 1860.0,
+        "successful_final_attempt_cost": 1860.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.2,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.2
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 16
+      },
+      "mode": "round_robin",
+      "events_sha256": "abcde277b1e255b74b09dfdc90b6cbd8dea84c3101ade26aa378c962795a135b",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11240763792538624,
+        "cost": 6.153333333333333,
+        "fairness": 0.971177450487599,
+        "blocked": 0.0,
+        "throughput": 7.420005283637705,
+        "utilization": 0.6863504887364877
+      },
+      "quality_p": 0.8975855423279797,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.435093707094584,
+        "p95_delay_success_seconds": 4.527560201938929,
+        "attempts": 300,
+        "total_cost": 1846.0,
+        "successful_final_attempt_cost": 1846.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.153333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.153333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 16
+      },
+      "mode": "least_load",
+      "events_sha256": "abcde277b1e255b74b09dfdc90b6cbd8dea84c3101ade26aa378c962795a135b",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.10401028245133659,
+        "cost": 6.596666666666667,
+        "fairness": 0.9851741423328877,
+        "blocked": 0.0,
+        "throughput": 7.405643465304616,
+        "utilization": 0.626394009773682
+      },
+      "quality_p": 0.8930469211261844,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.216348218638804,
+        "p95_delay_success_seconds": 4.520416845481222,
+        "attempts": 300,
+        "total_cost": 1979.0,
+        "successful_final_attempt_cost": 1979.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.596666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.596666666666667
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 16
+      },
+      "mode": "custom",
+      "events_sha256": "abcde277b1e255b74b09dfdc90b6cbd8dea84c3101ade26aa378c962795a135b",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.10702638654791619,
+        "cost": 6.41,
+        "fairness": 0.9873112491190876,
+        "blocked": 0.0,
+        "throughput": 7.405643465304616,
+        "utilization": 0.6510794879913642
+      },
+      "quality_p": 0.8961450829305722,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.3136247636324145,
+        "p95_delay_success_seconds": 4.520416845481222,
+        "attempts": 300,
+        "total_cost": 1923.0,
+        "successful_final_attempt_cost": 1923.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.41,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.41
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 16
+      },
+      "mode": "random",
+      "events_sha256": "341bb3868dcf4a6e2e7843dfce85aad7f07b4bc6d7cd0c42073071c304bdb4dd",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.10501140069256924,
+        "cost": 6.1066666666666665,
+        "fairness": 0.9685277390968946,
+        "blocked": 0.0,
+        "throughput": 7.188434252782081,
+        "utilization": 0.6709205302596608
+      },
+      "quality_p": 0.900030677503619,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.319423633965538,
+        "p95_delay_success_seconds": 4.1260658175383575,
+        "attempts": 300,
+        "total_cost": 1832.0,
+        "successful_final_attempt_cost": 1832.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.1066666666666665,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.1066666666666665
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 16
+      },
+      "mode": "round_robin",
+      "events_sha256": "341bb3868dcf4a6e2e7843dfce85aad7f07b4bc6d7cd0c42073071c304bdb4dd",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.10661247934456697,
+        "cost": 6.153333333333333,
+        "fairness": 0.9723219394890945,
+        "blocked": 0.0,
+        "throughput": 7.273124208708038,
+        "utilization": 0.6727639893054934
+      },
+      "quality_p": 0.8992060053234089,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.311368986149408,
+        "p95_delay_success_seconds": 4.109400199743018,
+        "attempts": 300,
+        "total_cost": 1846.0,
+        "successful_final_attempt_cost": 1846.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.153333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.153333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 16
+      },
+      "mode": "least_load",
+      "events_sha256": "341bb3868dcf4a6e2e7843dfce85aad7f07b4bc6d7cd0c42073071c304bdb4dd",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.09514699266056065,
+        "cost": 6.69,
+        "fairness": 0.9797934961293229,
+        "blocked": 0.0,
+        "throughput": 7.284373399465935,
+        "utilization": 0.6039959610390505
+      },
+      "quality_p": 0.892763741127203,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.0476874154085234,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 2007.0,
+        "successful_final_attempt_cost": 2007.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.69,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.69
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 16
+      },
+      "mode": "custom",
+      "events_sha256": "341bb3868dcf4a6e2e7843dfce85aad7f07b4bc6d7cd0c42073071c304bdb4dd",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.09700512349126901,
+        "cost": 6.456666666666667,
+        "fairness": 0.9846998175378125,
+        "blocked": 0.0,
+        "throughput": 7.422958905863409,
+        "utilization": 0.6464160047189385
+      },
+      "quality_p": 0.8973566344527436,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.1579693838765386,
+        "p95_delay_success_seconds": 4.010538320701265,
+        "attempts": 300,
+        "total_cost": 1937.0,
+        "successful_final_attempt_cost": 1937.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.456666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.456666666666667
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 16
+      },
+      "mode": "random",
+      "events_sha256": "a04033f7455a1e63d749e1e966725cf88b963273180f60818f697569a3e0e03e",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.10932050811402613,
+        "cost": 6.083333333333333,
+        "fairness": 0.9647329020034713,
+        "blocked": 0.0,
+        "throughput": 7.040303681940336,
+        "utilization": 0.6600284701819064
+      },
+      "quality_p": 0.8988866575870826,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.3542925653439677,
+        "p95_delay_success_seconds": 4.1921198863567195,
+        "attempts": 300,
+        "total_cost": 1825.0,
+        "successful_final_attempt_cost": 1825.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.083333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.083333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 16
+      },
+      "mode": "round_robin",
+      "events_sha256": "a04033f7455a1e63d749e1e966725cf88b963273180f60818f697569a3e0e03e",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11313391799803525,
+        "cost": 6.083333333333333,
+        "fairness": 0.9679940915596108,
+        "blocked": 0.0,
+        "throughput": 6.887222943086909,
+        "utilization": 0.6456771509143979
+      },
+      "quality_p": 0.8984224835495014,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.3726471056582414,
+        "p95_delay_success_seconds": 4.418464526743222,
+        "attempts": 300,
+        "total_cost": 1825.0,
+        "successful_final_attempt_cost": 1825.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.083333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.083333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 16
+      },
+      "mode": "least_load",
+      "events_sha256": "a04033f7455a1e63d749e1e966725cf88b963273180f60818f697569a3e0e03e",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.09342597670899883,
+        "cost": 6.76,
+        "fairness": 0.9780287774058377,
+        "blocked": 0.0,
+        "throughput": 6.92157114495781,
+        "utilization": 0.5652616435048878
+      },
+      "quality_p": 0.8916910176998982,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.022440880079026,
+        "p95_delay_success_seconds": 4.000000000000002,
+        "attempts": 300,
+        "total_cost": 2028.0,
+        "successful_final_attempt_cost": 2028.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.76,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.76
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 16
+      },
+      "mode": "custom",
+      "events_sha256": "a04033f7455a1e63d749e1e966725cf88b963273180f60818f697569a3e0e03e",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.09811847630164569,
+        "cost": 6.503333333333333,
+        "fairness": 0.98442480839307,
+        "blocked": 0.0,
+        "throughput": 7.029040578702622,
+        "utilization": 0.6062547499131011
+      },
+      "quality_p": 0.8961479412404431,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.1435955384466467,
+        "p95_delay_success_seconds": 4.01053497145282,
+        "attempts": 300,
+        "total_cost": 1951.0,
+        "successful_final_attempt_cost": 1951.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.503333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.503333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 16
+      },
+      "mode": "random",
+      "events_sha256": "ab6702b8540a55e1bc6b03e9917719b0badcf0c70b7b6b725cb974958b4d6de8",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.10813733856678558,
+        "cost": 6.176666666666667,
+        "fairness": 0.9737993614291791,
+        "blocked": 0.0,
+        "throughput": 6.8700129549213385,
+        "utilization": 0.6326136929323398
+      },
+      "quality_p": 0.8985552673600523,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.2999550831703908,
+        "p95_delay_success_seconds": 4.0000000000000036,
+        "attempts": 300,
+        "total_cost": 1853.0,
+        "successful_final_attempt_cost": 1853.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.176666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.176666666666667
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 16
+      },
+      "mode": "round_robin",
+      "events_sha256": "ab6702b8540a55e1bc6b03e9917719b0badcf0c70b7b6b725cb974958b4d6de8",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.10686694291347332,
+        "cost": 6.153333333333333,
+        "fairness": 0.972291536114064,
+        "blocked": 0.0,
+        "throughput": 6.873804257831517,
+        "utilization": 0.6358268938494152
+      },
+      "quality_p": 0.8991378289249277,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.3032879215823576,
+        "p95_delay_success_seconds": 4.0000000000000036,
+        "attempts": 300,
+        "total_cost": 1846.0,
+        "successful_final_attempt_cost": 1846.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.153333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.153333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 16
+      },
+      "mode": "least_load",
+      "events_sha256": "ab6702b8540a55e1bc6b03e9917719b0badcf0c70b7b6b725cb974958b4d6de8",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.09554616601684301,
+        "cost": 6.6433333333333335,
+        "fairness": 0.9824499019200873,
+        "blocked": 0.0,
+        "throughput": 6.890409843992934,
+        "utilization": 0.5770718244344082
+      },
+      "quality_p": 0.8939024189468731,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.06800025158518,
+        "p95_delay_success_seconds": 4.000000000000002,
+        "attempts": 300,
+        "total_cost": 1993.0,
+        "successful_final_attempt_cost": 1993.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.6433333333333335,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.6433333333333335
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 16
+      },
+      "mode": "custom",
+      "events_sha256": "ab6702b8540a55e1bc6b03e9917719b0badcf0c70b7b6b725cb974958b4d6de8",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.09948429017297485,
+        "cost": 6.386666666666667,
+        "fairness": 0.9735108034875658,
+        "blocked": 0.0,
+        "throughput": 6.890409843992934,
+        "utilization": 0.6086528695527093
+      },
+      "quality_p": 0.8964165083139204,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.2039216959517276,
+        "p95_delay_success_seconds": 4.063250248115029,
+        "attempts": 300,
+        "total_cost": 1916.0,
+        "successful_final_attempt_cost": 1916.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.386666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.386666666666667
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 24
+      },
+      "mode": "random",
+      "events_sha256": "ca6ed3f2f6379920d0fff1896b58b738b45f6482e66361ae5df85e0f0609a998",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11526066806910705,
+        "cost": 5.733333333333333,
+        "fairness": 0.9025013635532494,
+        "blocked": 0.0,
+        "throughput": 7.201948484846881,
+        "utilization": 0.48012989898979197
+      },
+      "quality_p": 0.8960949212366408,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.410904208786432,
+        "p95_delay_success_seconds": 4.000000000000001,
+        "attempts": 300,
+        "total_cost": 1720.0,
+        "successful_final_attempt_cost": 1720.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.733333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.733333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 24
+      },
+      "mode": "round_robin",
+      "events_sha256": "ca6ed3f2f6379920d0fff1896b58b738b45f6482e66361ae5df85e0f0609a998",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11266520369807892,
+        "cost": 5.8966666666666665,
+        "fairness": 0.9239999353677895,
+        "blocked": 0.0,
+        "throughput": 7.16575860763395,
+        "utilization": 0.4637838209940862
+      },
+      "quality_p": 0.8961035593636899,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.3365902211355767,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1769.0,
+        "successful_final_attempt_cost": 1769.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.8966666666666665,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.8966666666666665
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 24
+      },
+      "mode": "least_load",
+      "events_sha256": "ca6ed3f2f6379920d0fff1896b58b738b45f6482e66361ae5df85e0f0609a998",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.09112775121849495,
+        "cost": 6.923333333333333,
+        "fairness": 0.872083113284697,
+        "blocked": 0.0,
+        "throughput": 7.330237012566151,
+        "utilization": 0.38483744315972285
+      },
+      "quality_p": 0.873581805066752,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 1.8903113294295055,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 2077.0,
+        "successful_final_attempt_cost": 2077.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.923333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.923333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 24
+      },
+      "mode": "custom",
+      "events_sha256": "ca6ed3f2f6379920d0fff1896b58b738b45f6482e66361ae5df85e0f0609a998",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.09778720018242817,
+        "cost": 6.316666666666666,
+        "fairness": 0.9464389342075579,
+        "blocked": 0.0,
+        "throughput": 7.201948484846881,
+        "utilization": 0.43011636784502194
+      },
+      "quality_p": 0.894168116602677,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.151296221990653,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1895.0,
+        "successful_final_attempt_cost": 1895.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.316666666666666,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.316666666666666
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 24
+      },
+      "mode": "random",
+      "events_sha256": "09054d580acd657a644bcfaf73039e0ea04577210276717bf47e0a9570b25a6f",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11058139607704637,
+        "cost": 5.756666666666667,
+        "fairness": 0.9096157685387105,
+        "blocked": 0.0,
+        "throughput": 7.504248839756444,
+        "utilization": 0.4981987424171639
+      },
+      "quality_p": 0.8977663272053783,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.4051691889185296,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1727.0,
+        "successful_final_attempt_cost": 1727.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.756666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.756666666666667
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 24
+      },
+      "mode": "round_robin",
+      "events_sha256": "09054d580acd657a644bcfaf73039e0ea04577210276717bf47e0a9570b25a6f",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11579836210160067,
+        "cost": 5.593333333333334,
+        "fairness": 0.9007011409838264,
+        "blocked": 0.0,
+        "throughput": 7.504248839756444,
+        "utilization": 0.5127903373833569
+      },
+      "quality_p": 0.8991829942097781,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.4787511850363453,
+        "p95_delay_success_seconds": 4.000000000000002,
+        "attempts": 300,
+        "total_cost": 1678.0,
+        "successful_final_attempt_cost": 1678.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.593333333333334,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.593333333333334
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 24
+      },
+      "mode": "least_load",
+      "events_sha256": "09054d580acd657a644bcfaf73039e0ea04577210276717bf47e0a9570b25a6f",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.09090947152675691,
+        "cost": 6.806666666666667,
+        "fairness": 0.8885843040517514,
+        "blocked": 0.0,
+        "throughput": 7.504248839756444,
+        "utilization": 0.40439563192020833
+      },
+      "quality_p": 0.8780921092637817,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 1.9457272649165303,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 2042.0,
+        "successful_final_attempt_cost": 2042.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.806666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.806666666666667
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 24
+      },
+      "mode": "custom",
+      "events_sha256": "09054d580acd657a644bcfaf73039e0ea04577210276717bf47e0a9570b25a6f",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.09676673786355461,
+        "cost": 6.34,
+        "fairness": 0.9485367729311799,
+        "blocked": 0.0,
+        "throughput": 7.569332396451588,
+        "utilization": 0.4499547591224
+      },
+      "quality_p": 0.8942717967734729,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.1471684613048443,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1902.0,
+        "successful_final_attempt_cost": 1902.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.34,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.34
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 24
+      },
+      "mode": "random",
+      "events_sha256": "2aa0ea611fc7a3eb57b175ef91ac4818f29ed877e73d4ba61e6361bb39ff3b50",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.1090365551083202,
+        "cost": 5.756666666666667,
+        "fairness": 0.9186104494636138,
+        "blocked": 0.0,
+        "throughput": 7.157463506142344,
+        "utilization": 0.47517604943556124
+      },
+      "quality_p": 0.8995017395862952,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.3914712030962777,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1727.0,
+        "successful_final_attempt_cost": 1727.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.756666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.756666666666667
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 24
+      },
+      "mode": "round_robin",
+      "events_sha256": "2aa0ea611fc7a3eb57b175ef91ac4818f29ed877e73d4ba61e6361bb39ff3b50",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11181258858162589,
+        "cost": 5.78,
+        "fairness": 0.9167716815261935,
+        "blocked": 0.0,
+        "throughput": 7.332374893841351,
+        "utilization": 0.48475145131506703
+      },
+      "quality_p": 0.8979709095817924,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.382311376275533,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1734.0,
+        "successful_final_attempt_cost": 1734.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.78,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.78
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 24
+      },
+      "mode": "least_load",
+      "events_sha256": "2aa0ea611fc7a3eb57b175ef91ac4818f29ed877e73d4ba61e6361bb39ff3b50",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.08495086993360891,
+        "cost": 7.156666666666666,
+        "fairness": 0.8590017682152855,
+        "blocked": 0.0,
+        "throughput": 7.252697467210209,
+        "utilization": 0.3606202351751743
+      },
+      "quality_p": 0.8693964322388767,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 1.79,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 2147.0,
+        "successful_final_attempt_cost": 2147.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 7.156666666666666,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 7.156666666666666
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 24
+      },
+      "mode": "custom",
+      "events_sha256": "2aa0ea611fc7a3eb57b175ef91ac4818f29ed877e73d4ba61e6361bb39ff3b50",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.09354252706663184,
+        "cost": 6.456666666666667,
+        "fairness": 0.9416853517836942,
+        "blocked": 0.0,
+        "throughput": 7.188434252782081,
+        "utilization": 0.4173285441198485
+      },
+      "quality_p": 0.8917701136957852,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.09,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1937.0,
+        "successful_final_attempt_cost": 1937.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.456666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.456666666666667
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 24
+      },
+      "mode": "random",
+      "events_sha256": "25966590f09aa1e086414312f9d9ec3141e6b9d422d8d0440a04414466667833",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.12117247279259516,
+        "cost": 5.453333333333333,
+        "fairness": 0.8810379841008859,
+        "blocked": 0.0,
+        "throughput": 6.887222943086909,
+        "utilization": 0.4821056060160836
+      },
+      "quality_p": 0.8985618459206516,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.5223477061336874,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1636.0,
+        "successful_final_attempt_cost": 1636.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.453333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.453333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 24
+      },
+      "mode": "round_robin",
+      "events_sha256": "25966590f09aa1e086414312f9d9ec3141e6b9d422d8d0440a04414466667833",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11379117557035727,
+        "cost": 5.78,
+        "fairness": 0.9263843759357728,
+        "blocked": 0.0,
+        "throughput": 6.887222943086909,
+        "utilization": 0.45532196123741225
+      },
+      "quality_p": 0.8989181669960464,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.3849636359232487,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1734.0,
+        "successful_final_attempt_cost": 1734.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.78,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.78
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 24
+      },
+      "mode": "least_load",
+      "events_sha256": "25966590f09aa1e086414312f9d9ec3141e6b9d422d8d0440a04414466667833",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.08599113304723574,
+        "cost": 7.086666666666667,
+        "fairness": 0.8413295372981552,
+        "blocked": 0.0,
+        "throughput": 6.92157114495781,
+        "utilization": 0.34992387455064483
+      },
+      "quality_p": 0.8675897000140056,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 1.82,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 2126.0,
+        "successful_final_attempt_cost": 2126.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 7.086666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 7.086666666666667
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 24
+      },
+      "mode": "custom",
+      "events_sha256": "25966590f09aa1e086414312f9d9ec3141e6b9d422d8d0440a04414466667833",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.09282711346875734,
+        "cost": 6.386666666666667,
+        "fairness": 0.9298779990866112,
+        "blocked": 0.0,
+        "throughput": 6.887222943086909,
+        "utilization": 0.4055809066484513
+      },
+      "quality_p": 0.8915358818298316,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.1202050679706357,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1916.0,
+        "successful_final_attempt_cost": 1916.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.386666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.386666666666667
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 24
+      },
+      "mode": "random",
+      "events_sha256": "c5b373362d14d81e4ad2c92f0106f102dede33796444399a3f894d13eac57c2b",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11209764153378785,
+        "cost": 5.71,
+        "fairness": 0.9026562961530423,
+        "blocked": 0.0,
+        "throughput": 6.863950844078008,
+        "utilization": 0.4595033759507778
+      },
+      "quality_p": 0.8974791128486163,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.41,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1713.0,
+        "successful_final_attempt_cost": 1713.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.71,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.71
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 24
+      },
+      "mode": "round_robin",
+      "events_sha256": "c5b373362d14d81e4ad2c92f0106f102dede33796444399a3f894d13eac57c2b",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11362352648983669,
+        "cost": 5.6866666666666665,
+        "fairness": 0.9084058887451691,
+        "blocked": 0.0,
+        "throughput": 6.863950844078008,
+        "utilization": 0.46141002896302163
+      },
+      "quality_p": 0.8985349547959985,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.4226331101800445,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1706.0,
+        "successful_final_attempt_cost": 1706.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.6866666666666665,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.6866666666666665
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 24
+      },
+      "mode": "least_load",
+      "events_sha256": "c5b373362d14d81e4ad2c92f0106f102dede33796444399a3f894d13eac57c2b",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.08608720662818825,
+        "cost": 7.086666666666667,
+        "fairness": 0.8407024321215779,
+        "blocked": 0.0,
+        "throughput": 6.983291887586952,
+        "utilization": 0.3530442009835626
+      },
+      "quality_p": 0.8674716158422808,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 1.82,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 2126.0,
+        "successful_final_attempt_cost": 2126.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 7.086666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 7.086666666666667
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 24
+      },
+      "mode": "custom",
+      "events_sha256": "c5b373362d14d81e4ad2c92f0106f102dede33796444399a3f894d13eac57c2b",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.0949279916281578,
+        "cost": 6.363333333333333,
+        "fairness": 0.9283108898117,
+        "blocked": 0.0,
+        "throughput": 6.873804257831517,
+        "utilization": 0.40670008525503143
+      },
+      "quality_p": 0.891234907958639,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.13,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1909.0,
+        "successful_final_attempt_cost": 1909.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.363333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.363333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 32
+      },
+      "mode": "random",
+      "events_sha256": "041350ae1bdc93eee75981b7809710746d5db2700a00bcef10073c7f6c4668fa",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11867131821249188,
+        "cost": 5.57,
+        "fairness": 0.8777192971050809,
+        "blocked": 0.0,
+        "throughput": 7.201948484846881,
+        "utilization": 0.3706002657827457
+      },
+      "quality_p": 0.8956166359282586,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.4699999999999998,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1671.0,
+        "successful_final_attempt_cost": 1671.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.57,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.57
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 32
+      },
+      "mode": "round_robin",
+      "events_sha256": "041350ae1bdc93eee75981b7809710746d5db2700a00bcef10073c7f6c4668fa",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11998218745230949,
+        "cost": 5.593333333333334,
+        "fairness": 0.8762006560283573,
+        "blocked": 0.0,
+        "throughput": 7.237779461076672,
+        "utilization": 0.3709361973801794
+      },
+      "quality_p": 0.8944619651287805,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.46,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1678.0,
+        "successful_final_attempt_cost": 1678.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.593333333333334,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.593333333333334
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 32
+      },
+      "mode": "least_load",
+      "events_sha256": "041350ae1bdc93eee75981b7809710746d5db2700a00bcef10073c7f6c4668fa",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.08514450180180688,
+        "cost": 7.133333333333334,
+        "fairness": 0.7081953627933815,
+        "blocked": 0.0,
+        "throughput": 7.36426932648758,
+        "utilization": 0.27616009974328426
+      },
+      "quality_p": 0.8470927116788358,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 1.8,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 2140.0,
+        "successful_final_attempt_cost": 2140.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 7.133333333333334,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 7.133333333333334
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 32
+      },
+      "mode": "custom",
+      "events_sha256": "041350ae1bdc93eee75981b7809710746d5db2700a00bcef10073c7f6c4668fa",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.0981006748051421,
+        "cost": 6.13,
+        "fairness": 0.875952444567208,
+        "blocked": 0.0,
+        "throughput": 7.16575860763395,
+        "utilization": 0.33290920197966056
+      },
+      "quality_p": 0.8873734076085917,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.23,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1839.0,
+        "successful_final_attempt_cost": 1839.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.13,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.13
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 32
+      },
+      "mode": "random",
+      "events_sha256": "a6a4b9619232f58444cb3f4c456c709b8686125f774d8b88cb5648d39504a0fd",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11201003505632835,
+        "cost": 5.71,
+        "fairness": 0.8747523197409028,
+        "blocked": 0.0,
+        "throughput": 7.504248839756444,
+        "utilization": 0.37677582716277147
+      },
+      "quality_p": 0.8933154180061602,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.41,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1713.0,
+        "successful_final_attempt_cost": 1713.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.71,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.71
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 32
+      },
+      "mode": "round_robin",
+      "events_sha256": "a6a4b9619232f58444cb3f4c456c709b8686125f774d8b88cb5648d39504a0fd",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.119519171637945,
+        "cost": 5.336666666666667,
+        "fairness": 0.8439842006513925,
+        "blocked": 0.0,
+        "throughput": 7.504248839756444,
+        "utilization": 0.4017899899619595
+      },
+      "quality_p": 0.8966241457453744,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.5709656379254353,
+        "p95_delay_success_seconds": 4.000000000000001,
+        "attempts": 300,
+        "total_cost": 1601.0,
+        "successful_final_attempt_cost": 1601.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.336666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.336666666666667
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 32
+      },
+      "mode": "least_load",
+      "events_sha256": "a6a4b9619232f58444cb3f4c456c709b8686125f774d8b88cb5648d39504a0fd",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.08454767782754838,
+        "cost": 7.156666666666666,
+        "fairness": 0.750469175015337,
+        "blocked": 0.0,
+        "throughput": 7.504248839756444,
+        "utilization": 0.2798459463159174
+      },
+      "quality_p": 0.8532173412853995,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 1.79,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 2147.0,
+        "successful_final_attempt_cost": 2147.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 7.156666666666666,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 7.156666666666666
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 32
+      },
+      "mode": "custom",
+      "events_sha256": "a6a4b9619232f58444cb3f4c456c709b8686125f774d8b88cb5648d39504a0fd",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.09801319542085916,
+        "cost": 6.083333333333333,
+        "fairness": 0.8789532086243315,
+        "blocked": 0.0,
+        "throughput": 7.569332396451588,
+        "utilization": 0.35481245608366824
+      },
+      "quality_p": 0.8888465317535034,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.25,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1825.0,
+        "successful_final_attempt_cost": 1825.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.083333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.083333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 32
+      },
+      "mode": "random",
+      "events_sha256": "d83654427e3b378c5bead8cb9dc0755e6f28011b25c9662dbd06bea6d094a7f9",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11904489391663939,
+        "cost": 5.36,
+        "fairness": 0.8562098877452051,
+        "blocked": 0.0,
+        "throughput": 7.188434252782081,
+        "utilization": 0.38338316014837764
+      },
+      "quality_p": 0.8979239910259045,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.56,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1608.0,
+        "successful_final_attempt_cost": 1608.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.36,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.36
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 32
+      },
+      "mode": "round_robin",
+      "events_sha256": "d83654427e3b378c5bead8cb9dc0755e6f28011b25c9662dbd06bea6d094a7f9",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11401951069700317,
+        "cost": 5.57,
+        "fairness": 0.8865589124418817,
+        "blocked": 0.0,
+        "throughput": 7.157463506142344,
+        "utilization": 0.3683111429202415
+      },
+      "quality_p": 0.8981055301076508,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.47,
+        "p95_delay_success_seconds": 4.000000000000001,
+        "attempts": 300,
+        "total_cost": 1671.0,
+        "successful_final_attempt_cost": 1671.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.57,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.57
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 32
+      },
+      "mode": "least_load",
+      "events_sha256": "d83654427e3b378c5bead8cb9dc0755e6f28011b25c9662dbd06bea6d094a7f9",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.0828485819279634,
+        "cost": 7.25,
+        "fairness": 0.677132826335541,
+        "blocked": 0.0,
+        "throughput": 7.157463506142344,
+        "utilization": 0.2609491903281063
+      },
+      "quality_p": 0.8412026060545472,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 1.75,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 2175.0,
+        "successful_final_attempt_cost": 2175.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 7.25,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 7.25
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 32
+      },
+      "mode": "custom",
+      "events_sha256": "d83654427e3b378c5bead8cb9dc0755e6f28011b25c9662dbd06bea6d094a7f9",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.0941753308151677,
+        "cost": 6.2,
+        "fairness": 0.8836409317262984,
+        "blocked": 0.0,
+        "throughput": 7.188434252782081,
+        "utilization": 0.329469903252512
+      },
+      "quality_p": 0.888034565119669,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.2,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1860.0,
+        "successful_final_attempt_cost": 1860.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.2,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.2
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 32
+      },
+      "mode": "random",
+      "events_sha256": "f91df0f32318a2236c33d78883861083f324ccc167dba7888ba4d3385ada5832",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.12085445038804475,
+        "cost": 5.266666666666667,
+        "fairness": 0.8508219085265494,
+        "blocked": 0.0,
+        "throughput": 7.004419989538426,
+        "utilization": 0.3794060827666647
+      },
+      "quality_p": 0.8993084078591864,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.6002050679706357,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1580.0,
+        "successful_final_attempt_cost": 1580.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.266666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.266666666666667
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 32
+      },
+      "mode": "round_robin",
+      "events_sha256": "f91df0f32318a2236c33d78883861083f324ccc167dba7888ba4d3385ada5832",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11569624255232877,
+        "cost": 5.453333333333333,
+        "fairness": 0.8668676744806874,
+        "blocked": 0.0,
+        "throughput": 6.887222943086909,
+        "utilization": 0.36157920451206277
+      },
+      "quality_p": 0.8978053570376885,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.52,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1636.0,
+        "successful_final_attempt_cost": 1636.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.453333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.453333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 32
+      },
+      "mode": "least_load",
+      "events_sha256": "f91df0f32318a2236c33d78883861083f324ccc167dba7888ba4d3385ada5832",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.0823323028731473,
+        "cost": 7.226666666666667,
+        "fairness": 0.663322202597559,
+        "blocked": 0.0,
+        "throughput": 6.92157114495781,
+        "utilization": 0.25379094198178637
+      },
+      "quality_p": 0.839616361682417,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 1.76,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 2168.0,
+        "successful_final_attempt_cost": 2168.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 7.226666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 7.226666666666667
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 32
+      },
+      "mode": "custom",
+      "events_sha256": "f91df0f32318a2236c33d78883861083f324ccc167dba7888ba4d3385ada5832",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.09888037378770169,
+        "cost": 5.943333333333333,
+        "fairness": 0.856444173066997,
+        "blocked": 0.0,
+        "throughput": 6.887222943086909,
+        "utilization": 0.3314476041360575
+      },
+      "quality_p": 0.8883511315035897,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.31,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1783.0,
+        "successful_final_attempt_cost": 1783.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.943333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.943333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 32
+      },
+      "mode": "random",
+      "events_sha256": "230f16c1ccbe32b02b4d9b0fc4fdab3a5db3bb6f14ebb884fdae67d45083cb40",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11519961617510205,
+        "cost": 5.523333333333333,
+        "fairness": 0.8892419893523167,
+        "blocked": 0.0,
+        "throughput": 6.863950844078008,
+        "utilization": 0.35606745003654666
+      },
+      "quality_p": 0.8994264667791082,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.4899999999999998,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1657.0,
+        "successful_final_attempt_cost": 1657.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.523333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.523333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 32
+      },
+      "mode": "round_robin",
+      "events_sha256": "230f16c1ccbe32b02b4d9b0fc4fdab3a5db3bb6f14ebb884fdae67d45083cb40",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11785980789835018,
+        "cost": 5.5,
+        "fairness": 0.8627240796442267,
+        "blocked": 0.0,
+        "throughput": 6.863950844078008,
+        "utilization": 0.3574974397957296
+      },
+      "quality_p": 0.895398205426592,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.5,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1650.0,
+        "successful_final_attempt_cost": 1650.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.5,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.5
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 32
+      },
+      "mode": "least_load",
+      "events_sha256": "230f16c1ccbe32b02b4d9b0fc4fdab3a5db3bb6f14ebb884fdae67d45083cb40",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.08336560933700772,
+        "cost": 7.18,
+        "fairness": 0.6916478228073449,
+        "blocked": 0.0,
+        "throughput": 6.863950844078008,
+        "utilization": 0.2545381771345595
+      },
+      "quality_p": 0.8443263839002203,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 1.78,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 2154.0,
+        "successful_final_attempt_cost": 2154.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 7.18,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 7.18
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 32
+      },
+      "mode": "custom",
+      "events_sha256": "230f16c1ccbe32b02b4d9b0fc4fdab3a5db3bb6f14ebb884fdae67d45083cb40",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.09970559994998325,
+        "cost": 6.036666666666667,
+        "fairness": 0.8443368288785514,
+        "blocked": 0.0,
+        "throughput": 6.863950844078008,
+        "utilization": 0.3246076753345225
+      },
+      "quality_p": 0.8842475920416917,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.27,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1811.0,
+        "successful_final_attempt_cost": 1811.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 6.036666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 6.036666666666667
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 40
+      },
+      "mode": "random",
+      "events_sha256": "ddfc48f385838e0cedea4a34622e3416e9cb019059f2dc225a4d6f7d70e98ad7",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.1292748843869335,
+        "cost": 5.08,
+        "fairness": 0.7837392664185244,
+        "blocked": 0.0,
+        "throughput": 7.16575860763395,
+        "utilization": 0.3200705511409831
+      },
+      "quality_p": 0.8927224838266752,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.68,
+        "p95_delay_success_seconds": 4.000000000000001,
+        "attempts": 300,
+        "total_cost": 1524.0,
+        "successful_final_attempt_cost": 1524.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.08,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.08
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 40
+      },
+      "mode": "round_robin",
+      "events_sha256": "ddfc48f385838e0cedea4a34622e3416e9cb019059f2dc225a4d6f7d70e98ad7",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11887848822984817,
+        "cost": 5.523333333333333,
+        "fairness": 0.8382391893029837,
+        "blocked": 0.0,
+        "throughput": 7.201948484846881,
+        "utilization": 0.2988808621211455
+      },
+      "quality_p": 0.8908563287580218,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.4899999999999998,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1657.0,
+        "successful_final_attempt_cost": 1657.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.523333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.523333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 40
+      },
+      "mode": "least_load",
+      "events_sha256": "ddfc48f385838e0cedea4a34622e3416e9cb019059f2dc225a4d6f7d70e98ad7",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.08427546174412574,
+        "cost": 7.18,
+        "fairness": 0.5733944490586839,
+        "blocked": 0.0,
+        "throughput": 7.36426932648758,
+        "utilization": 0.2184733233524649
+      },
+      "quality_p": 0.8263609147361416,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 1.78,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 2154.0,
+        "successful_final_attempt_cost": 2154.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 7.18,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 7.18
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2026,
+        "nodes": 40
+      },
+      "mode": "custom",
+      "events_sha256": "ddfc48f385838e0cedea4a34622e3416e9cb019059f2dc225a4d6f7d70e98ad7",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.10696580788872533,
+        "cost": 5.64,
+        "fairness": 0.7905508381594282,
+        "blocked": 0.0,
+        "throughput": 7.16575860763395,
+        "utilization": 0.2914075167104473
+      },
+      "quality_p": 0.8836851453829386,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.44,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1692.0,
+        "successful_final_attempt_cost": 1692.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.64,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.64
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 40
+      },
+      "mode": "random",
+      "events_sha256": "881387fb635636729cc0bf145795cbf8b48da278bd40e6faa594238f8c7ddbb4",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11293854551569533,
+        "cost": 5.733333333333333,
+        "fairness": 0.8830987927585466,
+        "blocked": 0.0,
+        "throughput": 7.525249900166957,
+        "utilization": 0.3010099960066782
+      },
+      "quality_p": 0.8937650662557883,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.4,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1720.0,
+        "successful_final_attempt_cost": 1720.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.733333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.733333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 40
+      },
+      "mode": "round_robin",
+      "events_sha256": "881387fb635636729cc0bf145795cbf8b48da278bd40e6faa594238f8c7ddbb4",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11746864807611852,
+        "cost": 5.383333333333334,
+        "fairness": 0.8165011056520731,
+        "blocked": 0.0,
+        "throughput": 7.504248839756444,
+        "utilization": 0.31893057568964883
+      },
+      "quality_p": 0.8917148149742922,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.55,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1615.0,
+        "successful_final_attempt_cost": 1615.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.383333333333334,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.383333333333334
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 40
+      },
+      "mode": "least_load",
+      "events_sha256": "881387fb635636729cc0bf145795cbf8b48da278bd40e6faa594238f8c7ddbb4",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.0836127062612394,
+        "cost": 7.156666666666666,
+        "fairness": 0.6249813422374011,
+        "blocked": 0.0,
+        "throughput": 7.539315774845398,
+        "utilization": 0.22492292061622104
+      },
+      "quality_p": 0.8346279092602864,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 1.79,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 2147.0,
+        "successful_final_attempt_cost": 2147.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 7.156666666666666,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 7.156666666666666
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2027,
+        "nodes": 40
+      },
+      "mode": "custom",
+      "events_sha256": "881387fb635636729cc0bf145795cbf8b48da278bd40e6faa594238f8c7ddbb4",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.10427966378430445,
+        "cost": 5.71,
+        "fairness": 0.8210683232009606,
+        "blocked": 0.0,
+        "throughput": 7.570438462521865,
+        "utilization": 0.3040792782446282
+      },
+      "quality_p": 0.8871954113431748,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.41,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1713.0,
+        "successful_final_attempt_cost": 1713.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.71,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.71
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 40
+      },
+      "mode": "random",
+      "events_sha256": "dfdc8a4f6c2f775f3072777a2ab52c193c1c916f129743360ad852b7d6d5c40c",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11559541854433178,
+        "cost": 5.57,
+        "fairness": 0.8532647802415024,
+        "blocked": 0.0,
+        "throughput": 7.252697467210209,
+        "utilization": 0.2985693790668203
+      },
+      "quality_p": 0.8927174333157618,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.47,
+        "p95_delay_success_seconds": 4.000000000000001,
+        "attempts": 300,
+        "total_cost": 1671.0,
+        "successful_final_attempt_cost": 1671.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.57,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.57
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 40
+      },
+      "mode": "round_robin",
+      "events_sha256": "dfdc8a4f6c2f775f3072777a2ab52c193c1c916f129743360ad852b7d6d5c40c",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11489417819637765,
+        "cost": 5.453333333333333,
+        "fairness": 0.8574573820740153,
+        "blocked": 0.0,
+        "throughput": 7.157463506142344,
+        "utilization": 0.3006134672579785
+      },
+      "quality_p": 0.8965943292656754,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.52,
+        "p95_delay_success_seconds": 4.000000000000001,
+        "attempts": 300,
+        "total_cost": 1636.0,
+        "successful_final_attempt_cost": 1636.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.453333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.453333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 40
+      },
+      "mode": "least_load",
+      "events_sha256": "dfdc8a4f6c2f775f3072777a2ab52c193c1c916f129743360ad852b7d6d5c40c",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.0828485819279634,
+        "cost": 7.25,
+        "fairness": 0.5417062610684328,
+        "blocked": 0.0,
+        "throughput": 7.157463506142344,
+        "utilization": 0.20875935226248504
+      },
+      "quality_p": 0.820888621264481,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 1.75,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 2175.0,
+        "successful_final_attempt_cost": 2175.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 7.25,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 7.25
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2028,
+        "nodes": 40
+      },
+      "mode": "custom",
+      "events_sha256": "dfdc8a4f6c2f775f3072777a2ab52c193c1c916f129743360ad852b7d6d5c40c",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.10256134021233398,
+        "cost": 5.71,
+        "fairness": 0.7995387796296975,
+        "blocked": 0.0,
+        "throughput": 7.157463506142344,
+        "utilization": 0.28749145083005084
+      },
+      "quality_p": 0.884395560700478,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.41,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1713.0,
+        "successful_final_attempt_cost": 1713.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.71,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.71
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 40
+      },
+      "mode": "random",
+      "events_sha256": "797fd0176bdf14e46bf269a8ac66cbcb501c3eeb83390fee09276417ca5c3d12",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11697844340951899,
+        "cost": 5.546666666666667,
+        "fairness": 0.8605581739916159,
+        "blocked": 0.0,
+        "throughput": 6.887222943086909,
+        "utilization": 0.2846718816475922
+      },
+      "quality_p": 0.894069884477132,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.48,
+        "p95_delay_success_seconds": 4.000000000000001,
+        "attempts": 300,
+        "total_cost": 1664.0,
+        "successful_final_attempt_cost": 1664.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.546666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.546666666666667
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 40
+      },
+      "mode": "round_robin",
+      "events_sha256": "797fd0176bdf14e46bf269a8ac66cbcb501c3eeb83390fee09276417ca5c3d12",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11428831319689266,
+        "cost": 5.64,
+        "fairness": 0.8674606892825931,
+        "blocked": 0.0,
+        "throughput": 6.887222943086909,
+        "utilization": 0.2800803996855343
+      },
+      "quality_p": 0.8933909967243715,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.44,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1692.0,
+        "successful_final_attempt_cost": 1692.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.64,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.64
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 40
+      },
+      "mode": "least_load",
+      "events_sha256": "797fd0176bdf14e46bf269a8ac66cbcb501c3eeb83390fee09276417ca5c3d12",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.07995052941685704,
+        "cost": 7.273333333333333,
+        "fairness": 0.5335735286501379,
+        "blocked": 0.0,
+        "throughput": 6.92157114495781,
+        "utilization": 0.2007255632037765
+      },
+      "quality_p": 0.820039231040465,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 1.74,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 2182.0,
+        "successful_final_attempt_cost": 2182.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 7.273333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 7.273333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2029,
+        "nodes": 40
+      },
+      "mode": "custom",
+      "events_sha256": "797fd0176bdf14e46bf269a8ac66cbcb501c3eeb83390fee09276417ca5c3d12",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.10847722729174866,
+        "cost": 5.406666666666666,
+        "fairness": 0.7779596655989667,
+        "blocked": 0.0,
+        "throughput": 6.887222943086909,
+        "utilization": 0.29155910459067913
+      },
+      "quality_p": 0.8875401177394726,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.54,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1622.0,
+        "successful_final_attempt_cost": 1622.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.406666666666666,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.406666666666666
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 40
+      },
+      "mode": "random",
+      "events_sha256": "3b20a083ee9a2836f550a32eaf8d90c777a18bcb8221f6eaa98b5abeb5de8aac",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.11415013593030722,
+        "cost": 5.663333333333333,
+        "fairness": 0.8697752265766386,
+        "blocked": 0.0,
+        "throughput": 6.863950844078008,
+        "utilization": 0.2779900091851593
+      },
+      "quality_p": 0.8931883144535954,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.43,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1699.0,
+        "successful_final_attempt_cost": 1699.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.663333333333333,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.663333333333333
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 40
+      },
+      "mode": "round_robin",
+      "events_sha256": "3b20a083ee9a2836f550a32eaf8d90c777a18bcb8221f6eaa98b5abeb5de8aac",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.12130995316931982,
+        "cost": 5.406666666666666,
+        "fairness": 0.8403827475263757,
+        "blocked": 0.0,
+        "throughput": 6.98010537701001,
+        "utilization": 0.2954911276267571
+      },
+      "quality_p": 0.8936953985591911,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.54,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1622.0,
+        "successful_final_attempt_cost": 1622.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.406666666666666,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.406666666666666
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 40
+      },
+      "mode": "least_load",
+      "events_sha256": "3b20a083ee9a2836f550a32eaf8d90c777a18bcb8221f6eaa98b5abeb5de8aac",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.08336560933700772,
+        "cost": 7.18,
+        "fairness": 0.5533182582458759,
+        "blocked": 0.0,
+        "throughput": 6.863950844078008,
+        "utilization": 0.20363054170764758
+      },
+      "quality_p": 0.823576949216,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 1.78,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 2154.0,
+        "successful_final_attempt_cost": 2154.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 7.18,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 7.18
+        }
+      }
+    },
+    {
+      "label": {
+        "seed": 2030,
+        "nodes": 40
+      },
+      "mode": "custom",
+      "events_sha256": "3b20a083ee9a2836f550a32eaf8d90c777a18bcb8221f6eaa98b5abeb5de8aac",
+      "metrics": {
+        "rate": 1.0,
+        "latency": 0.1084100149557588,
+        "cost": 5.546666666666667,
+        "fairness": 0.7915646668005557,
+        "blocked": 0.0,
+        "throughput": 6.863950844078008,
+        "utilization": 0.283709968221891
+      },
+      "quality_p": 0.8858629655119129,
+      "observed": {
+        "submitted": 300,
+        "success": 300,
+        "avg_delay_success_seconds": 2.48,
+        "p95_delay_success_seconds": 4.0,
+        "attempts": 300,
+        "total_cost": 1664.0,
+        "successful_final_attempt_cost": 1664.0,
+        "retry_cost": 0,
+        "failed_task_cost": 0,
+        "per_success": {
+          "final_attempt_cost": 5.546666666666667,
+          "retry_overhead": 0.0,
+          "failed_task_overhead": 0.0,
+          "total_cost": 5.546666666666667
+        }
+      }
+    }
+  ]
+}

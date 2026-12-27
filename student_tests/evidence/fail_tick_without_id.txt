@@ -1,0 +1,28 @@
+回归证据 A（失败）：修复前 _tick 只处理带 id 的任务，tick 无 id 时返回 []。
+$ C:\Users\张志伟\AppData\Local\Programs\Python\Python313\python.exe -m unittest student_tests.test_switch.SwitchTests.test_tick_without_id_expires_all_due_tasks -v
+test_tick_without_id_expires_all_due_tasks (student_tests.test_switch.SwitchTests.test_tick_without_id_expires_all_due_tasks)
+A tick without id must check every due task (regression: 超时用例). ... FAIL
+
+======================================================================
+FAIL: test_tick_without_id_expires_all_due_tasks (student_tests.test_switch.SwitchTests.test_tick_without_id_expires_all_due_tasks)
+A tick without id must check every due task (regression: 超时用例).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\codex\2026-12-21\new-chat\work\final_project\student_tests\test_switch.py", line 52, in test_tick_without_id_expires_all_due_tasks
+    self.assertEqual(results[4], [["expire", "T1"], ["expire", "T2"], ["start", "T3", "A"]])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [['expire', 'T1'], ['expire', 'T2'], ['start', 'T3', 'A']]
+
+Second list contains 3 additional elements.
+First extra element 0:
+['expire', 'T1']
+
+- []
++ [['expire', 'T1'], ['expire', 'T2'], ['start', 'T3', 'A']]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+[exit code 1]

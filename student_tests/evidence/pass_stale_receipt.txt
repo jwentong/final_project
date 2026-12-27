@@ -1,0 +1,11 @@
+回归证据 B（通过）：修复后 _done 核对当前执行节点，旧回执被忽略且只交付一次。
+$ C:\Users\张志伟\AppData\Local\Programs\Python\Python313\python.exe -m unittest student_tests.test_switch.SwitchTests.test_stale_receipt_ignored_and_result_delivered_once -v
+test_stale_receipt_ignored_and_result_delivered_once (student_tests.test_switch.SwitchTests.test_stale_receipt_ignored_and_result_delivered_once)
+A receipt from the old agent must not release the new agent. ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+[exit code 0]

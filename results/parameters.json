@@ -1,0 +1,89 @@
+{
+  "strategies": [
+    "random",
+    "round_robin",
+    "least_load",
+    "custom"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "score_formula": "P = 0.40 R + 0.25 (1 - L) + R * [0.20 min(1, 4/C) + 0.15 J]",
+  "exp1": {
+    "description": "arrival rate scaled from fixed base arrivals; allowed duration preserved",
+    "rates_req_per_s": [
+      0.5,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      8.0,
+      10.0,
+      12.0,
+      16.0
+    ],
+    "nodes": 8,
+    "skills": 4,
+    "requests": 300,
+    "allowed_seconds": [
+      12,
+      45
+    ],
+    "base_interarrival": "Expovariate(1.0)"
+  },
+  "exp2": {
+    "description": "fixed requests and fixed 32-node pool; first K nodes are used",
+    "node_counts": [
+      4,
+      6,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "requests": 300,
+    "arrival_rate_req_per_s": 2.5,
+    "skills": 4
+  },
+  "exp3": {
+    "description": "fixed requests; first k shuffled nodes fail permanently at 30% of the horizon",
+    "offline_nodes": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+    ],
+    "total_nodes": 24,
+    "requests": 360,
+    "arrival_rate_req_per_s": 6.0,
+    "skills": 6,
+    "allowed_seconds": [
+      12,
+      45
+    ],
+    "fail_time_ratio": 0.3
+  },
+  "exp4": {
+    "description": "simulator.scenario groups H1-H8 with default sizes plus H8 seed 42 size 600",
+    "groups": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  }
+}

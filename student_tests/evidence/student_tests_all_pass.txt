@@ -1,0 +1,18 @@
+自拟测试全部通过记录（7 项）。
+$ C:\Users\张志伟\AppData\Local\Programs\Python\Python313\python.exe -m unittest discover -s student_tests -p test_*.py -v
+test_cancel_releases_slot_then_starts_next (test_switch.SwitchTests.test_cancel_releases_slot_then_starts_next) ... ok
+test_custom_never_starts_task_that_cannot_finish_before_deadline (test_switch.SwitchTests.test_custom_never_starts_task_that_cannot_finish_before_deadline) ... ok
+test_dependency_diamond_runs_branches_in_parallel_and_joins (test_switch.SwitchTests.test_dependency_diamond_runs_branches_in_parallel_and_joins) ... ok
+test_discover_lists_busy_nodes_and_filters_target (test_switch.SwitchTests.test_discover_lists_busy_nodes_and_filters_target) ... ok
+test_offline_requeues_in_arrival_order_and_redispatches (test_switch.SwitchTests.test_offline_requeues_in_arrival_order_and_redispatches) ... ok
+test_stale_receipt_ignored_and_result_delivered_once (test_switch.SwitchTests.test_stale_receipt_ignored_and_result_delivered_once)
+A receipt from the old agent must not release the new agent. ... ok
+test_tick_without_id_expires_all_due_tasks (test_switch.SwitchTests.test_tick_without_id_expires_all_due_tasks)
+A tick without id must check every due task (regression: 超时用例). ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK
+
+[exit code 0]

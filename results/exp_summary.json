@@ -424,11 +424,11 @@
     {
       "node_count": 16,
       "mode": "custom",
-      "avg_service_sec": 3.014,
+      "avg_service_sec": 3.031,
       "rate_pct": 100.0,
-      "latency_norm": 0.1669,
-      "cost": 6.611,
-      "P": 0.8785
+      "latency_norm": 0.1676,
+      "cost": 6.594,
+      "P": 0.8786
     },
     {
       "node_count": 20,
@@ -632,9 +632,9 @@
       "fault_ratio_pct": 20,
       "offline_nodes": 4,
       "mode": "custom",
-      "rate_pct": 96.33,
-      "cost": 4.581,
-      "P": 0.8544
+      "rate_pct": 96.0,
+      "cost": 4.587,
+      "P": 0.8514
     },
     {
       "fault_ratio_pct": 30,
@@ -664,9 +664,9 @@
       "fault_ratio_pct": 30,
       "offline_nodes": 6,
       "mode": "custom",
-      "rate_pct": 92.67,
-      "cost": 4.766,
-      "P": 0.8168
+      "rate_pct": 92.33,
+      "cost": 4.773,
+      "P": 0.8141
     },
     {
       "fault_ratio_pct": 40,
@@ -696,9 +696,9 @@
       "fault_ratio_pct": 40,
       "offline_nodes": 8,
       "mode": "custom",
-      "rate_pct": 87.67,
-      "cost": 4.966,
-      "P": 0.7676
+      "rate_pct": 87.33,
+      "cost": 4.973,
+      "P": 0.7649
     },
     {
       "fault_ratio_pct": 50,
@@ -728,9 +728,9 @@
       "fault_ratio_pct": 50,
       "offline_nodes": 10,
       "mode": "custom",
-      "rate_pct": 86.67,
-      "cost": 4.985,
-      "P": 0.7582
+      "rate_pct": 86.33,
+      "cost": 4.992,
+      "P": 0.7555
     },
     {
       "fault_ratio_pct": 60,
@@ -760,9 +760,9 @@
       "fault_ratio_pct": 60,
       "offline_nodes": 12,
       "mode": "custom",
-      "rate_pct": 79.67,
-      "cost": 5.259,
-      "P": 0.6764
+      "rate_pct": 79.33,
+      "cost": 5.244,
+      "P": 0.6743
     }
   ],
   "exp4": [

@@ -151,7 +151,7 @@ class Switch:
         new_s = 0.0
         new_s2 = 0.0
         horizon = max(float(add_delay), 4.0)
-        for nid in pool_nodes:
+        for nid in sorted(pool_nodes):
             node = self.nodes.get(nid)
             u = self._use_time[nid]
             c = self._cap_time[nid]

@@ -1,0 +1,714 @@
+{
+  "events_input": [
+    {
+      "type": "register",
+      "time": 0,
+      "agent": {
+        "id": "A0",
+        "skills": [
+          "math"
+        ],
+        "capacity": 1,
+        "delay": 1,
+        "cost": 10
+      }
+    },
+    {
+      "type": "register",
+      "time": 0,
+      "agent": {
+        "id": "A1",
+        "skills": [
+          "math"
+        ],
+        "capacity": 1,
+        "delay": 3,
+        "cost": 5
+      }
+    },
+    {
+      "type": "register",
+      "time": 0,
+      "agent": {
+        "id": "A2",
+        "skills": [
+          "math"
+        ],
+        "capacity": 3,
+        "delay": 8,
+        "cost": 1
+      }
+    },
+    {
+      "type": "request",
+      "time": 0,
+      "task": {
+        "id": "root",
+        "skill": "math",
+        "deadline": 40,
+        "deps": [],
+        "target": null
+      }
+    },
+    {
+      "type": "request",
+      "time": 0,
+      "task": {
+        "id": "branch1",
+        "skill": "math",
+        "deadline": 6,
+        "deps": [
+          "root"
+        ],
+        "target": null
+      }
+    },
+    {
+      "type": "request",
+      "time": 0,
+      "task": {
+        "id": "branch2",
+        "skill": "math",
+        "deadline": 6,
+        "deps": [
+          "root"
+        ],
+        "target": null
+      }
+    }
+  ],
+  "mode_logs": {
+    "random": [
+      {
+        "event": {
+          "type": "reset"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "register",
+          "time": 0,
+          "agent": {
+            "id": "A0",
+            "skills": [
+              "math"
+            ],
+            "capacity": 1,
+            "delay": 1,
+            "cost": 10
+          },
+          "mode": "random"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "register",
+          "time": 0,
+          "agent": {
+            "id": "A1",
+            "skills": [
+              "math"
+            ],
+            "capacity": 1,
+            "delay": 3,
+            "cost": 5
+          },
+          "mode": "random"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "register",
+          "time": 0,
+          "agent": {
+            "id": "A2",
+            "skills": [
+              "math"
+            ],
+            "capacity": 3,
+            "delay": 8,
+            "cost": 1
+          },
+          "mode": "random"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "request",
+          "time": 0,
+          "task": {
+            "id": "root",
+            "skill": "math",
+            "deadline": 40,
+            "deps": [],
+            "target": null
+          },
+          "mode": "random"
+        },
+        "actions": [
+          [
+            "start",
+            "root",
+            "A2"
+          ]
+        ]
+      },
+      {
+        "event": {
+          "type": "request",
+          "time": 0,
+          "task": {
+            "id": "branch1",
+            "skill": "math",
+            "deadline": 6,
+            "deps": [
+              "root"
+            ],
+            "target": null
+          },
+          "mode": "random"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "request",
+          "time": 0,
+          "task": {
+            "id": "branch2",
+            "skill": "math",
+            "deadline": 6,
+            "deps": [
+              "root"
+            ],
+            "target": null
+          },
+          "mode": "random"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "tick",
+          "time": 6,
+          "id": "branch1",
+          "mode": "random"
+        },
+        "actions": [
+          [
+            "expire",
+            "branch1"
+          ],
+          [
+            "expire",
+            "branch2"
+          ]
+        ]
+      },
+      {
+        "event": {
+          "type": "done",
+          "time": 8,
+          "id": "root",
+          "agent": "A2",
+          "mode": "random"
+        },
+        "actions": [
+          [
+            "result",
+            "root"
+          ]
+        ]
+      }
+    ],
+    "round_robin": [
+      {
+        "event": {
+          "type": "reset"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "register",
+          "time": 0,
+          "agent": {
+            "id": "A0",
+            "skills": [
+              "math"
+            ],
+            "capacity": 1,
+            "delay": 1,
+            "cost": 10
+          },
+          "mode": "round_robin"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "register",
+          "time": 0,
+          "agent": {
+            "id": "A1",
+            "skills": [
+              "math"
+            ],
+            "capacity": 1,
+            "delay": 3,
+            "cost": 5
+          },
+          "mode": "round_robin"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "register",
+          "time": 0,
+          "agent": {
+            "id": "A2",
+            "skills": [
+              "math"
+            ],
+            "capacity": 3,
+            "delay": 8,
+            "cost": 1
+          },
+          "mode": "round_robin"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "request",
+          "time": 0,
+          "task": {
+            "id": "root",
+            "skill": "math",
+            "deadline": 40,
+            "deps": [],
+            "target": null
+          },
+          "mode": "round_robin"
+        },
+        "actions": [
+          [
+            "start",
+            "root",
+            "A0"
+          ]
+        ]
+      },
+      {
+        "event": {
+          "type": "request",
+          "time": 0,
+          "task": {
+            "id": "branch1",
+            "skill": "math",
+            "deadline": 6,
+            "deps": [
+              "root"
+            ],
+            "target": null
+          },
+          "mode": "round_robin"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "request",
+          "time": 0,
+          "task": {
+            "id": "branch2",
+            "skill": "math",
+            "deadline": 6,
+            "deps": [
+              "root"
+            ],
+            "target": null
+          },
+          "mode": "round_robin"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "done",
+          "time": 1,
+          "id": "root",
+          "agent": "A0",
+          "mode": "round_robin"
+        },
+        "actions": [
+          [
+            "result",
+            "root"
+          ],
+          [
+            "start",
+            "branch1",
+            "A1"
+          ],
+          [
+            "start",
+            "branch2",
+            "A0"
+          ]
+        ]
+      },
+      {
+        "event": {
+          "type": "done",
+          "time": 2,
+          "id": "branch2",
+          "agent": "A0",
+          "mode": "round_robin"
+        },
+        "actions": [
+          [
+            "result",
+            "branch2"
+          ]
+        ]
+      },
+      {
+        "event": {
+          "type": "done",
+          "time": 4,
+          "id": "branch1",
+          "agent": "A1",
+          "mode": "round_robin"
+        },
+        "actions": [
+          [
+            "result",
+            "branch1"
+          ]
+        ]
+      }
+    ],
+    "least_load": [
+      {
+        "event": {
+          "type": "reset"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "register",
+          "time": 0,
+          "agent": {
+            "id": "A0",
+            "skills": [
+              "math"
+            ],
+            "capacity": 1,
+            "delay": 1,
+            "cost": 10
+          },
+          "mode": "least_load"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "register",
+          "time": 0,
+          "agent": {
+            "id": "A1",
+            "skills": [
+              "math"
+            ],
+            "capacity": 1,
+            "delay": 3,
+            "cost": 5
+          },
+          "mode": "least_load"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "register",
+          "time": 0,
+          "agent": {
+            "id": "A2",
+            "skills": [
+              "math"
+            ],
+            "capacity": 3,
+            "delay": 8,
+            "cost": 1
+          },
+          "mode": "least_load"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "request",
+          "time": 0,
+          "task": {
+            "id": "root",
+            "skill": "math",
+            "deadline": 40,
+            "deps": [],
+            "target": null
+          },
+          "mode": "least_load"
+        },
+        "actions": [
+          [
+            "start",
+            "root",
+            "A0"
+          ]
+        ]
+      },
+      {
+        "event": {
+          "type": "request",
+          "time": 0,
+          "task": {
+            "id": "branch1",
+            "skill": "math",
+            "deadline": 6,
+            "deps": [
+              "root"
+            ],
+            "target": null
+          },
+          "mode": "least_load"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "request",
+          "time": 0,
+          "task": {
+            "id": "branch2",
+            "skill": "math",
+            "deadline": 6,
+            "deps": [
+              "root"
+            ],
+            "target": null
+          },
+          "mode": "least_load"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "done",
+          "time": 1,
+          "id": "root",
+          "agent": "A0",
+          "mode": "least_load"
+        },
+        "actions": [
+          [
+            "result",
+            "root"
+          ],
+          [
+            "start",
+            "branch1",
+            "A0"
+          ],
+          [
+            "start",
+            "branch2",
+            "A1"
+          ]
+        ]
+      },
+      {
+        "event": {
+          "type": "done",
+          "time": 2,
+          "id": "branch1",
+          "agent": "A0",
+          "mode": "least_load"
+        },
+        "actions": [
+          [
+            "result",
+            "branch1"
+          ]
+        ]
+      },
+      {
+        "event": {
+          "type": "done",
+          "time": 4,
+          "id": "branch2",
+          "agent": "A1",
+          "mode": "least_load"
+        },
+        "actions": [
+          [
+            "result",
+            "branch2"
+          ]
+        ]
+      }
+    ],
+    "custom": [
+      {
+        "event": {
+          "type": "reset"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "register",
+          "time": 0,
+          "agent": {
+            "id": "A0",
+            "skills": [
+              "math"
+            ],
+            "capacity": 1,
+            "delay": 1,
+            "cost": 10
+          },
+          "mode": "custom"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "register",
+          "time": 0,
+          "agent": {
+            "id": "A1",
+            "skills": [
+              "math"
+            ],
+            "capacity": 1,
+            "delay": 3,
+            "cost": 5
+          },
+          "mode": "custom"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "register",
+          "time": 0,
+          "agent": {
+            "id": "A2",
+            "skills": [
+              "math"
+            ],
+            "capacity": 3,
+            "delay": 8,
+            "cost": 1
+          },
+          "mode": "custom"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "request",
+          "time": 0,
+          "task": {
+            "id": "root",
+            "skill": "math",
+            "deadline": 40,
+            "deps": [],
+            "target": null
+          },
+          "mode": "custom"
+        },
+        "actions": [
+          [
+            "start",
+            "root",
+            "A2"
+          ]
+        ]
+      },
+      {
+        "event": {
+          "type": "request",
+          "time": 0,
+          "task": {
+            "id": "branch1",
+            "skill": "math",
+            "deadline": 6,
+            "deps": [
+              "root"
+            ],
+            "target": null
+          },
+          "mode": "custom"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "request",
+          "time": 0,
+          "task": {
+            "id": "branch2",
+            "skill": "math",
+            "deadline": 6,
+            "deps": [
+              "root"
+            ],
+            "target": null
+          },
+          "mode": "custom"
+        },
+        "actions": []
+      },
+      {
+        "event": {
+          "type": "tick",
+          "time": 6,
+          "id": "branch1",
+          "mode": "custom"
+        },
+        "actions": [
+          [
+            "expire",
+            "branch1"
+          ],
+          [
+            "expire",
+            "branch2"
+          ]
+        ]
+      },
+      {
+        "event": {
+          "type": "done",
+          "time": 8,
+          "id": "root",
+          "agent": "A2",
+          "mode": "custom"
+        },
+        "actions": [
+          [
+            "result",
+            "root"
+          ]
+        ]
+      }
+    ]
+  }
+}

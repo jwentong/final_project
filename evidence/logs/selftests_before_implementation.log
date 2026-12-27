@@ -1,0 +1,68 @@
+test_01_cancel_running_releases_capacity_and_starts_waiter (test_switch_extra.ExtraBoundaryTests.test_01_cancel_running_releases_capacity_and_starts_waiter) ... FAIL
+test_02_old_receipt_does_not_release_new_agent_for_waiting_task (test_switch_extra.ExtraBoundaryTests.test_02_old_receipt_does_not_release_new_agent_for_waiting_task) ... FAIL
+test_03_deadline_tie_expires_first_then_frees_slot_once (test_switch_extra.ExtraBoundaryTests.test_03_deadline_tie_expires_first_then_frees_slot_once) ... FAIL
+test_04_failed_branch_never_releases_unsatisfied_join (test_switch_extra.ExtraBoundaryTests.test_04_failed_branch_never_releases_unsatisfied_join) ... FAIL
+test_05_failover_requeues_by_original_arrival_order (test_switch_extra.ExtraBoundaryTests.test_05_failover_requeues_by_original_arrival_order) ... FAIL
+test_06_reregister_keeps_running_and_new_capacity_is_usable (test_switch_extra.ExtraBoundaryTests.test_06_reregister_keeps_running_and_new_capacity_is_usable) ... FAIL
+test_07_targeted_task_waits_only_for_named_busy_node (test_switch_extra.ExtraBoundaryTests.test_07_targeted_task_waits_only_for_named_busy_node) ... FAIL
+
+======================================================================
+FAIL: test_01_cancel_running_releases_capacity_and_starts_waiter (test_switch_extra.ExtraBoundaryTests.test_01_cancel_running_releases_capacity_and_starts_waiter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\DSH-Workspace\outputs_agentswitch\final_project\student_tests\test_switch_extra.py", line 28, in test_01_cancel_running_releases_capacity_and_starts_waiter
+    self.assertEqual(s.step(reg("A")), [])
+AssertionError: None != []
+
+======================================================================
+FAIL: test_02_old_receipt_does_not_release_new_agent_for_waiting_task (test_switch_extra.ExtraBoundaryTests.test_02_old_receipt_does_not_release_new_agent_for_waiting_task)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\DSH-Workspace\outputs_agentswitch\final_project\student_tests\test_switch_extra.py", line 48, in test_02_old_receipt_does_not_release_new_agent_for_waiting_task
+    self.assertEqual(s.step(req("x")), [["start", "x", "A"]])
+AssertionError: None != [['start', 'x', 'A']]
+
+======================================================================
+FAIL: test_03_deadline_tie_expires_first_then_frees_slot_once (test_switch_extra.ExtraBoundaryTests.test_03_deadline_tie_expires_first_then_frees_slot_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\DSH-Workspace\outputs_agentswitch\final_project\student_tests\test_switch_extra.py", line 61, in test_03_deadline_tie_expires_first_then_frees_slot_once
+    self.assertEqual(s.step(req("x", deadline=5)), [["start", "x", "A"]])
+AssertionError: None != [['start', 'x', 'A']]
+
+======================================================================
+FAIL: test_04_failed_branch_never_releases_unsatisfied_join (test_switch_extra.ExtraBoundaryTests.test_04_failed_branch_never_releases_unsatisfied_join)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\DSH-Workspace\outputs_agentswitch\final_project\student_tests\test_switch_extra.py", line 75, in test_04_failed_branch_never_releases_unsatisfied_join
+    self.assertEqual(s.step(req("x", deadline=10)), [["start", "x", "A"]])
+AssertionError: None != [['start', 'x', 'A']]
+
+======================================================================
+FAIL: test_05_failover_requeues_by_original_arrival_order (test_switch_extra.ExtraBoundaryTests.test_05_failover_requeues_by_original_arrival_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\DSH-Workspace\outputs_agentswitch\final_project\student_tests\test_switch_extra.py", line 91, in test_05_failover_requeues_by_original_arrival_order
+    self.assertEqual(s.step(req("x")), [["start", "x", "A"]])
+AssertionError: None != [['start', 'x', 'A']]
+
+======================================================================
+FAIL: test_06_reregister_keeps_running_and_new_capacity_is_usable (test_switch_extra.ExtraBoundaryTests.test_06_reregister_keeps_running_and_new_capacity_is_usable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\DSH-Workspace\outputs_agentswitch\final_project\student_tests\test_switch_extra.py", line 106, in test_06_reregister_keeps_running_and_new_capacity_is_usable
+    self.assertEqual(s.step(req("x")), [["start", "x", "A"]])
+AssertionError: None != [['start', 'x', 'A']]
+
+======================================================================
+FAIL: test_07_targeted_task_waits_only_for_named_busy_node (test_switch_extra.ExtraBoundaryTests.test_07_targeted_task_waits_only_for_named_busy_node)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\DSH-Workspace\outputs_agentswitch\final_project\student_tests\test_switch_extra.py", line 125, in test_07_targeted_task_waits_only_for_named_busy_node
+    self.assertEqual(s.step(req("x", target="A")), [["start", "x", "A"]])
+AssertionError: None != [['start', 'x', 'A']]
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+FAILED (failures=7)

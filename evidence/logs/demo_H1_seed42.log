@@ -1,0 +1,4 @@
+random {'rate': 1.0, 'latency': 0.14451202024921614, 'cost': 5.33, 'fairness': 0.8060621129679779, 'blocked': 0.0, 'throughput': 0.31746031746031744, 'utilization': 0.06634920634920635}
+round_robin {'rate': 1.0, 'latency': 0.1657482970244432, 'cost': 5.42, 'fairness': 0.7460916813098848, 'blocked': 0.0, 'throughput': 0.31746031746031744, 'utilization': 0.07222222222222222}
+least_load {'rate': 1.0, 'latency': 0.15183748820319565, 'cost': 4.78, 'fairness': 0.6539667117793455, 'blocked': 0.0, 'throughput': 0.3225806451612903, 'utilization': 0.06596774193548387}
+custom {'rate': 1.0, 'latency': 0.08603664292176305, 'cost': 4.36, 'fairness': 0.6890593601012951, 'blocked': 0.0, 'throughput': 0.3225806451612903, 'utilization': 0.03935483870967742}

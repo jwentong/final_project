@@ -1,0 +1,5 @@
+random {'rate': 0.3333333333333333, 'latency': 0.7333333333333334, 'cost': 1.0, 'fairness': 0.3333333333333333, 'blocked': 0.0, 'throughput': 0.125, 'utilization': 0.2} P= 0.283333
+round_robin {'rate': 1.0, 'latency': 0.3416666666666668, 'cost': 8.333333333333334, 'fairness': 0.6410256410256411, 'blocked': 0.0, 'throughput': 0.75, 'utilization': 0.25} P= 0.756737
+least_load {'rate': 1.0, 'latency': 0.3416666666666668, 'cost': 8.333333333333334, 'fairness': 0.6410256410256411, 'blocked': 0.0, 'throughput': 0.75, 'utilization': 0.25} P= 0.756737
+custom {'rate': 0.3333333333333333, 'latency': 0.7333333333333334, 'cost': 1.0, 'fairness': 0.3333333333333333, 'blocked': 0.0, 'throughput': 0.125, 'utilization': 0.2} P= 0.283333
+保存 results\data\counterexample_raw.csv 和 counterexample_traces.json

@@ -1,0 +1,38 @@
+{
+  "project": "AgentSwitch 现代交换原理期末项目",
+  "source_repo": "https://github.com/jwentong/final_project",
+  "source_commit": "b964412d704f3006ff755891a1d1357612984986",
+  "upstream_latest_rules_commit": "ac5dcc5a26d82cb04527b0a57a2c12fee026396c",
+  "student_sha256": "eb12ad712c58193c9975085b5785029a1538f17dca961f6747d1b57f07280290",
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "started_utc": "2026-12-27T08:08:27.935335+00:00",
+  "seed": 42,
+  "modes": [
+    "random",
+    "round_robin",
+    "least_load",
+    "custom"
+  ],
+  "measurement": "每次实验点独立启动 Channel→worker.py→student.Switch；rate、latency、cost、fairness、blocked、throughput、utilization 为教师 simulator.simulate 原始返回值；service_latency_mean_s 由实际 result 动作时刻减实际 request 到达时刻对成功任务取均值；P由公开公式计算；相对性能Q需同组教师三基线的P均值B，不在单行原始CSV中虚构隐藏分。cost 无成功时为 null，CSV 留空，图上标无可用数据。",
+  "experiments": {
+    "arrival_rate": "H1(seed42,size400)原事件；仅将request.time除以factor，deadline-newtime保持原允许时长；节点注册不变。列observed_arrival_rate=(n-1)/(last-first)×factor。",
+    "node_count": "固定600请求与种子42的到达样本；节点均支持s0..s4，容量2、时延5s、成本4；只改变节点数。",
+    "fault_fraction": "H6(seed42,size500)的初始20节点与500请求；请求时刻除以4，窗口不变；t=15s按固定随机顺序(seed7)令前k个节点永久离线；本图不注入恢复。",
+    "strategy_cost": "教师scenario(8,42,600)原样；不改变事件、节点或成本。",
+    "official_groups": "教师scenario(g,42,默认规模) g=1..8原样；仅作补充正确性/性能核对，不替代四张主图。上游2026-12-25更新相对计分规则，P定义未变。"
+  },
+  "notes": [
+    "实验脚本不写回教师原始文件；所有结果由最终 student.py 实际运行生成。",
+    "有限样本的到达率与指标会随种子波动；本表固定seed42，不对隐藏私有场景作任何推断。"
+  ],
+  "finished_utc": "2026-12-27T08:09:06.897105+00:00",
+  "elapsed_seconds": 38.96177,
+  "row_counts": {
+    "arrival_rate_raw.csv": 44,
+    "node_count_raw.csv": 36,
+    "fault_fraction_raw.csv": 36,
+    "strategy_cost_raw.csv": 4,
+    "official_groups_raw.csv": 32
+  }
+}

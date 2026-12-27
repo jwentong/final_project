@@ -77,7 +77,7 @@ doc.add_paragraph(
 )
 
 doc.add_heading("七、剩余工作", level=2)
-doc.add_paragraph("签名页需按课程通知手写或另附签名扫描件；本公开版本保留签名空白。提交编号和最终 PR 信息需在验收记录中补全。")
+doc.add_paragraph("签名页需按课程通知手写或另附签名扫描件；本公开版本保留签名空白。")
 
 for paragraph in doc.paragraphs:
     for run in paragraph.runs:

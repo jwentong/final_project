@@ -11,6 +11,6 @@
 |一次只改一个模块并做验证|先写 6 个 unittest（此时全部失败），再实现 student.py 使它们通过|采用 TDD；失败输出保存在 results/test_fail_before.txt，通过输出在 results/evidence/unit_tests_after.txt|6 个测试从 6 failed 变为 6 passed|5e03aa9|
 |操作台|用终端 REPL，复用同一个 Switch 的 snapshot 与动作日志，支持 reg/off/on/req/done/cancel/adv/discover/show/trace/demo|采用；满足“终端或本地网页”与“同一实例”的要求|`python frontend/console.py --demo` 输出故障改路路径|5e03aa9|
 |四组对照实验|写 results/experiment.py 生成 CSV 与四张 PNG；到达率用时间缩放并平移 deadline，节点数取同一组节点前缀，故障实验记录故障时刻与离线节点清单|采用；控制变量与报告图口径一致|exp1–exp4 数据与图已生成，图与讲义一致（H8 随机/least_load 均 561 成功，least_load 便宜约 0.45）|5e03aa9|
-|报告撰写|按学校模板 report/REPORT.docx 撰写：原理比较、架构与协议（含成功/故障时序图）、算法（含伪代码、复杂度、反例）、对照实验、AI 协作|采用|report/REPORT.docx 已生成（14 页）|5e03aa9、8f17564|
+|报告撰写|按学校模板 report/REPORT.docx 撰写：原理比较、架构与协议（含成功/故障时序图）、算法（含伪代码、复杂度、反例）、对照实验、AI 协作|采用|report/REPORT.docx 已生成（13 页）|5e03aa9、8f17564|
 |是否需要补充对 custom 不利的场景|在 400 个随机场景未找到反例后，改用低负载构造搜索，找到 20 节点、λ=0.15、种子 686 的 P=0.867 < round_robin 0.898，原因是公平项在低负载下区分度不足|采纳并如实写入报告与 results/counterexample.py|表 3 与 results/data/counterexample.csv|8f17564|
 |提交：Fork、推送与 PR|Fork jwentong/final_project 到 yzs2024280127，推送 my-switch 分支并创建 PR #33，标题按“现代交换期末-姓名-学号”|采用|PR #33 已创建；受测代码版本 5e03aa9|5e03aa9、8f17564|

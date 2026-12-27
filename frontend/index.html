@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentSwitch 操作台</title>
+<style>
+:root{--bg:#0f1420;--panel:#171e2e;--line:#26324a;--fg:#e6edf7;--muted:#8fa3c0;--acc:#4da3ff;--ok:#3ddc97;--warn:#ffb454;--bad:#ff6b7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font-size:17px;margin:0;letter-spacing:.5px}
+h2{font-size:13px;margin:0 0 10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+button,select,input{background:#0d1320;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:inherit}
+button{cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.primary{background:var(--acc);border-color:var(--acc);color:#06101e;font-weight:600}
+button.warn{background:var(--warn);border-color:var(--warn);color:#1a1206;font-weight:600}
+.spacer{flex:1}
+main{display:grid;grid-template-columns:310px 1fr 330px;gap:14px;padding:14px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.row label{color:var(--muted);min-width:58px;font-size:12px}
+.row input,.row select{flex:1;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:8px}
+.card{border:1px solid var(--line);border-radius:8px;padding:9px;background:#111827}
+.card.off{opacity:.5}
+.card .id{font-weight:700;color:var(--acc)}
+.card .meta{font-size:11px;color:var(--muted)}
+.badge{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;margin:2px 3px 2px 0;background:#22304a}
+.badge.on{background:#144532;color:var(--ok)}
+.badge.off{background:#4a1d26;color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:500}
+code{color:var(--warn);font-family:Consolas,monospace}
+.log{max-height:320px;overflow:auto;font:11px/1.6 Consolas,monospace}
+.log div{padding:2px 0;border-bottom:1px dashed #1e283c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{color:var(--muted);font-size:12px;padding:8px 0}
+.result{color:var(--ok)}.reject,.expire,.cancelled{color:var(--bad)}
+@media(max-width:1100px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>AgentSwitch 操作台</h1>
+  <span class="badge">时钟 <b id="clock">0</b></span>
+  <span class="badge">策略 <b id="modeLabel">custom</b></span>
+  <select id="mode">
+    <option value="static">static 静态排序</option>
+    <option value="random">random 随机</option>
+    <option value="round_robin">round_robin 轮询</option>
+    <option value="least_load">least_load 最小负载</option>
+    <option value="custom" selected>custom 自主策略</option>
+  </select>
+  <button id="advance">推进一步</button>
+  <button id="auto">自动推进</button>
+  <span class="spacer"></span>
+  <button id="reset">重置拓扑</button>
+</header>
+<main>
+  <div>
+    <div class="panel">
+      <h2>节点注册 / 上下线</h2>
+      <div class="row"><label>ID</label><input id="nid" placeholder="E"></div>
+      <div class="row"><label>能力</label><input id="nskills" placeholder="math,code"></div>
+      <div class="row"><label>容量</label><input id="ncap" type="number" value="2" min="1"></div>
+      <div class="row"><label>时延</label><input id="ndelay" type="number" value="3" min="1"></div>
+      <div class="row"><label>费用</label><input id="ncost" type="number" value="2" min="0"></div>
+      <button class="primary" id="reg">注册节点</button>
+    </div>
+    <div class="panel">
+      <h2>拓扑与节点负载</h2>
+      <div id="nodes" class="grid"></div>
+    </div>
+  </div>
+  <div>
+    <div class="panel">
+      <h2>发起任务请求</h2>
+      <div class="row"><label>能力</label><input id="tskill" placeholder="math"></div>
+      <div class="row"><label>允许时长</label><input id="tdeadline" type="number" value="20" min="3"></div>
+      <div class="row"><label>前驱</label><input id="tdeps" placeholder="T1,T2"></div>
+      <div class="row"><label>指定节点</label><input id="ttarget" placeholder="留空为按能力选路"></div>
+      <button class="primary" id="submit">提交请求</button>
+    </div>
+    <div class="panel">
+      <h2>等待队列</h2>
+      <div id="waiting" class="empty">空</div>
+    </div>
+    <div class="panel">
+      <h2>动态转发路径（活动任务）</h2>
+      <table><thead><tr><th>任务</th><th>执行节点</th><th>开始</th><th>预计完成</th><th>费用</th><th>策略</th></tr></thead><tbody id="routes"></tbody></table>
+    </div>
+    <div class="panel">
+      <h2>任务结果</h2>
+      <table><thead><tr><th>任务</th><th>终态</th><th>节点</th><th>完成时刻</th><th>费用</th><th>操作</th></tr></thead><tbody id="results"></tbody></table>
+    </div>
+  </div>
+  <div>
+    <div class="panel">
+      <h2>事件与动作日志</h2>
+      <div id="log" class="log"></div>
+    </div>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+async function post(body){
+  const r=await fetch('/api/state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const data=await r.json();
+  if(data.error){alert(data.error);return;}
+  render(data);
+}
+async function refresh(){
+  const r=await fetch('/api/state'); render(await r.json());
+}
+function render(s){
+  $('clock').textContent=s.now;
+  $('modeLabel').textContent=s.mode;
+  $('auto').textContent=s.auto?'停止自动':'自动推进';
+  $('nodes').innerHTML=s.nodes.map(n=>`<div class="card ${n.online?'':'off'}">
+    <div class="id">${n.id} <span class="badge ${n.online?'on':'off'}">${n.online?'在线':'离线'}</span></div>
+    <div class="meta">能力 ${n.skills.join(',')} · 容量 ${n.capacity} · 时延 ${n.delay} · 费用 ${n.cost}</div>
+    <div class="meta">当前负载 ${n.load}/${n.capacity}</div>
+    <button data-op="${n.online?'offline':'online'}" data-id="${n.id}" style="margin-top:6px">${n.online?'下线':'上线'}</button>
+  </div>`).join('')||'<div class="empty">无节点</div>';
+  $('nodes').querySelectorAll('button[data-op]').forEach(b=>b.onclick=()=>{
+    if(b.dataset.op==='offline') post({op:'offline',id:b.dataset.id});
+    else { $('nid').value=b.dataset.id; $('reg').click(); }
+  });
+  $('waiting').innerHTML=s.waiting.length?s.waiting.map(t=>`<span class="badge">${t}</span>`).join(''):'空';
+  const routes=Object.values(s.routes);
+  $('routes').innerHTML=routes.map(r=>`<tr><td>${r.task}</td><td><code>${r.node}</code></td><td>${r.start}</td><td>${r.finish}</td><td>${r.cost}</td><td>${r.mode}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">无活动任务</td></tr>';
+  $('results').innerHTML=s.results.slice(-12).reverse().map(r=>`<tr><td>${r.task}</td><td class="${r.outcome}">${r.outcome}</td><td>${r.node}</td><td>${r.finish??'-'}</td><td>${r.cost??0}</td><td><button data-cancel="${r.task}">重提交同名前驱测试</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">无结果</td></tr>';
+  $('results').querySelectorAll('button[data-cancel]').forEach(b=>b.onclick=()=>{
+    $('tdeps').value=b.dataset.cancel; $('submit').focus();
+  });
+  $('log').innerHTML=s.log.map(e=>`<div><span style="color:var(--muted)">[${String(e.time).padStart(3,' ')}]</span> ${e.type} ${e.detail} <span style="color:var(--acc)">${JSON.stringify(e.actions)}</span></div>`).join('')||'<div class="empty">暂无事件</div>';
+}
+$('reg').onclick=()=>post({op:'register',id:$('nid').value,skills:$('nskills').value,capacity:$('ncap').value,delay:$('ndelay').value,cost:$('ncost').value});
+$('submit').onclick=()=>post({op:'request',skill:$('tskill').value,deadline:$('tdeadline').value,deps:$('tdeps').value,target:$('ttarget').value});
+$('advance').onclick=()=>post({op:'advance',steps:1});
+$('auto').onclick=()=>post({op:'auto',value:!$('auto').textContent.startsWith('停止')});
+$('reset').onclick=()=>post({op:'reset'});
+$('mode').onchange=()=>post({op:'mode',mode:$('mode').value});
+refresh(); setInterval(refresh,800);
+</script>
+</body>
+</html>

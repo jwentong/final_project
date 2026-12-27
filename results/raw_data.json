@@ -1,0 +1,1134 @@
+{
+  "seed": 42,
+  "modes": [
+    "random",
+    "round_robin",
+    "least_load",
+    "custom"
+  ],
+  "experiments": {
+    "arrival_rate": [
+      {
+        "scale": 2.0,
+        "arrival_rate_per_sec": 0.238,
+        "random": {
+          "rate": 0.9083333333333333,
+          "latency": 0.4875,
+          "cost": 4.009174311926605,
+          "fairness": 0.8162020097260237,
+          "blocked": 0.0,
+          "throughput": 0.212890625,
+          "utilization": 0.08309659090909091,
+          "avg_delivery_delay": 3.486,
+          "success_count": 109
+        },
+        "round_robin": {
+          "rate": 0.75,
+          "latency": 0.5,
+          "cost": 3.6,
+          "fairness": 0.5453542710132859,
+          "blocked": 0.0,
+          "throughput": 0.17578125,
+          "utilization": 0.08522727272727272,
+          "avg_delivery_delay": 2.667,
+          "success_count": 90
+        },
+        "least_load": {
+          "rate": 1.0,
+          "latency": 0.33229166666666665,
+          "cost": 3.625,
+          "fairness": 0.37215967234036185,
+          "blocked": 0.0,
+          "throughput": 0.23715415019762845,
+          "utilization": 0.05731225296442688,
+          "avg_delivery_delay": 2.658,
+          "success_count": 120
+        },
+        "custom": {
+          "rate": 1.0,
+          "latency": 0.2604166666666667,
+          "cost": 3.0166666666666666,
+          "fairness": 0.34176005273566257,
+          "blocked": 0.0,
+          "throughput": 0.23715415019762845,
+          "utilization": 0.044915558749550846,
+          "avg_delivery_delay": 2.083,
+          "success_count": 120
+        }
+      },
+      {
+        "scale": 1.0,
+        "arrival_rate_per_sec": 0.476,
+        "random": {
+          "rate": 0.8666666666666667,
+          "latency": 0.503125,
+          "cost": 4.173076923076923,
+          "fairness": 0.8598894327293019,
+          "blocked": 0.0,
+          "throughput": 0.4015444015444015,
+          "utilization": 0.16953316953316952,
+          "avg_delivery_delay": 3.413,
+          "success_count": 104
+        },
+        "round_robin": {
+          "rate": 0.7583333333333333,
+          "latency": 0.5041666666666667,
+          "cost": 3.8131868131868134,
+          "fairness": 0.6156446853079066,
+          "blocked": 0.0,
+          "throughput": 0.35,
+          "utilization": 0.16923076923076924,
+          "avg_delivery_delay": 2.769,
+          "success_count": 91
+        },
+        "least_load": {
+          "rate": 1.0,
+          "latency": 0.371875,
+          "cost": 3.3666666666666667,
+          "fairness": 0.47458325726695305,
+          "blocked": 0.0,
+          "throughput": 0.47244094488188976,
+          "utilization": 0.12777380100214747,
+          "avg_delivery_delay": 2.975,
+          "success_count": 120
+        },
+        "custom": {
+          "rate": 1.0,
+          "latency": 0.2875,
+          "cost": 3.175,
+          "fairness": 0.5379932975498511,
+          "blocked": 0.0,
+          "throughput": 0.47058823529411764,
+          "utilization": 0.09839572192513368,
+          "avg_delivery_delay": 2.3,
+          "success_count": 120
+        }
+      },
+      {
+        "scale": 0.4,
+        "arrival_rate_per_sec": 1.2,
+        "random": {
+          "rate": 0.8833333333333333,
+          "latency": 0.4666666666666667,
+          "cost": 4.216981132075472,
+          "fairness": 0.937591431269361,
+          "blocked": 0.0,
+          "throughput": 0.9814814814814815,
+          "utilization": 0.3771043771043771,
+          "avg_delivery_delay": 3.17,
+          "success_count": 106
+        },
+        "round_robin": {
+          "rate": 0.8333333333333334,
+          "latency": 0.4947916666666667,
+          "cost": 3.93,
+          "fairness": 0.822585098152756,
+          "blocked": 0.0,
+          "throughput": 0.9259259259259259,
+          "utilization": 0.3998316498316498,
+          "avg_delivery_delay": 3.15,
+          "success_count": 100
+        },
+        "least_load": {
+          "rate": 0.9833333333333333,
+          "latency": 0.396875,
+          "cost": 3.4322033898305087,
+          "fairness": 0.7438090948626962,
+          "blocked": 0.0,
+          "throughput": 1.145631067961165,
+          "utilization": 0.33627537511032657,
+          "avg_delivery_delay": 3.093,
+          "success_count": 118
+        },
+        "custom": {
+          "rate": 0.9916666666666667,
+          "latency": 0.3416666666666667,
+          "cost": 3.546218487394958,
+          "fairness": 0.7570571160059452,
+          "blocked": 0.0,
+          "throughput": 1.1553398058252426,
+          "utilization": 0.28949691085613416,
+          "avg_delivery_delay": 2.689,
+          "success_count": 119
+        }
+      },
+      {
+        "scale": 0.2,
+        "arrival_rate_per_sec": 2.4,
+        "random": {
+          "rate": 0.9083333333333333,
+          "latency": 0.4375,
+          "cost": 4.110091743119266,
+          "fairness": 0.9860455933045529,
+          "blocked": 0.0,
+          "throughput": 1.981818181818182,
+          "utilization": 0.6809917355371901,
+          "avg_delivery_delay": 3.046,
+          "success_count": 109
+        },
+        "round_robin": {
+          "rate": 0.9,
+          "latency": 0.446875,
+          "cost": 4.027777777777778,
+          "fairness": 0.9752537220779727,
+          "blocked": 0.0,
+          "throughput": 1.9636363636363636,
+          "utilization": 0.6892561983471074,
+          "avg_delivery_delay": 3.083,
+          "success_count": 108
+        },
+        "least_load": {
+          "rate": 0.925,
+          "latency": 0.41770833333333335,
+          "cost": 3.900900900900901,
+          "fairness": 0.9659549667888483,
+          "blocked": 0.0,
+          "throughput": 2.018181818181818,
+          "utilization": 0.6429752066115703,
+          "avg_delivery_delay": 2.964,
+          "success_count": 111
+        },
+        "custom": {
+          "rate": 0.9416666666666667,
+          "latency": 0.4010416666666667,
+          "cost": 3.84070796460177,
+          "fairness": 0.9757741464688925,
+          "blocked": 0.0,
+          "throughput": 2.1320754716981134,
+          "utilization": 0.6466552315608919,
+          "avg_delivery_delay": 2.912,
+          "success_count": 113
+        }
+      },
+      {
+        "scale": 0.1,
+        "arrival_rate_per_sec": 4.8,
+        "random": {
+          "rate": 0.575,
+          "latency": 0.8125,
+          "cost": 6.3478260869565215,
+          "fairness": 0.9994931282754791,
+          "blocked": 0.0,
+          "throughput": 2.15625,
+          "utilization": 0.9431818181818182,
+          "avg_delivery_delay": 5.391,
+          "success_count": 69
+        },
+        "round_robin": {
+          "rate": 0.5416666666666666,
+          "latency": 0.8208333333333333,
+          "cost": 6.6461538461538465,
+          "fairness": 0.9994911547331184,
+          "blocked": 0.0,
+          "throughput": 2.03125,
+          "utilization": 0.9460227272727273,
+          "avg_delivery_delay": 5.354,
+          "success_count": 65
+        },
+        "least_load": {
+          "rate": 0.5416666666666666,
+          "latency": 0.825,
+          "cost": 6.523076923076923,
+          "fairness": 0.9994997589781874,
+          "blocked": 0.0,
+          "throughput": 2.03125,
+          "utilization": 0.9460227272727273,
+          "avg_delivery_delay": 5.415,
+          "success_count": 65
+        },
+        "custom": {
+          "rate": 0.5416666666666666,
+          "latency": 0.8166666666666667,
+          "cost": 6.615384615384615,
+          "fairness": 0.9992491427953764,
+          "blocked": 0.0,
+          "throughput": 1.9696969696969697,
+          "utilization": 0.9173553719008265,
+          "avg_delivery_delay": 5.292,
+          "success_count": 65
+        }
+      },
+      {
+        "scale": 0.05,
+        "arrival_rate_per_sec": 10.0,
+        "random": {
+          "rate": 0.21666666666666667,
+          "latency": 0.9166666666666666,
+          "cost": 16.576923076923077,
+          "fairness": 0.9995423531369613,
+          "blocked": 0.0,
+          "throughput": 1.3,
+          "utilization": 0.9681818181818181,
+          "avg_delivery_delay": 4.923,
+          "success_count": 26
+        },
+        "round_robin": {
+          "rate": 0.21666666666666667,
+          "latency": 0.9166666666666666,
+          "cost": 15.73076923076923,
+          "fairness": 0.9994186190757627,
+          "blocked": 0.0,
+          "throughput": 1.3,
+          "utilization": 0.9681818181818181,
+          "avg_delivery_delay": 4.923,
+          "success_count": 26
+        },
+        "least_load": {
+          "rate": 0.21666666666666667,
+          "latency": 0.9166666666666666,
+          "cost": 15.961538461538462,
+          "fairness": 0.9996868595364401,
+          "blocked": 0.0,
+          "throughput": 1.3,
+          "utilization": 0.9681818181818181,
+          "avg_delivery_delay": 4.923,
+          "success_count": 26
+        },
+        "custom": {
+          "rate": 0.21666666666666667,
+          "latency": 0.9166666666666666,
+          "cost": 16.73076923076923,
+          "fairness": 0.9996628171554173,
+          "blocked": 0.0,
+          "throughput": 1.3,
+          "utilization": 0.9681818181818181,
+          "avg_delivery_delay": 4.923,
+          "success_count": 26
+        }
+      }
+    ],
+    "node_count": [
+      {
+        "nodes": 2,
+        "random": {
+          "rate": 0.275,
+          "latency": 0.9197916666666667,
+          "cost": 10.909090909090908,
+          "fairness": 1.0,
+          "blocked": 0.0,
+          "throughput": 0.4074074074074074,
+          "utilization": 0.9753086419753086,
+          "avg_delivery_delay": 5.667,
+          "success_count": 33
+        },
+        "round_robin": {
+          "rate": 0.275,
+          "latency": 0.9197916666666667,
+          "cost": 10.909090909090908,
+          "fairness": 1.0,
+          "blocked": 0.0,
+          "throughput": 0.4074074074074074,
+          "utilization": 0.9753086419753086,
+          "avg_delivery_delay": 5.667,
+          "success_count": 33
+        },
+        "least_load": {
+          "rate": 0.275,
+          "latency": 0.9197916666666667,
+          "cost": 10.909090909090908,
+          "fairness": 1.0,
+          "blocked": 0.0,
+          "throughput": 0.4074074074074074,
+          "utilization": 0.9753086419753086,
+          "avg_delivery_delay": 5.667,
+          "success_count": 33
+        },
+        "custom": {
+          "rate": 0.275,
+          "latency": 0.9197916666666667,
+          "cost": 10.909090909090908,
+          "fairness": 1.0,
+          "blocked": 0.0,
+          "throughput": 0.4074074074074074,
+          "utilization": 0.9753086419753086,
+          "avg_delivery_delay": 5.667,
+          "success_count": 33
+        }
+      },
+      {
+        "nodes": 4,
+        "random": {
+          "rate": 0.7333333333333333,
+          "latency": 0.5979166666666667,
+          "cost": 3.647727272727273,
+          "fairness": 0.9922851718140431,
+          "blocked": 0.0,
+          "throughput": 1.1733333333333333,
+          "utilization": 0.7653333333333333,
+          "avg_delivery_delay": 3.614,
+          "success_count": 88
+        },
+        "round_robin": {
+          "rate": 0.75,
+          "latency": 0.5854166666666667,
+          "cost": 3.5444444444444443,
+          "fairness": 0.998848443906807,
+          "blocked": 0.0,
+          "throughput": 1.2,
+          "utilization": 0.7546666666666667,
+          "avg_delivery_delay": 3.578,
+          "success_count": 90
+        },
+        "least_load": {
+          "rate": 0.7583333333333333,
+          "latency": 0.5947916666666667,
+          "cost": 3.6483516483516483,
+          "fairness": 0.9737479713096294,
+          "blocked": 0.0,
+          "throughput": 1.2133333333333334,
+          "utilization": 0.7733333333333333,
+          "avg_delivery_delay": 3.725,
+          "success_count": 91
+        },
+        "custom": {
+          "rate": 0.7583333333333333,
+          "latency": 0.5895833333333333,
+          "cost": 3.5604395604395602,
+          "fairness": 0.9963819738883732,
+          "blocked": 0.0,
+          "throughput": 1.2133333333333334,
+          "utilization": 0.7626666666666667,
+          "avg_delivery_delay": 3.67,
+          "success_count": 91
+        }
+      },
+      {
+        "nodes": 6,
+        "random": {
+          "rate": 0.9416666666666667,
+          "latency": 0.45729166666666665,
+          "cost": 3.247787610619469,
+          "fairness": 0.9703189753911281,
+          "blocked": 0.0,
+          "throughput": 1.5066666666666666,
+          "utilization": 0.6971428571428572,
+          "avg_delivery_delay": 3.389,
+          "success_count": 113
+        },
+        "round_robin": {
+          "rate": 0.9333333333333333,
+          "latency": 0.45208333333333334,
+          "cost": 3.2410714285714284,
+          "fairness": 0.9823749717541912,
+          "blocked": 0.0,
+          "throughput": 1.4933333333333334,
+          "utilization": 0.6876190476190476,
+          "avg_delivery_delay": 3.304,
+          "success_count": 112
+        },
+        "least_load": {
+          "rate": 0.9416666666666667,
+          "latency": 0.45208333333333334,
+          "cost": 3.265486725663717,
+          "fairness": 0.9741222794962974,
+          "blocked": 0.0,
+          "throughput": 1.5066666666666666,
+          "utilization": 0.6933333333333334,
+          "avg_delivery_delay": 3.345,
+          "success_count": 113
+        },
+        "custom": {
+          "rate": 0.9416666666666667,
+          "latency": 0.44895833333333335,
+          "cost": 3.2123893805309733,
+          "fairness": 0.9823749717541914,
+          "blocked": 0.0,
+          "throughput": 1.4487179487179487,
+          "utilization": 0.6611721611721612,
+          "avg_delivery_delay": 3.319,
+          "success_count": 113
+        }
+      },
+      {
+        "nodes": 8,
+        "random": {
+          "rate": 0.8916666666666667,
+          "latency": 0.46770833333333334,
+          "cost": 4.074766355140187,
+          "fairness": 0.9369664437831333,
+          "blocked": 0.0,
+          "throughput": 1.3209876543209877,
+          "utilization": 0.49158249158249157,
+          "avg_delivery_delay": 3.224,
+          "success_count": 107
+        },
+        "round_robin": {
+          "rate": 0.875,
+          "latency": 0.471875,
+          "cost": 4.0,
+          "fairness": 0.9173154835300336,
+          "blocked": 0.0,
+          "throughput": 1.2962962962962963,
+          "utilization": 0.4994388327721661,
+          "avg_delivery_delay": 3.171,
+          "success_count": 105
+        },
+        "least_load": {
+          "rate": 0.9333333333333333,
+          "latency": 0.43333333333333335,
+          "cost": 3.732142857142857,
+          "fairness": 0.8870771146423415,
+          "blocked": 0.0,
+          "throughput": 1.4736842105263157,
+          "utilization": 0.4868421052631579,
+          "avg_delivery_delay": 3.143,
+          "success_count": 112
+        },
+        "custom": {
+          "rate": 0.9583333333333334,
+          "latency": 0.3927083333333333,
+          "cost": 3.6869565217391305,
+          "fairness": 0.9264436663622067,
+          "blocked": 0.0,
+          "throughput": 1.513157894736842,
+          "utilization": 0.4437799043062201,
+          "avg_delivery_delay": 2.93,
+          "success_count": 115
+        }
+      },
+      {
+        "nodes": 10,
+        "random": {
+          "rate": 0.6833333333333333,
+          "latency": 0.6197916666666666,
+          "cost": 5.536585365853658,
+          "fairness": 0.9760037594561326,
+          "blocked": 0.0,
+          "throughput": 1.0,
+          "utilization": 0.4564459930313589,
+          "avg_delivery_delay": 3.549,
+          "success_count": 82
+        },
+        "round_robin": {
+          "rate": 0.7,
+          "latency": 0.615625,
+          "cost": 5.25,
+          "fairness": 0.9793469833105667,
+          "blocked": 0.0,
+          "throughput": 1.024390243902439,
+          "utilization": 0.4538327526132404,
+          "avg_delivery_delay": 3.607,
+          "success_count": 84
+        },
+        "least_load": {
+          "rate": 0.7166666666666667,
+          "latency": 0.5770833333333333,
+          "cost": 5.267441860465116,
+          "fairness": 0.8227634167254414,
+          "blocked": 0.0,
+          "throughput": 1.048780487804878,
+          "utilization": 0.42073170731707316,
+          "avg_delivery_delay": 3.279,
+          "success_count": 86
+        },
+        "custom": {
+          "rate": 0.7166666666666667,
+          "latency": 0.5770833333333333,
+          "cost": 4.709302325581396,
+          "fairness": 0.8960348496040585,
+          "blocked": 0.0,
+          "throughput": 1.048780487804878,
+          "utilization": 0.42073170731707316,
+          "avg_delivery_delay": 3.279,
+          "success_count": 86
+        }
+      },
+      {
+        "nodes": 14,
+        "random": {
+          "rate": 0.8,
+          "latency": 0.5635416666666667,
+          "cost": 5.21875,
+          "fairness": 0.8805544560641615,
+          "blocked": 0.0,
+          "throughput": 1.1851851851851851,
+          "utilization": 0.35152696556205326,
+          "avg_delivery_delay": 3.635,
+          "success_count": 96
+        },
+        "round_robin": {
+          "rate": 0.725,
+          "latency": 0.5645833333333333,
+          "cost": 5.379310344827586,
+          "fairness": 0.750167244701845,
+          "blocked": 0.0,
+          "throughput": 1.0,
+          "utilization": 0.3278886872353297,
+          "avg_delivery_delay": 3.195,
+          "success_count": 87
+        },
+        "least_load": {
+          "rate": 0.8666666666666667,
+          "latency": 0.46145833333333336,
+          "cost": 5.403846153846154,
+          "fairness": 0.6639183081581715,
+          "blocked": 0.0,
+          "throughput": 1.2839506172839505,
+          "utilization": 0.28654970760233917,
+          "avg_delivery_delay": 3.029,
+          "success_count": 104
+        },
+        "custom": {
+          "rate": 0.9916666666666667,
+          "latency": 0.3770833333333333,
+          "cost": 4.2521008403361344,
+          "fairness": 0.6029515647641768,
+          "blocked": 0.0,
+          "throughput": 1.4691358024691359,
+          "utilization": 0.23521767381416503,
+          "avg_delivery_delay": 2.975,
+          "success_count": 119
+        }
+      },
+      {
+        "nodes": 20,
+        "random": {
+          "rate": 0.8583333333333333,
+          "latency": 0.5489583333333333,
+          "cost": 4.912621359223301,
+          "fairness": 0.8560257578051411,
+          "blocked": 0.0,
+          "throughput": 1.271604938271605,
+          "utilization": 0.22392507449978713,
+          "avg_delivery_delay": 3.796,
+          "success_count": 103
+        },
+        "round_robin": {
+          "rate": 0.8166666666666667,
+          "latency": 0.5958333333333333,
+          "cost": 4.714285714285714,
+          "fairness": 0.546354733021564,
+          "blocked": 0.0,
+          "throughput": 1.2098765432098766,
+          "utilization": 0.24308216262239252,
+          "avg_delivery_delay": 4.041,
+          "success_count": 98
+        },
+        "least_load": {
+          "rate": 0.9,
+          "latency": 0.4895833333333333,
+          "cost": 4.907407407407407,
+          "fairness": 0.5890564506273656,
+          "blocked": 0.0,
+          "throughput": 1.35,
+          "utilization": 0.2025862068965517,
+          "avg_delivery_delay": 3.463,
+          "success_count": 108
+        },
+        "custom": {
+          "rate": 1.0,
+          "latency": 0.41770833333333335,
+          "cost": 3.375,
+          "fairness": 0.5609254256721755,
+          "blocked": 0.0,
+          "throughput": 1.5,
+          "utilization": 0.1728448275862069,
+          "avg_delivery_delay": 3.342,
+          "success_count": 120
+        }
+      }
+    ],
+    "offline_ratio": [
+      {
+        "offline_ratio": 0.0,
+        "offline_nodes": 0,
+        "random": {
+          "rate": 0.8266666666666667,
+          "latency": 0.5625,
+          "cost": 5.42741935483871,
+          "fairness": 0.9855374551582087,
+          "blocked": 0.0,
+          "throughput": 2.7555555555555555,
+          "utilization": 0.7527777777777778,
+          "avg_delivery_delay": 3.766,
+          "success_count": 124
+        },
+        "round_robin": {
+          "rate": 0.84,
+          "latency": 0.5583333333333333,
+          "cost": 5.246031746031746,
+          "fairness": 0.9726626837226645,
+          "blocked": 0.0,
+          "throughput": 2.8,
+          "utilization": 0.7652777777777777,
+          "avg_delivery_delay": 3.794,
+          "success_count": 126
+        },
+        "least_load": {
+          "rate": 0.8466666666666667,
+          "latency": 0.5433333333333333,
+          "cost": 5.377952755905512,
+          "fairness": 0.9807620658445965,
+          "blocked": 0.0,
+          "throughput": 2.8222222222222224,
+          "utilization": 0.7305555555555555,
+          "avg_delivery_delay": 3.685,
+          "success_count": 127
+        },
+        "custom": {
+          "rate": 0.8666666666666667,
+          "latency": 0.5291666666666667,
+          "cost": 5.076923076923077,
+          "fairness": 0.9823985415482858,
+          "blocked": 0.0,
+          "throughput": 2.888888888888889,
+          "utilization": 0.7083333333333334,
+          "avg_delivery_delay": 3.654,
+          "success_count": 130
+        }
+      },
+      {
+        "offline_ratio": 0.1,
+        "offline_nodes": 1,
+        "random": {
+          "rate": 0.66,
+          "latency": 0.62,
+          "cost": 6.666666666666667,
+          "fairness": 0.8973136229191627,
+          "blocked": 0.0,
+          "throughput": 2.152173913043478,
+          "utilization": 0.7724637681159421,
+          "avg_delivery_delay": 3.394,
+          "success_count": 99
+        },
+        "round_robin": {
+          "rate": 0.6666666666666666,
+          "latency": 0.6158333333333333,
+          "cost": 6.77,
+          "fairness": 0.8958629034305053,
+          "blocked": 0.0,
+          "throughput": 2.1739130434782608,
+          "utilization": 0.7666666666666667,
+          "avg_delivery_delay": 3.39,
+          "success_count": 100
+        },
+        "least_load": {
+          "rate": 0.7,
+          "latency": 0.5883333333333334,
+          "cost": 6.6380952380952385,
+          "fairness": 0.8625661579178914,
+          "blocked": 0.0,
+          "throughput": 2.282608695652174,
+          "utilization": 0.7188405797101449,
+          "avg_delivery_delay": 3.295,
+          "success_count": 105
+        },
+        "custom": {
+          "rate": 0.72,
+          "latency": 0.5775,
+          "cost": 6.138888888888889,
+          "fairness": 0.8560510012636527,
+          "blocked": 0.0,
+          "throughput": 2.347826086956522,
+          "utilization": 0.6985507246376812,
+          "avg_delivery_delay": 3.306,
+          "success_count": 108
+        }
+      },
+      {
+        "offline_ratio": 0.2,
+        "offline_nodes": 2,
+        "random": {
+          "rate": 0.6266666666666667,
+          "latency": 0.6433333333333333,
+          "cost": 7.0212765957446805,
+          "fairness": 0.8230572306748893,
+          "blocked": 0.0,
+          "throughput": 2.088888888888889,
+          "utilization": 0.7523809523809524,
+          "avg_delivery_delay": 3.447,
+          "success_count": 94
+        },
+        "round_robin": {
+          "rate": 0.6266666666666667,
+          "latency": 0.6375,
+          "cost": 7.148936170212766,
+          "fairness": 0.813800042193672,
+          "blocked": 0.0,
+          "throughput": 2.088888888888889,
+          "utilization": 0.7571428571428571,
+          "avg_delivery_delay": 3.372,
+          "success_count": 94
+        },
+        "least_load": {
+          "rate": 0.6466666666666666,
+          "latency": 0.6266666666666667,
+          "cost": 7.030927835051546,
+          "fairness": 0.8116251440304405,
+          "blocked": 0.0,
+          "throughput": 2.1555555555555554,
+          "utilization": 0.7285714285714285,
+          "avg_delivery_delay": 3.381,
+          "success_count": 97
+        },
+        "custom": {
+          "rate": 0.6666666666666666,
+          "latency": 0.6091666666666666,
+          "cost": 6.6,
+          "fairness": 0.8161015490548736,
+          "blocked": 0.0,
+          "throughput": 2.2222222222222223,
+          "utilization": 0.7063492063492064,
+          "avg_delivery_delay": 3.31,
+          "success_count": 100
+        }
+      },
+      {
+        "offline_ratio": 0.3,
+        "offline_nodes": 4,
+        "random": {
+          "rate": 0.5,
+          "latency": 0.7558333333333334,
+          "cost": 8.973333333333333,
+          "fairness": 0.6649048617574518,
+          "blocked": 0.0,
+          "throughput": 1.7045454545454546,
+          "utilization": 0.7632575757575758,
+          "avg_delivery_delay": 4.093,
+          "success_count": 75
+        },
+        "round_robin": {
+          "rate": 0.4866666666666667,
+          "latency": 0.7658333333333334,
+          "cost": 9.219178082191782,
+          "fairness": 0.6521680843809274,
+          "blocked": 0.0,
+          "throughput": 1.6590909090909092,
+          "utilization": 0.7859848484848485,
+          "avg_delivery_delay": 4.151,
+          "success_count": 73
+        },
+        "least_load": {
+          "rate": 0.5133333333333333,
+          "latency": 0.7458333333333333,
+          "cost": 9.12987012987013,
+          "fairness": 0.6407600541592842,
+          "blocked": 0.0,
+          "throughput": 1.75,
+          "utilization": 0.740530303030303,
+          "avg_delivery_delay": 4.039,
+          "success_count": 77
+        },
+        "custom": {
+          "rate": 0.5266666666666666,
+          "latency": 0.7358333333333333,
+          "cost": 8.822784810126583,
+          "fairness": 0.6264804614566235,
+          "blocked": 0.0,
+          "throughput": 1.7954545454545454,
+          "utilization": 0.7178030303030303,
+          "avg_delivery_delay": 3.987,
+          "success_count": 79
+        }
+      },
+      {
+        "offline_ratio": 0.4,
+        "offline_nodes": 5,
+        "random": {
+          "rate": 0.3933333333333333,
+          "latency": 0.7941666666666667,
+          "cost": 11.152542372881356,
+          "fairness": 0.5678706129317471,
+          "blocked": 0.0,
+          "throughput": 1.3409090909090908,
+          "utilization": 0.7706611570247934,
+          "avg_delivery_delay": 3.814,
+          "success_count": 59
+        },
+        "round_robin": {
+          "rate": 0.38,
+          "latency": 0.8008333333333333,
+          "cost": 11.543859649122806,
+          "fairness": 0.558005880515964,
+          "blocked": 0.0,
+          "throughput": 1.2954545454545454,
+          "utilization": 0.7871900826446281,
+          "avg_delivery_delay": 3.807,
+          "success_count": 57
+        },
+        "least_load": {
+          "rate": 0.41333333333333333,
+          "latency": 0.7758333333333334,
+          "cost": 10.806451612903226,
+          "fairness": 0.5637465096293742,
+          "blocked": 0.0,
+          "throughput": 1.4090909090909092,
+          "utilization": 0.7252066115702479,
+          "avg_delivery_delay": 3.661,
+          "success_count": 62
+        },
+        "custom": {
+          "rate": 0.43333333333333335,
+          "latency": 0.7641666666666667,
+          "cost": 10.123076923076923,
+          "fairness": 0.5489734816082122,
+          "blocked": 0.0,
+          "throughput": 1.4772727272727273,
+          "utilization": 0.7004132231404959,
+          "avg_delivery_delay": 3.646,
+          "success_count": 65
+        }
+      },
+      {
+        "offline_ratio": 0.5,
+        "offline_nodes": 6,
+        "random": {
+          "rate": 0.38666666666666666,
+          "latency": 0.7941666666666667,
+          "cost": 9.672413793103448,
+          "fairness": 0.6354116320283552,
+          "blocked": 0.25333333333333335,
+          "throughput": 1.2608695652173914,
+          "utilization": 0.7318840579710145,
+          "avg_delivery_delay": 3.741,
+          "success_count": 58
+        },
+        "round_robin": {
+          "rate": 0.38666666666666666,
+          "latency": 0.7975,
+          "cost": 9.568965517241379,
+          "fairness": 0.635291511908235,
+          "blocked": 0.25333333333333335,
+          "throughput": 1.2608695652173914,
+          "utilization": 0.7294685990338164,
+          "avg_delivery_delay": 3.81,
+          "success_count": 58
+        },
+        "least_load": {
+          "rate": 0.4266666666666667,
+          "latency": 0.7641666666666667,
+          "cost": 9.234375,
+          "fairness": 0.6106024511017866,
+          "blocked": 0.25333333333333335,
+          "throughput": 1.391304347826087,
+          "utilization": 0.644927536231884,
+          "avg_delivery_delay": 3.578,
+          "success_count": 64
+        },
+        "custom": {
+          "rate": 0.44,
+          "latency": 0.7541666666666667,
+          "cost": 8.681818181818182,
+          "fairness": 0.588952588952589,
+          "blocked": 0.25333333333333335,
+          "throughput": 1.434782608695652,
+          "utilization": 0.6159420289855072,
+          "avg_delivery_delay": 3.53,
+          "success_count": 66
+        }
+      },
+      {
+        "offline_ratio": 0.6,
+        "offline_nodes": 7,
+        "random": {
+          "rate": 0.3,
+          "latency": 0.9025,
+          "cost": 13.244444444444444,
+          "fairness": 0.5551173107792758,
+          "blocked": 0.25333333333333335,
+          "throughput": 1.0227272727272727,
+          "utilization": 0.9318181818181818,
+          "avg_delivery_delay": 5.4,
+          "success_count": 45
+        },
+        "round_robin": {
+          "rate": 0.30666666666666664,
+          "latency": 0.885,
+          "cost": 13.08695652173913,
+          "fairness": 0.5553328629045412,
+          "blocked": 0.25333333333333335,
+          "throughput": 1.0454545454545454,
+          "utilization": 0.9318181818181818,
+          "avg_delivery_delay": 5.0,
+          "success_count": 46
+        },
+        "least_load": {
+          "rate": 0.30666666666666664,
+          "latency": 0.8958333333333334,
+          "cost": 13.08695652173913,
+          "fairness": 0.5555386191772581,
+          "blocked": 0.25333333333333335,
+          "throughput": 1.0454545454545454,
+          "utilization": 0.9318181818181818,
+          "avg_delivery_delay": 5.283,
+          "success_count": 46
+        },
+        "custom": {
+          "rate": 0.30666666666666664,
+          "latency": 0.8908333333333334,
+          "cost": 13.08695652173913,
+          "fairness": 0.5555386191772581,
+          "blocked": 0.25333333333333335,
+          "throughput": 1.0454545454545454,
+          "utilization": 0.9318181818181818,
+          "avg_delivery_delay": 5.152,
+          "success_count": 46
+        }
+      }
+    ],
+    "unit_cost": [
+      {
+        "scene": "常规",
+        "params": {
+          "n_nodes": 8,
+          "n_tasks": 120,
+          "arrival_scale": 1.0,
+          "offline_ratio": 0.0,
+          "deadline": 8
+        },
+        "random": {
+          "rate": 0.8666666666666667,
+          "latency": 0.503125,
+          "cost": 4.173076923076923,
+          "fairness": 0.8598894327293019,
+          "blocked": 0.0,
+          "throughput": 0.4015444015444015,
+          "utilization": 0.16953316953316952,
+          "avg_delivery_delay": 3.413,
+          "success_count": 104
+        },
+        "round_robin": {
+          "rate": 0.7583333333333333,
+          "latency": 0.5041666666666667,
+          "cost": 3.8131868131868134,
+          "fairness": 0.6156446853079066,
+          "blocked": 0.0,
+          "throughput": 0.35,
+          "utilization": 0.16923076923076924,
+          "avg_delivery_delay": 2.769,
+          "success_count": 91
+        },
+        "least_load": {
+          "rate": 1.0,
+          "latency": 0.371875,
+          "cost": 3.3666666666666667,
+          "fairness": 0.47458325726695305,
+          "blocked": 0.0,
+          "throughput": 0.47244094488188976,
+          "utilization": 0.12777380100214747,
+          "avg_delivery_delay": 2.975,
+          "success_count": 120
+        },
+        "custom": {
+          "rate": 1.0,
+          "latency": 0.2875,
+          "cost": 3.175,
+          "fairness": 0.5379932975498511,
+          "blocked": 0.0,
+          "throughput": 0.47058823529411764,
+          "utilization": 0.09839572192513368,
+          "avg_delivery_delay": 2.3,
+          "success_count": 120
+        }
+      },
+      {
+        "scene": "突发",
+        "params": {
+          "n_nodes": 8,
+          "n_tasks": 120,
+          "arrival_scale": 0.1,
+          "offline_ratio": 0.0,
+          "deadline": 8
+        },
+        "random": {
+          "rate": 0.575,
+          "latency": 0.8125,
+          "cost": 6.3478260869565215,
+          "fairness": 0.9994931282754791,
+          "blocked": 0.0,
+          "throughput": 2.15625,
+          "utilization": 0.9431818181818182,
+          "avg_delivery_delay": 5.391,
+          "success_count": 69
+        },
+        "round_robin": {
+          "rate": 0.5416666666666666,
+          "latency": 0.8208333333333333,
+          "cost": 6.6461538461538465,
+          "fairness": 0.9994911547331184,
+          "blocked": 0.0,
+          "throughput": 2.03125,
+          "utilization": 0.9460227272727273,
+          "avg_delivery_delay": 5.354,
+          "success_count": 65
+        },
+        "least_load": {
+          "rate": 0.5416666666666666,
+          "latency": 0.825,
+          "cost": 6.523076923076923,
+          "fairness": 0.9994997589781874,
+          "blocked": 0.0,
+          "throughput": 2.03125,
+          "utilization": 0.9460227272727273,
+          "avg_delivery_delay": 5.415,
+          "success_count": 65
+        },
+        "custom": {
+          "rate": 0.5416666666666666,
+          "latency": 0.8166666666666667,
+          "cost": 6.615384615384615,
+          "fairness": 0.9992491427953764,
+          "blocked": 0.0,
+          "throughput": 1.9696969696969697,
+          "utilization": 0.9173553719008265,
+          "avg_delivery_delay": 5.292,
+          "success_count": 65
+        }
+      },
+      {
+        "scene": "高负载故障",
+        "params": {
+          "n_nodes": 8,
+          "n_tasks": 120,
+          "arrival_scale": 0.3,
+          "offline_ratio": 0.4,
+          "deadline": 8
+        },
+        "random": {
+          "rate": 0.7,
+          "latency": 0.5958333333333333,
+          "cost": 5.666666666666667,
+          "fairness": 0.6228432035730334,
+          "blocked": 0.0,
+          "throughput": 1.0,
+          "utilization": 0.6785714285714286,
+          "avg_delivery_delay": 3.381,
+          "success_count": 84
+        },
+        "round_robin": {
+          "rate": 0.6833333333333333,
+          "latency": 0.6072916666666667,
+          "cost": 5.621951219512195,
+          "fairness": 0.6136771431137142,
+          "blocked": 0.0,
+          "throughput": 0.9761904761904762,
+          "utilization": 0.6802721088435374,
+          "avg_delivery_delay": 3.402,
+          "success_count": 82
+        },
+        "least_load": {
+          "rate": 0.6833333333333333,
+          "latency": 0.59375,
+          "cost": 5.378048780487805,
+          "fairness": 0.5857455203629353,
+          "blocked": 0.0,
+          "throughput": 0.9761904761904762,
+          "utilization": 0.6666666666666666,
+          "avg_delivery_delay": 3.244,
+          "success_count": 82
+        },
+        "custom": {
+          "rate": 0.6833333333333333,
+          "latency": 0.59375,
+          "cost": 5.378048780487805,
+          "fairness": 0.5857455203629353,
+          "blocked": 0.0,
+          "throughput": 0.9761904761904762,
+          "utilization": 0.6666666666666666,
+          "avg_delivery_delay": 3.244,
+          "success_count": 82
+        }
+      }
+    ]
+  }
+}

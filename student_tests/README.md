@@ -1,3 +1,9 @@
 # 自拟测试
 
-添加至少三个自拟测试并记录运行方法。
+运行：
+
+```bash
+python -m unittest discover -s student_tests -p "test_*.py" -v
+```
+
+测试包括容量排队与释放、节点下线改路、前驱依赖与取消。
